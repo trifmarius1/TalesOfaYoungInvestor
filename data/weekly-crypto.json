@@ -1,39 +1,58 @@
 {
   "version": 1,
   "topic": "crypto",
-  "weekOf": "2026-08-04",
-  "updatedAt": "2026-08-06T12:00:00Z",
+  "weekOf": "2026-08-03",
+  "updatedAt": "2026-08-06T18:34:04Z",
   "title": "Weekly Bitcoin & Ethereum digest",
-  "summary": "Early August 2026: Bitcoin and Ethereum traded in a consolidation range after July selling pressure. Macro focus stayed on Fed policy (rates held near 3.5%–3.75%), dollar strength, jobs/inflation data, and ETF flows. Spot prices moved in the low–mid $60,000s for BTC and high-$1,000s for ETH depending on the session — always check the live boxes on this page for today’s print.",
+  "summary": "Automated weekly digest for week of 2026-08-03. Live reference (update run): Bitcoin $64,459 (-0.36% 24h), Ethereum $1,909 (-0.35% 24h). BTC was slightly lower and ETH was slightly lower over the last 24 hours at capture time. Headlines below were pulled from public RSS feeds. Always prefer the live price boxes on the site page for the latest print.",
   "technical": [
-    "Bitcoin remains a proof-of-work settlement network with a fixed 21M supply design; traders watched descending-channel structure and whether price could reclaim nearby resistance zones discussed in early-August technical notes.",
-    "Ethereum remains proof-of-stake with fee-burn and staking dynamics; relative ETH/BTC strength and Layer-2 activity continue to frame the technical narrative more than any single headline.",
-    "Market breadth in crypto stayed concentrated in large caps: BTC and ETH often led when risk appetite returned, while smaller tokens were more mixed."
+    "Bitcoin (PoW, capped supply narrative) last print $64,459; 24h range $64,172–$65,025 on Binance BTCUSDT.",
+    "Ethereum (PoS / smart-contract layer) last print $1,909; 24h range $1,892–$1,925 on Binance ETHUSDT.",
+    "ETH/BTC ratio at capture ≈ 0.029611 — relative strength of ETH vs BTC for the session snapshot.",
+    "On-chain and L2 activity, fees, and ETF flow stories may appear in the headline list when publishers cover them."
   ],
   "financial": [
-    "Fed hold at 3.5%–3.75% left August crypto sensitive to the next inflation/jobs prints, Treasury yields, and the path of any future rate moves rather than a one-day policy shock.",
-    "Spot Bitcoin and Ether ETFs remain a key institutional flow channel; financial commentary in early August still tied near-term price action to risk appetite and dollar liquidity, not only on-chain metrics.",
-    "Reported ballpark market context (mid-2026 media): BTC still the largest crypto by market cap; ETH typically #2. Exact caps and prices change daily — use live quotes above."
+    "24h quote volume (Binance): BTC ≈ $693,185,306, ETH ≈ $354,886,184 — liquidity snapshot only, not full market volume.",
+    "Near-term crypto prices often react to macro (rates, USD, risk appetite) and to large-cap ETF / institutional flow headlines.",
+    "Educational note: cryptocurrencies are highly volatile; this digest is not a buy/sell recommendation."
   ],
   "headlines": [
     {
-      "title": "BTC & ETH prices pulled back in early August sessions despite shifting geopolitical headlines",
-      "source": "Yahoo Finance",
-      "url": "https://finance.yahoo.com/personal-finance/investing/article/bitcoin-and-ethereum-prices-today-monday-august-3-2026-prices-pulling-back-this-morning-despite-de-escalation-with-iran-131220661.html",
-      "date": "2026-08-03"
+      "title": "Crypto for Advisors: Europe's crypto rules, U.S. Preview",
+      "source": "CoinDesk",
+      "url": "https://www.coindesk.com/coindesk-indices/2026/08/06/crypto-for-advisors-europe-s-crypto-rules-u-s-preview",
+      "date": "2026-08-06"
     },
     {
-      "title": "Fed rate hold: implications discussed for Bitcoin, Ethereum and broader crypto in August",
-      "source": "Bitcoin Foundation / market commentary",
-      "url": "https://bitcoinfoundation.org/news/altcoins/fed-holds-rates-heres-what-the-decision-means-for-bitcoin-ethereum-and-altcoins-in-august/",
-      "date": "2026-07-30"
+      "title": "Bitcoin’s low volatility doesn’t necessarily mean low risk",
+      "source": "CoinDesk",
+      "url": "https://www.coindesk.com/daybook-us/2026/08/06/bitcoin-s-low-volatility-doesn-t-necessarily-mean-low-risk",
+      "date": "2026-08-06"
     },
     {
-      "title": "August 2026 setup: BTC/ETH consolidating after July pressure (technical overview)",
-      "source": "Coinpedia",
-      "url": "https://coinpedia.org/price-analysis/bitcoin-ethereum-and-xrp-price-prediction-for-august-2026-can-the-bullish-momentum-continue/",
-      "date": "2026-07-31"
+      "title": "Why Sandisk and Western Digital crashed 10% and what it means for bitcoin",
+      "source": "CoinDesk",
+      "url": "https://www.coindesk.com/markets/2026/08/06/why-sandisk-and-western-digital-crashed-10-and-what-it-means-for-bitcoin",
+      "date": "2026-08-06"
+    },
+    {
+      "title": "Bitcoin, ether benefit as traders seek safety of largest tokens",
+      "source": "CoinDesk",
+      "url": "https://www.coindesk.com/markets/2026/08/06/bitcoin-ether-benefit-as-traders-seek-safety-of-largest-tokens",
+      "date": "2026-08-06"
+    },
+    {
+      "title": "Live updates: BTC holding just above $64,000 ahead of Friday's key jobs data",
+      "source": "CoinDesk",
+      "url": "https://www.coindesk.com/tech/2026/08/06/live-updates-bitcoin-nears-usd65-000-as-oil-inflation-hopes-keep-macro-bid-alive",
+      "date": "2026-08-06"
+    },
+    {
+      "title": "Bitcoin developers flag 85 critical bugs in an \"extremely bad\" situation",
+      "source": "CoinDesk",
+      "url": "https://www.coindesk.com/tech/2026/08/06/bitcoin-developers-flag-85-critical-bugs-in-an-extremely-bad-situation",
+      "date": "2026-08-06"
     }
   ],
-  "disclaimer": "Educational weekly summary only. Not financial advice. Headlines and figures may lag; verify with primary sources and the live prices on this page."
+  "disclaimer": "Educational weekly summary generated automatically from public market APIs and RSS feeds. Not financial advice. Figures are a snapshot at script run time; verify with live prices and primary sources."
 }

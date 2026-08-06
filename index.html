@@ -3,15 +3,63 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Tales of a Young Investor — financial education for the average retail investor worldwide. Dedicated in memory of a late father." />
+  <title>Tales of a Young Investor | Financial Education, Crypto Basics &amp; S&amp;P 500 for Retail Investors</title>
+  <meta name="description" content="Free financial education for the average retail investor: personal Bitcoin and Ethereum lessons, long-term S&amp;P 500 investing ideas, live prices, white papers, and plain-language market explainers. Educational content — not personalized financial advice." />
+  <meta name="keywords" content="financial education, retail investor, crypto investing, Bitcoin, Ethereum, S&amp;P 500, long-term investing, investment basics, cryptocurrency education, what is Bitcoin, index funds education" />
+  <meta name="author" content="Tales of a Young Investor" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://talesofayounginvestor.com/" />
+  <!-- Open Graph / social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Tales of a Young Investor" />
+  <meta property="og:title" content="Tales of a Young Investor | Financial Education for Retail Investors" />
+  <meta property="og:description" content="Personal lessons on Bitcoin, Ethereum, and long-term S&amp;P 500 investing for average retail investors worldwide. Education only — not financial advice." />
+  <meta property="og:url" content="https://talesofayounginvestor.com/" />
+  <meta property="og:image" content="https://talesofayounginvestor.com/images/latest-crypto-hub.jpg" />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Tales of a Young Investor | Financial Education" />
+  <meta name="twitter:description" content="Crypto and S&amp;P 500 education for average retail investors. Personal story, live prices, white papers." />
+  <meta name="twitter:image" content="https://talesofayounginvestor.com/images/latest-crypto-hub.jpg" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
   <!-- Baseline CSP for static page: no plugins, limited frames/connect, no form posts -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'none'; img-src 'self' data: blob: https://embed.tawk.to https://*.tawk.to; font-src 'self' https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://embed.tawk.to; script-src 'self' 'unsafe-inline' https://embed.tawk.to; connect-src 'self' https://api.binance.com https://api.coinbase.com https://api.exchange.coinbase.com https://query1.finance.yahoo.com https://query2.finance.yahoo.com https://r.jina.ai https://stooq.com https://*.tawk.to wss://*.tawk.to; frame-src https://s.tradingview.com https://www.tradingview.com https://embed.tawk.to https://*.tawk.to; child-src https://s.tradingview.com https://embed.tawk.to; upgrade-insecure-requests" />
-  <title>Tales of a Young Investor</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Source+Sans+3:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "Tales of a Young Investor",
+        "alternateName": "TalesOfaYoungInvestor",
+        "url": "https://talesofayounginvestor.com/",
+        "description": "Financial education for average retail investors: Bitcoin, Ethereum, and long-term S&P 500 investing lessons.",
+        "inLanguage": "en"
+      },
+      {
+        "@type": "WebPage",
+        "name": "Tales of a Young Investor",
+        "url": "https://talesofayounginvestor.com/",
+        "isPartOf": { "@type": "WebSite", "url": "https://talesofayounginvestor.com/" },
+        "about": [
+          { "@type": "Thing", "name": "Financial education" },
+          { "@type": "Thing", "name": "Cryptocurrency" },
+          { "@type": "Thing", "name": "S&P 500" },
+          { "@type": "Thing", "name": "Retail investing" }
+        ],
+        "audience": {
+          "@type": "Audience",
+          "audienceType": "Average retail investors"
+        },
+        "disclaimer": "Educational content only. Not financial, investment, tax, or legal advice."
+      }
+    ]
+  }
+  </script>
   <style>
     :root {
       --bg-deep: #0a0f14;
@@ -60,24 +108,28 @@
     }
 
     /* Side artwork: crypto brothers (left) · Wall Street / S&P 500 (right)
-       ~2× previous size; text drawn on the picture via overlay */
+       Positioned below sticky header so full image is visible (not clipped). */
     .side-art {
       display: none;
       position: fixed;
-      top: 50%;
-      transform: translateY(-46%);
+      /* Start below header+prices; JS may refine --header-offset */
+      top: calc(var(--header-offset, 300px) + 1rem);
+      bottom: 5.75rem; /* leave room for Live chat on the left */
+      transform: none;
       z-index: 5;
-      width: min(336px, 24vw);
-      max-width: 360px;
+      width: min(300px, 22vw);
+      max-width: 320px;
+      max-height: calc(100vh - var(--header-offset, 300px) - 6.75rem);
       pointer-events: none;
+      overflow: visible;
     }
 
     .side-art-left {
-      left: max(0.5rem, calc((100vw - var(--max) - 720px) / 4));
+      left: max(0.5rem, calc((100vw - var(--max) - 680px) / 4));
     }
 
     .side-art-right {
-      right: max(0.5rem, calc((100vw - var(--max) - 720px) / 4));
+      right: max(0.5rem, calc((100vw - var(--max) - 680px) / 4));
     }
 
     .side-art figure,
@@ -132,21 +184,30 @@
       position: relative;
       display: block;
       width: 100%;
+      max-height: inherit;
       overflow: hidden;
+      border-radius: 18px;
     }
 
     .side-art img {
       display: block;
       width: 100%;
       height: auto;
+      max-height: calc(100vh - var(--header-offset, 300px) - 6.75rem);
       aspect-ratio: 2 / 3;
-      object-fit: cover;
+      object-fit: contain; /* full picture visible, not cropped */
+      object-position: center top;
+      background: #0c1620;
       transition: transform 0.45s ease;
     }
 
     .side-art-link:hover img,
     .side-art-link:focus-visible img {
-      transform: scale(1.04);
+      transform: scale(1.02);
+    }
+
+    .side-art-link {
+      max-height: 100%;
     }
 
     /* Text written on the picture */
@@ -1403,21 +1464,23 @@
     /* On wide screens, sit just right of the left side picture so it stays visible */
     @media (min-width: 1280px) {
       .chat-fab {
-        left: max(1.1rem, calc(min(280px, 20vw) + 1.35rem));
+        left: max(1.1rem, calc(min(300px, 22vw) + 1.35rem));
         bottom: 1.35rem;
       }
       .chat-panel {
-        left: max(1.1rem, calc(min(280px, 20vw) + 1.35rem));
+        left: max(1.1rem, calc(min(300px, 22vw) + 1.35rem));
       }
+      /* Side art already uses top: header-offset; keep full image via object-fit: contain */
       .side-art {
-        max-height: min(58vh, 520px);
-        top: 46%;
-        transform: translateY(-50%);
+        top: calc(var(--header-offset, 300px) + 1.25rem);
+        bottom: 5.75rem;
+        transform: none;
+        max-height: calc(100vh - var(--header-offset, 300px) - 7rem);
       }
       .side-art img {
-        max-height: min(52vh, 480px);
+        max-height: calc(100vh - var(--header-offset, 300px) - 7rem);
         width: 100%;
-        object-fit: cover;
+        object-fit: contain;
       }
     }
 

@@ -1,39 +1,57 @@
 {
   "version": 1,
   "topic": "sp500",
-  "weekOf": "2026-08-04",
-  "updatedAt": "2026-08-06T12:00:00Z",
+  "weekOf": "2026-08-03",
+  "updatedAt": "2026-08-06T18:34:04Z",
   "title": "Weekly S&P 500 digest",
-  "summary": "First week of August 2026: U.S. equities rebounded as diplomacy headlines and strong earnings narratives supported risk assets. The S&P 500 posted a fresh record close in early August (first in about two months) and was reported up roughly low-double-digits for the year 2026 in contemporaneous market coverage. Use the live SPY quote and chart on this page for today’s level.",
+  "summary": "Automated weekly digest for week of 2026-08-03. SPY (SPDR S&P 500 ETF Trust) reference price at capture: $769.20 (day change vs prior close ≈ +3.71%). SPY is a common retail proxy for the S&P 500 index. Headlines were collected from public market RSS feeds. Use the live SPY quote and chart on the site page for the latest level.",
   "technical": [
-    "The S&P 500 is a cap-weighted index of ~500 large U.S. companies; mega-cap tech/AI names can still dominate daily index moves even when the average stock behaves differently.",
-    "Early August tape: sharp upside sessions after geopolitical de-escalation hopes, with the index reclaiming/pressing recent highs — some technicians also warned that violent surges near highs can appear near exhaustion points (not a timing signal).",
-    "Retail access remains mainly via index funds/ETFs such as SPY; volume and liquidity in SPY make it a practical proxy for watching the index in real time."
+    "SPY last print $769.20 — liquid ETF tracking the S&P 500 large-cap U.S. equity index.",
+    "Index technicals investors watch: trend vs major moving averages, market breadth, sector leadership, and volatility (VIX context in news).",
+    "Cap-weighted structure means mega-cap names can dominate short-term S&P 500 / SPY moves."
   ],
   "financial": [
-    "Earnings: mid-year 2026 outlooks still emphasized strong S&P 500 profit growth (analyst commentary often cited full-year growth estimates in the ~20%+ zone after upside surprise seasons).",
-    "Macro: rates, inflation, energy prices, and geopolitics (including Middle East diplomacy/oil) remained the main cross-asset drivers alongside AI-related capital spending.",
-    "Strategist targets vary widely (examples in 2026 research spanned elevated year-end/mid-2027 levels such as ~7,800–8,200 style ranges from various banks) — targets are opinions, not guarantees."
+    "Session snapshot day move for SPY ≈ +3.71% vs previous close at data capture.",
+    "Financial drivers often include corporate earnings, interest-rate expectations, inflation data, and geopolitical risk headlines.",
+    "Educational note: equities can fall as well as rise; this digest is not personalized investment advice."
   ],
   "headlines": [
     {
-      "title": "S&P 500 hits record close; earnings strength and calmer geopolitics cited as supports",
-      "source": "Reuters",
-      "url": "https://www.reuters.com/business/us-stock-market-could-ride-earnings-strength-more-gains-after-sp-500-hits-record-2026-08-05/",
-      "date": "2026-08-05"
+      "title": "AMD falls as investors demand bigger AI payoff",
+      "source": "Yahoo Markets",
+      "url": "https://finance.yahoo.com/technology/ai/articles/amd-falls-as-investors-seek-bigger-ai-payoff-082709887.html",
+      "date": ""
     },
     {
-      "title": "Stocks rally, oil slides on Middle East diplomacy hopes (market session coverage)",
-      "source": "Wall Street Journal live coverage",
-      "url": "https://www.wsj.com/livecoverage/stock-market-today-dow-sp-500-nasdaq-08-03-2026",
-      "date": "2026-08-03"
+      "title": "Gran Tierra soars on $1.3 billion South America sale",
+      "source": "Yahoo Markets",
+      "url": "https://finance.yahoo.com/energy/articles/gran-tierra-soars-1-3-083100939.html",
+      "date": ""
     },
     {
-      "title": "Analyst note: violent S&P 500 surge near highs draws technical caution",
-      "source": "CNBC",
-      "url": "https://www.cnbc.com/2026/08/05/sp-500-is-experiencing-a-violent-surge-often-seen-at-key-market-tops.html",
-      "date": "2026-08-05"
+      "title": "AI Infrastructure Backlog: How Dell, HPE, SMCI, and GE Vernova Are Positioned",
+      "source": "Yahoo Markets",
+      "url": "https://finance.yahoo.com/technology/ai/articles/ai-infrastructure-backlog-dell-hpe-082249164.html",
+      "date": ""
+    },
+    {
+      "title": "Europe tackles 2028 loan maturity wall faster than expected, but software lags",
+      "source": "Yahoo Markets",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/europe-tackles-2028-loan-maturity-080033956.html",
+      "date": ""
+    },
+    {
+      "title": "Blackstone Stock: Analyst Estimates & Ratings",
+      "source": "Yahoo Markets",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/blackstone-stock-analyst-estimates-ratings-085026086.html",
+      "date": ""
+    },
+    {
+      "title": "Do Wall Street Analysts Like Oracle Stock?",
+      "source": "Yahoo Markets",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/wall-street-analysts-oracle-stock-085348097.html",
+      "date": ""
     }
   ],
-  "disclaimer": "Educational weekly summary only. Not financial advice. Index levels and forecasts change; verify with primary sources and the live SPY data on this page."
+  "disclaimer": "Educational weekly summary generated automatically from public market APIs and RSS feeds. Not financial advice. Figures are a snapshot at script run time; verify with live prices and primary sources."
 }

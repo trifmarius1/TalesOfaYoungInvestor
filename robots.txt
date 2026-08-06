@@ -1,10 +1,13 @@
-# Public educational site — do not index private tooling paths
+# Tales of a Young Investor — crawl rules
 User-agent: *
 Allow: /
 Disallow: /scripts/
 Disallow: /Tales_of_a_Young_Investor.docx
 Disallow: /*.docx$
-Disallow: /*.htaccess$
+Disallow: /.htaccess
 Disallow: /private/
+Disallow: /Security_Testing_Report.html
+Disallow: /scripts/
 
-Sitemap:
+# Preferred sitemap (update domain if you use a different .com)
+Sitemap: https://talesofayounginvestor.com/sitemap.xml

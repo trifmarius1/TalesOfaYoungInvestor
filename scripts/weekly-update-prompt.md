@@ -1,6 +1,35 @@
 # Weekly market digest update (Tales of a Young Investor)
 
-Run this every week (or via the durable Grok scheduler). Goal: refresh JSON digests that power the “Latest” pages.
+## Preferred: fully automatic (NO AI)
+
+A Python script updates digests by itself using public market APIs + RSS feeds:
+
+```bat
+scripts\run-weekly-update.bat
+```
+
+or:
+
+```bat
+python scripts\update_weekly_digests.py
+```
+
+Install Windows weekly schedule (Mondays 09:00):
+
+```bat
+scripts\install-weekly-task.bat
+```
+
+That is the path that runs without Grok/AI help.
+
+---
+
+## Optional: AI-assisted rewrite (Grok scheduler)
+
+The steps below are **optional** if you want richer narrative summaries written by an AI agent.
+They are **not required** for automatic weekly updates.
+
+Run this every week (or via a durable Grok scheduler) only if you want AI prose. Goal: refresh JSON digests that power the “Latest” pages.
 
 ## Files to update (only these)
 
