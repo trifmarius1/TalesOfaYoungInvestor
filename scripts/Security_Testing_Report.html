@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Security Testing Report — Tales of a Young Investor</title>
+  <style>
+    @page { margin: 2cm; }
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: #1a1a1a;
+      line-height: 1.55;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 3rem;
+      background: #f7f8fa;
+    }
+    .sheet {
+      background: #fff;
+      border: 1px solid #d0d7de;
+      border-radius: 8px;
+      padding: 2rem 2.25rem 2.5rem;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+    }
+    h1 { color: #1f4e79; font-size: 1.75rem; margin: 0 0 0.35rem; text-align: center; }
+    .subtitle { text-align: center; color: #444; margin-bottom: 1.25rem; }
+    .meta { font-size: 0.92rem; color: #555; margin: 0.2rem 0; }
+    .result {
+      background: #e8f5e9;
+      border: 1px solid #a5d6a7;
+      color: #1b5e20;
+      font-weight: 700;
+      padding: 0.75rem 1rem;
+      border-radius: 6px;
+      margin: 1rem 0 1.5rem;
+    }
+    h2 { color: #1f4e79; font-size: 1.25rem; margin: 1.75rem 0 0.65rem; border-bottom: 2px solid #1f4e79; padding-bottom: 0.25rem; }
+    h3 { color: #2e75b6; font-size: 1.05rem; margin: 1.15rem 0 0.45rem; }
+    p { margin: 0.45rem 0 0.65rem; }
+    ul, ol { margin: 0.35rem 0 0.85rem 1.25rem; }
+    li { margin: 0.25rem 0; }
+    table { width: 100%; border-collapse: collapse; margin: 0.75rem 0 1.25rem; font-size: 0.88rem; }
+    th, td { border: 1px solid #ccc; padding: 0.45rem 0.5rem; vertical-align: top; text-align: left; }
+    th { background: #1f4e79; color: #fff; }
+    tr:nth-child(even) td { background: #f5f7fa; }
+    .label { font-weight: 700; color: #1f4e79; }
+    .why { background: #f0f4f8; border-left: 4px solid #2e75b6; padding: 0.55rem 0.75rem; margin: 0.4rem 0 0.85rem; }
+    .warn { background: #fff8e1; border-left: 4px solid #f9a825; padding: 0.55rem 0.75rem; margin: 0.65rem 0; }
+    footer { margin-top: 2rem; font-size: 0.85rem; color: #666; text-align: center; }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .sheet { box-shadow: none; border: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+    <h1>Security Testing Report</h1>
+    <p class="subtitle">Website: <strong>Tales of a Young Investor</strong></p>
+
+    <p class="meta"><span class="label">Document type:</span> Security test and remediation record</p>
+    <p class="meta"><span class="label">Site path:</span> D:\YoungInvestor (static HTML / CSS / JavaScript educational website)</p>
+    <p class="meta"><span class="label">Report date:</span> 6 August 2026</p>
+    <p class="meta"><span class="label">Prepared by:</span> Grok (xAI) during site build and hardening sessions</p>
+
+    <div class="result">
+      Overall result: PASS for a static educational site — no critical secrets or classic remote code-execution patterns found in site code. Residual risks remain (third parties, social engineering, public hosting practices).
+    </div>
+
+    <h2>1. Purpose of this document</h2>
+    <p>
+      This report records <strong>what was tested</strong> for security, <strong>how testing was performed</strong>,
+      <strong>what was found</strong>, <strong>what was fixed</strong>, and <strong>why</strong> those fixes were applied.
+      The goal is to reduce risk from casual attackers, automated scanners, and AI-assisted hacking tools, while remaining honest about residual risk.
+    </p>
+    <div class="warn">
+      <strong>Important:</strong> No website can be guaranteed 100% “unhackable.” This site has no server-side user accounts or database.
+      Remaining risks include third-party services (chat, charts, market APIs), phishing of your chat password, and device security.
+    </div>
+
+    <h2>2. System under test</h2>
+    <h3>2.1 Nature of the application</h3>
+    <ul>
+      <li>Static website: HTML, CSS, and JavaScript only.</li>
+      <li>No server-side login, no SQL database, no payment processing, no user password store on the site.</li>
+      <li>Local viewing via Python <code>http.server</code> (<code>start-site.bat</code>) and optional Apache/Netlify headers when hosted.</li>
+      <li>Live features: market prices (Binance / Coinbase / Yahoo / jina / Stooq), charts (TradingView), weekly digests (local JSON/JS), live chat (Tawk.to widget).</li>
+    </ul>
+    <h3>2.2 Main files reviewed</h3>
+    <ul>
+      <li><code>index.html</code> — main page, security helpers, prices, charts, navigation, live chat loader</li>
+      <li><code>crypto-latest.html</code>, <code>sp500-latest.html</code> — latest hubs and weekly digests</li>
+      <li><code>crypto-whitepapers.html</code>, <code>wall-street-sp500-history.html</code>, <code>tales-whitepaper.html</code></li>
+      <li><code>js/contact-config.js</code>, <code>js/weekly-digest.js</code>, <code>js/weekly-*-data.js</code></li>
+      <li><code>data/weekly-crypto.json</code>, <code>data/weekly-sp500.json</code></li>
+      <li><code>.htaccess</code>, <code>_headers</code>, <code>robots.txt</code>, <code>start-site.bat</code>, <code>scripts/*</code></li>
+    </ul>
+
+    <h2>3. How testing was performed</h2>
+    <h3>3.1 Methods</h3>
+    <ol>
+      <li><strong>Manual code review</strong> — search for dangerous patterns (<code>innerHTML</code>, <code>eval</code>, passwords, open redirects, unvalidated <code>fetch</code>, <code>document.write</code>).</li>
+      <li><strong>Automated scan (Python)</strong> — walk HTML/JS/JSON/text for credential-like strings, <code>innerHTML</code>, <code>eval</code>; validate weekly JSON; assert CSP and allowlists exist in <code>index.html</code>.</li>
+      <li><strong>Configuration review</strong> — Tawk contact config contains only public Property/Widget IDs; no account password in the project.</li>
+      <li><strong>API / path logic review</strong> — market endpoints and chart symbols restricted to fixed allowlists; proxy targets limited; localStorage quote validation.</li>
+      <li><strong>Local server behavior checks</strong> — wrong directory listing, HTTPS vs HTTP errors, 404 after bad <code>--directory</code> path (how the site is run).</li>
+      <li><strong>Self-test after fixes</strong> — re-run assertions: <strong>SECURITY SELF-TEST: PASS</strong>.</li>
+    </ol>
+    <h3>3.2 What this was not</h3>
+    <ul>
+      <li>Not a paid external penetration test or red-team engagement.</li>
+      <li>Not exploitation of third-party services (Tawk, Binance, Yahoo, TradingView).</li>
+      <li>Not a social-engineering test of the owner’s email/phone.</li>
+    </ul>
+    <p><em>This is a build-time security engineering review and remediation log, not an ISO certification.</em></p>
+
+    <h2>4. Test areas — findings, fixes, and why</h2>
+
+    <h3>4.1 Secrets and credentials</h3>
+    <p><span class="label">How tested:</span> Full-text scan of project files; manual review of <code>contact-config.js</code>.</p>
+    <p><span class="label">Found:</span> Risk that a Tawk account password could be embedded in site files. Public Tawk Property ID and Widget ID are present (expected for the free widget).</p>
+    <p><span class="label">Fixed / controlled:</span> Password was refused for storage in code. Only <code>tawkPropertyId</code> and <code>tawkWidgetId</code> are stored. Documentation forbids passwords in the repo.</p>
+    <div class="why"><span class="label">Why:</span> Static files are world-readable when hosted. A password in JavaScript would allow full takeover of the chat account. Widget IDs are designed to be public.</div>
+
+    <h3>4.2 Cross-site scripting (XSS)</h3>
+    <p><span class="label">How tested:</span> Search for <code>innerHTML</code>, <code>document.write</code>, <code>eval</code>; review of chat UI, weekly digest renderer, price cards, error messages.</p>
+    <p><span class="label">Found:</span> Chart-error paths previously used <code>innerHTML</code> to inject HTML links (unsafe pattern if fed remote text).</p>
+    <p><span class="label">Fixed:</span> Replaced with <code>createElement</code> / <code>textContent</code> helpers. Weekly digests render only via <code>textContent</code>. Chat panel builds DOM nodes safely.</p>
+    <div class="why"><span class="label">Why:</span> XSS is a primary goal of automated and AI-assisted scanners. Remote or proxy data must never become HTML without sanitization.</div>
+
+    <h3>4.3 Prototype pollution via JSON</h3>
+    <p><span class="label">How tested:</span> Review of all <code>JSON.parse</code> call sites for price APIs, digests, and localStorage.</p>
+    <p><span class="label">Found:</span> Standard <code>JSON.parse</code> on untrusted data can introduce dangerous keys such as <code>__proto__</code> in some application patterns.</p>
+    <p><span class="label">Fixed:</span> Introduced <code>safeJsonParse</code> with a reviver that drops <code>__proto__</code>, <code>constructor</code>, and <code>prototype</code>. Used for market APIs, storage, and digests.</p>
+    <div class="why"><span class="label">Why:</span> Defense in depth against pollution gadgets if future code merges objects carelessly.</div>
+
+    <h3>4.4 Open redirects and window.open abuse</h3>
+    <p><span class="label">How tested:</span> Review of <code>window.open</code> and dynamic navigation (side art, white papers, charts).</p>
+    <p><span class="label">Found:</span> Unrestricted <code>window.open</code> could be abused if a future change passed user-controlled URLs.</p>
+    <p><span class="label">Fixed:</span> <code>isAllowedOpenUrl</code> + <code>safeWindowOpen</code> allowlist (local pages + known HTTPS resources). White-paper page only opens fixed Bitcoin/Ethereum URLs.</p>
+    <div class="why"><span class="label">Why:</span> Prevents phishing redirects if parameters or digests are ever compromised.</div>
+
+    <h3>4.5 Network fetch and browser request abuse</h3>
+    <p><span class="label">How tested:</span> Review of all <code>fetch()</code> URLs for prices, history, proxies, digests.</p>
+    <p><span class="label">Found:</span> Generic CORS proxies (allorigins, corsproxy.io) could return attacker-controlled bodies. Free-form API symbols would allow unexpected requests.</p>
+    <p><span class="label">Fixed:</span> Removed untrusted generic proxies. Host allowlist only (Binance, Coinbase, Yahoo, jina, Stooq, Tawk). Fixed market symbols (BTCUSDT, ETHUSDT, SPY, etc.). Timeouts, <code>credentials: omit</code>, response size limits. Stooq history locked to <code>spy.us</code> only.</p>
+    <div class="why"><span class="label">Why:</span> Limits malicious payload injection and unexpected data exfiltration through random endpoints.</div>
+
+    <h3>4.6 Live market data reliability vs security</h3>
+    <p><span class="label">How tested:</span> Observed empty/flickering S&amp;P price; reviewed show/hide logic and proxy failures.</p>
+    <p><span class="label">Found:</span> Hiding the SPY card on every failed refresh caused flicker; over-reliance on flaky proxies.</p>
+    <p><span class="label">Fixed:</span> Always show SPY card; cache last good quote in memory + localStorage with validation; race allowlisted sources; jina only for known Yahoo/Stooq targets with validated JSON.</p>
+    <div class="why"><span class="label">Why:</span> Improves availability without accepting unvalidated storage or unbounded remote content.</div>
+
+    <h3>4.7 Content Security Policy (CSP) and headers</h3>
+    <p><span class="label">How tested:</span> Inspect meta CSP on HTML pages; review <code>.htaccess</code> and <code>_headers</code>.</p>
+    <p><span class="label">Found:</span> Initially weak/no CSP; third-party scripts need explicit allow rules.</p>
+    <p><span class="label">Fixed:</span> CSP on main pages; hosting headers for nosniff, frame options, referrer policy, permissions policy; <code>robots.txt</code> for scripts/docx.</p>
+    <div class="why"><span class="label">Why:</span> Reduces impact of injected scripts and clickjacking when headers apply. Note: Python’s simple server does not apply <code>.htaccess</code>.</div>
+
+    <h3>4.8 Third-party embeds (TradingView, Tawk.to)</h3>
+    <p><span class="label">How tested:</span> Review of iframe creation and Tawk script injection conditions.</p>
+    <p><span class="label">Found:</span> Full third-party script trust is required for these features.</p>
+    <p><span class="label">Fixed:</span> TradingView iframe uses fixed SPY parameters, sandbox attributes, restricted referrer. Tawk loads only after Property/Widget IDs pass strict checks. WhatsApp removed per owner request.</p>
+    <div class="why"><span class="label">Why:</span> Minimizes arbitrary third-party URL injection while keeping required features. Residual trust in Tawk/TradingView remains.</div>
+
+    <h3>4.9 Weekly internet digests</h3>
+    <p><span class="label">How tested:</span> Schema review of weekly JSON; loader and embedded JS fallback.</p>
+    <p><span class="label">Found:</span> Need weekly updates without executing remote HTML; <code>file://</code> often blocks JSON fetch.</p>
+    <p><span class="label">Fixed:</span> Schema validation, string length limits, https-only headlines, host allowlist, <code>textContent</code> rendering, embedded <code>js/weekly-*-data.js</code>, weekly update process documented.</p>
+    <div class="why"><span class="label">Why:</span> Keeps content fresh without turning digests into an XSS channel.</div>
+
+    <h3>4.10 Operational / local server issues</h3>
+    <p><span class="label">How tested:</span> User-reported symptoms while running <code>python -m http.server</code>.</p>
+    <p><span class="label">Found:</span></p>
+    <ul>
+      <li><code>https://localhost</code> → SSL protocol error (server is HTTP only).</li>
+      <li>Server started in user home → listed Desktop/Documents (privacy risk).</li>
+      <li>404 after broken <code>--directory</code> quoting (Windows trailing backslash in batch).</li>
+      <li>“Bad request version” when TLS handshake hit the HTTP server.</li>
+    </ul>
+    <p><span class="label">Fixed:</span> <code>start-site.bat</code> forces the site folder with <code>%~dp0.</code>, binds <code>127.0.0.1</code> only, prints correct HTTP URL, verifies <code>index.html</code>.</p>
+    <div class="why"><span class="label">Why:</span> Wrong document root can expose personal folders; bind to localhost reduces LAN exposure during local testing.</div>
+
+    <h3>4.11 Source document exposure</h3>
+    <p><span class="label">How tested:</span> Listing web root; Apache <code>FilesMatch</code> rules.</p>
+    <p><span class="label">Found:</span> Source Word file in web root would be downloadable if hosted naively.</p>
+    <p><span class="label">Fixed / mitigated:</span> Apache deny for <code>.docx</code>; <code>robots.txt</code> Disallow; recommendation not to upload private source docs publicly.</p>
+    <div class="why"><span class="label">Why:</span> Prevent accidental publication of the manuscript beyond the curated HTML white paper.</div>
+
+    <h2>5. Summary table of findings</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Area</th>
+          <th>Severity</th>
+          <th>Status</th>
+          <th>Action taken</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Password in site files</td><td>Critical if present</td><td>Prevented</td><td>Never stored; owner instructed</td></tr>
+        <tr><td>XSS (innerHTML)</td><td>High if exploited</td><td>Fixed</td><td>DOM textContent builders</td></tr>
+        <tr><td>Open window.open</td><td>Medium</td><td>Fixed</td><td>URL allowlist</td></tr>
+        <tr><td>Untrusted CORS proxies</td><td>Medium–High</td><td>Fixed</td><td>Removed; jina + direct only</td></tr>
+        <tr><td>JSON prototype keys</td><td>Medium</td><td>Fixed</td><td>safeJsonParse reviver</td></tr>
+        <tr><td>SPY price flicker/empty</td><td>Availability</td><td>Fixed</td><td>Cache + validation + race</td></tr>
+        <tr><td>Missing CSP/headers</td><td>Medium</td><td>Fixed</td><td>CSP meta + hosting headers</td></tr>
+        <tr><td>Local server wrong root</td><td>High (privacy)</td><td>Fixed</td><td>start-site.bat hardened</td></tr>
+        <tr><td>Third-party Tawk/TradingView</td><td>Accepted residual</td><td>Hardened</td><td>Sandbox + ID checks</td></tr>
+      </tbody>
+    </table>
+
+    <h2>6. Automated self-test results (final run)</h2>
+    <ul>
+      <li>SECURITY SELF-TEST: <strong>PASS</strong></li>
+      <li>No passwords in site files</li>
+      <li>No <code>innerHTML</code>/<code>eval</code> in <code>index.html</code></li>
+      <li>CSP + allowlists present</li>
+      <li>Digests use https-only headline links</li>
+      <li>Tawk public IDs only in <code>contact-config.js</code></li>
+      <li>Weekly JSON files parse successfully</li>
+    </ul>
+
+    <h2>7. Residual risks (accepted)</h2>
+    <ul>
+      <li>Public pages are readable by anyone who can reach the host (normal for websites).</li>
+      <li>Trust in Google Fonts, market APIs, TradingView, Tawk.to, and jina.ai.</li>
+      <li>CSP still allows <code>unsafe-inline</code> scripts because the design uses inline JS/CSS.</li>
+      <li>Python <code>http.server</code> does not enforce <code>.htaccess</code> security headers.</li>
+      <li>AI scanners may fingerprint the site; social engineering of the Tawk password remains a top risk.</li>
+      <li>If the Word source <code>.docx</code> is uploaded without deny rules, it may be downloadable.</li>
+    </ul>
+
+    <h2>8. Recommendations for the site owner</h2>
+    <ol>
+      <li>Change the Tawk password if it was ever shared outside a private channel; never store it in project files.</li>
+      <li>Use a Tawk alias so visitors do not see the login username.</li>
+      <li>When publishing online, use HTTPS hosting; keep <code>start-site.bat</code> for local use only.</li>
+      <li>Do not publish private <code>.docx</code> manuscripts unless intentional; prefer the curated HTML white paper.</li>
+      <li>Keep Android OS and the tawk.to app updated.</li>
+      <li>Re-run a security review after major feature changes (new forms, new third-party scripts, new APIs).</li>
+    </ol>
+
+    <h2>9. Conclusion</h2>
+    <p>
+      The <strong>Tales of a Young Investor</strong> website was reviewed with a focus on realistic threats against a static educational site
+      and against AI-assisted automated attacks. Critical mistakes (storing account passwords in the site, unrestricted HTML injection,
+      open fetch / open-redirect surfaces) were prevented or fixed. Availability issues around local serving and SPY pricing were
+      corrected without weakening validation.
+    </p>
+    <p>
+      <strong>Final engineering assessment:</strong> suitable security posture for a static educational site with live market widgets
+      and optional Tawk chat, provided the owner follows the residual-risk recommendations above.
+    </p>
+
+    <footer>
+      <p>Related notes: <code>scripts/SECURITY-AUDIT.txt</code> · <code>scripts/HOW-TO-LIVE-CHAT.txt</code></p>
+      <p>End of report · Open this file in a browser and use Print → Save as PDF if needed</p>
+    </footer>
+  </div>
+</body>
+</html>

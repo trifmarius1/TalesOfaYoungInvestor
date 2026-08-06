@@ -1,0 +1,36 @@
+# Security headers for Apache hosts (when this folder is served over HTTP/HTTPS)
+# Safe defaults for a static educational site.
+
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+  Header set Permissions-Policy "geolocation=(), microphone=(), camera=(), payment=(), usb=()"
+  Header set Cross-Origin-Opener-Policy "same-origin"
+  Header set Cross-Origin-Resource-Policy "same-site"
+  # CSP mirrors the page meta; keep in sync if you add third-party hosts
+  Header set Content-Security-Policy "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'none'; img-src 'self' data: blob: https://embed.tawk.to https://*.tawk.to; font-src 'self' https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://embed.tawk.to; script-src 'self' 'unsafe-inline' https://embed.tawk.to; connect-src 'self' https://api.binance.com https://api.coinbase.com https://api.exchange.coinbase.com https://query1.finance.yahoo.com https://query2.finance.yahoo.com https://r.jina.ai https://stooq.com https://*.tawk.to wss://*.tawk.to; frame-src https://s.tradingview.com https://www.tradingview.com https://embed.tawk.to https://*.tawk.to; child-src https://s.tradingview.com https://embed.tawk.to; upgrade-insecure-requests"
+</IfModule>
+
+# Block access to source Word document and hidden tooling if present
+<FilesMatch "(?i)\.(docx|doc|env|htaccess|md)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+</FilesMatch>
+
+# Do not list directory contents
+<IfModule mod_autoindex.c>
+  Options -Indexes
+</IfModule>
+
+# Allow weekly digest JSON (public, non-secret educational content)
+<FilesMatch "(?i)weekly-(crypto|sp500)\.json$">
+  <IfModule mod_headers.c>
+    Header set Cache-Control "no-cache, must-revalidate"
+    Header set X-Content-Type-Options "nosniff"
+  </IfModule>
+</FilesMatch>
+
+# Disable directory listing
+Options -Indexes

@@ -1,0 +1,70 @@
+HOW TO RECEIVE LIVE CHAT ON YOUR ANDROID PHONE
+==============================================
+No WhatsApp. This site uses free Tawk.to browser live chat.
+
+WHY NOT BUILT-IN CHAT ONLY?
+--------------------------
+The website is static HTML (no chat server). A free service like Tawk.to
+delivers messages to you on your phone in real time.
+
+SETUP (about 10 minutes)
+------------------------
+1. Create a free account: https://www.tawk.to
+2. In Tawk admin: Channels → Chat Widget
+3. Copy:
+   - Property ID
+   - Widget ID
+4. Edit the file:  js\contact-config.js
+   Example:
+     tawkPropertyId: "64f0yourPropertyId",
+     tawkWidgetId: "1hyourWidgetId",
+5. Save the file.
+6. Refresh the website (Ctrl+F5) while start-site.bat is running.
+7. On Android:
+   - Install the official app: "tawk.to"
+   - Log in with the same account
+   - Enable notifications
+   - Optional: long-press app → Add to Home screen (shortcut)
+
+HOW VISITORS CHAT
+-----------------
+- They open your site and click "Live chat"
+- Or use the Tawk widget bubble if shown
+- You reply from the tawk.to app on your phone
+
+OPTIONAL EMAIL
+--------------
+In contact-config.js you may set:
+  email: "you@example.com"
+This is NOT live chat; it opens the visitor's email app.
+
+PUBLIC SITE LATER
+-----------------
+When you host the site on the internet (not only localhost), the same
+Tawk chat works for visitors worldwide. Keep answering from the phone app.
+
+CHANGE THE NAME VISITORS SEE (not MariusT login)
+------------------------------------------------
+MariusT is only your login username. Visitors see your Display Name or Alias.
+
+Option A — change your profile display name
+1. dashboard.tawk.to → click your profile photo (bottom left)
+2. Edit Profile
+3. Set Display Name (e.g. "Young Investor" or "Site host")
+4. Save
+
+Option B — use an Alias (recommended for privacy)
+1. Profile photo (bottom left) → Edit Profile → Aliases
+2. Add Alias
+3. Display Name + optional title/photo
+4. Enable the alias
+5. When you join a chat (dashboard or Android app), choose that alias
+   so visitors see the alias instead of MariusT
+
+Official guide: https://help.tawk.to/article/creating-and-managing-aliases
+
+SECURITY
+--------
+- Only public widget IDs / optional email in contact-config.js
+- Never put passwords in that file
+- Do not give personalized financial advice in chat

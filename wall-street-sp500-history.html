@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'none'; img-src 'self' data:; font-src 'self' https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'self'; connect-src 'self'; upgrade-insecure-requests" />
+  <title>Wall Street &amp; the Beginning of the S&amp;P 500 — Tales of a Young Investor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a0f14;
+      --panel: rgba(12, 22, 32, 0.94);
+      --border: rgba(45, 212, 168, 0.28);
+      --gold: #d4af37;
+      --gold-soft: #e8d48b;
+      --teal: #2dd4a8;
+      --text: #e8eef4;
+      --muted: #9aabba;
+      --soft: #c5d0da;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Source Sans 3", system-ui, sans-serif;
+      background:
+        radial-gradient(ellipse 70% 50% at 80% 10%, rgba(45, 212, 168, 0.08), transparent 55%),
+        radial-gradient(ellipse 50% 40% at 10% 80%, rgba(212, 175, 55, 0.06), transparent 50%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+      padding: 2rem 1.25rem 3rem;
+    }
+    .wrap { max-width: 720px; margin: 0 auto; }
+    .back {
+      display: inline-block;
+      color: var(--teal);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+    }
+    .back:hover { text-decoration: underline; }
+    header {
+      text-align: center;
+      margin-bottom: 1.75rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .eyebrow {
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--teal);
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+    }
+    h1 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(1.85rem, 4.5vw, 2.6rem);
+      color: var(--gold-soft);
+      line-height: 1.2;
+      margin-bottom: 0.65rem;
+    }
+    .lead {
+      color: var(--muted);
+      font-size: 1.02rem;
+      max-width: 36rem;
+      margin: 0 auto;
+    }
+    .hero-img {
+      width: 100%;
+      max-height: 240px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      margin-bottom: 1.5rem;
+      display: block;
+    }
+    article {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.35rem 1.4rem 1.5rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.35);
+    }
+    article h2 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.45rem;
+      color: var(--gold-soft);
+      margin-bottom: 0.65rem;
+    }
+    article p {
+      color: var(--soft);
+      margin-bottom: 0.85rem;
+      font-size: 1.02rem;
+    }
+    article p:last-child { margin-bottom: 0; }
+    .year {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 0.35rem;
+    }
+    footer {
+      margin-top: 1.75rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    footer a { color: var(--teal); }
+    .note {
+      font-size: 0.88rem;
+      color: var(--muted);
+      border-left: 3px solid var(--gold);
+      padding: 0.65rem 0.9rem;
+      background: rgba(212, 175, 55, 0.06);
+      border-radius: 0 10px 10px 0;
+      margin-top: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a class="back" href="index.html">← Back to Tales of a Young Investor</a>
+    <header>
+      <p class="eyebrow">Traditional finance · Educational brief</p>
+      <h1>Wall Street &amp; the Beginning of the S&amp;P 500</h1>
+      <p class="lead">
+        A short history of Wall Street and how the S&amp;P 500 became the benchmark
+        many long-term investors still look to today.
+      </p>
+    </header>
+
+    <img
+      class="hero-img"
+      src="images/wall-street-sp500.jpg"
+      alt="Wall Street and traditional finance"
+      width="720"
+      height="240"
+    />
+
+    <article>
+      <span class="year">Origins</span>
+      <h2>What is Wall Street?</h2>
+      <p>
+        Wall Street is a short street in Lower Manhattan, New York City. Over time its name
+        became shorthand for the U.S. financial industry—banks, brokers, exchanges, and the
+        markets where companies and investors meet.
+      </p>
+      <p>
+        In the late 1700s, traders gathered near a wall that once stood on the edge of the
+        Dutch colonial settlement of New Amsterdam. In 1792, a group of brokers signed the
+        Buttonwood Agreement under a buttonwood tree on Wall Street, agreeing to trade
+        securities with one another under shared rules. That spirit of organized trading
+        helped lead toward what later became the New York Stock Exchange (NYSE).
+      </p>
+    </article>
+
+    <article>
+      <span class="year">Growth of markets</span>
+      <h2>From a local street to a global symbol</h2>
+      <p>
+        Through the 1800s and 1900s, Wall Street grew with the U.S. economy: railroads,
+        industry, telegraphs, and later technology all needed capital. Crashes and reforms
+        (including after 1929 and during later crises) shaped regulation, disclosure, and
+        investor protections.
+      </p>
+      <p>
+        Today “Wall Street” still means the NYSE area and, more broadly, mainstream
+        equities and institutional finance—contrasted in everyday talk with newer markets
+        such as cryptocurrency exchanges.
+      </p>
+    </article>
+
+    <article>
+      <span class="year">1923–1957</span>
+      <h2>The beginning of the S&amp;P 500 story</h2>
+      <p>
+        Standard Statistics Company began publishing a stock market index in the 1920s.
+        After merging with Poor’s Publishing, the firm became Standard &amp; Poor’s.
+        Early S&amp;P indices tracked a smaller set of companies and were refined over
+        decades as computing and market data improved.
+      </p>
+      <p>
+        The modern <strong>S&amp;P 500</strong> index was introduced in <strong>1957</strong>.
+        It is designed to represent about 500 of the largest U.S. publicly traded companies
+        across major sectors—not every stock in America, but a broad slice of the large-cap
+        market that many people treat as a proxy for “the U.S. stock market.”
+      </p>
+      <p>
+        Unlike picking one company, the index is diversified across many businesses. Over
+        long periods, broad U.S. large-cap indices have been widely studied as a simple
+        reference for long-term equity investing—though past performance never guarantees
+        future results.
+      </p>
+    </article>
+
+    <article>
+      <span class="year">How investors use it</span>
+      <h2>S&amp;P 500 funds and everyday investors</h2>
+      <p>
+        Most people do not buy all 500 stocks one by one. Instead they may use funds that
+        aim to track the index—for example exchange-traded funds (ETFs) such as SPY
+        (SPDR S&amp;P 500 ETF Trust), or similar products from other providers. Those
+        products trade on exchanges and are one common way retail investors get broad
+        exposure to the S&amp;P 500 idea.
+      </p>
+      <p>
+        Wall Street is the historic home of that marketplace; the S&amp;P 500 is one of the
+        best-known scoreboards of large U.S. company stock performance over time.
+      </p>
+      <p class="note">
+        This page is for general education only. It is not investment advice. Always do
+        your own research and consider speaking with a qualified advisor before investing.
+      </p>
+    </article>
+
+    <footer>
+      <p>Part of <a href="index.html">Tales of a Young Investor</a></p>
+      <p>Financial education for the average retail investor worldwide.</p>
+    </footer>
+  </div>
+</body>
+</html>

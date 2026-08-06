@@ -1,0 +1,52 @@
+# OS
+Thumbs.db
+Desktop.ini
+ehthumbs.db
+.DS_Store
+$RECYCLE.BIN/
+
+# Editors / IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Secrets and environment (never commit)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+credentials*.json
+secrets/
+
+# Dependencies
+node_modules/
+package-lock.json
+npm-debug.log*
+yarn-error.log*
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env.local
+
+# Local / private only
+private/
+*.local.html
+*.local.js
+
+# Logs and temp
+*.log
+tmp/
+temp/
+.cache/
+
+# Build artifacts
+dist/
+build/
+*.map

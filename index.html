@@ -1,0 +1,3710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Tales of a Young Investor — financial education for the average retail investor worldwide. Dedicated in memory of a late father." />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <!-- Baseline CSP for static page: no plugins, limited frames/connect, no form posts -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'none'; img-src 'self' data: blob: https://embed.tawk.to https://*.tawk.to; font-src 'self' https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://embed.tawk.to; script-src 'self' 'unsafe-inline' https://embed.tawk.to; connect-src 'self' https://api.binance.com https://api.coinbase.com https://api.exchange.coinbase.com https://query1.finance.yahoo.com https://query2.finance.yahoo.com https://r.jina.ai https://stooq.com https://*.tawk.to wss://*.tawk.to; frame-src https://s.tradingview.com https://www.tradingview.com https://embed.tawk.to https://*.tawk.to; child-src https://s.tradingview.com https://embed.tawk.to; upgrade-insecure-requests" />
+  <title>Tales of a Young Investor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Source+Sans+3:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #0a0f14;
+      --bg-panel: rgba(12, 22, 32, 0.88);
+      --bg-card: rgba(16, 28, 40, 0.92);
+      --border: rgba(64, 140, 120, 0.22);
+      --border-strong: rgba(212, 175, 55, 0.35);
+      --gold: #d4af37;
+      --gold-soft: #e8d48b;
+      --teal: #2dd4a8;
+      --teal-dim: #1a9b7a;
+      --red: #f07178;
+      --text: #e8eef4;
+      --text-muted: #9aabba;
+      --text-soft: #c5d0da;
+      --shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+      --radius: 14px;
+      --max: 920px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Offset native #anchor jumps for the tall sticky header (nav + live prices).
+       Without this, short sections like Chapter 6 sit under the header and look like
+       the next section (In Memory) was the target. */
+    .section,
+    #top {
+      scroll-margin-top: var(--header-offset, 280px);
+    }
+
+    body {
+      font-family: "Source Sans 3", system-ui, sans-serif;
+      color: var(--text);
+      background: var(--bg-deep);
+      line-height: 1.7;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Side artwork: crypto brothers (left) · Wall Street / S&P 500 (right)
+       ~2× previous size; text drawn on the picture via overlay */
+    .side-art {
+      display: none;
+      position: fixed;
+      top: 50%;
+      transform: translateY(-46%);
+      z-index: 5;
+      width: min(336px, 24vw);
+      max-width: 360px;
+      pointer-events: none;
+    }
+
+    .side-art-left {
+      left: max(0.5rem, calc((100vw - var(--max) - 720px) / 4));
+    }
+
+    .side-art-right {
+      right: max(0.5rem, calc((100vw - var(--max) - 720px) / 4));
+    }
+
+    .side-art figure,
+    .side-art-link {
+      margin: 0;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      box-shadow: var(--shadow), 0 0 40px rgba(0, 0, 0, 0.35);
+      pointer-events: auto;
+    }
+
+    .side-art-link {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+      transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+      position: relative;
+    }
+
+    .side-art-link:hover,
+    .side-art-link:focus-visible {
+      transform: translateY(-3px);
+      outline: none;
+    }
+
+    .side-art-left .side-art-link {
+      border-color: rgba(247, 147, 26, 0.45);
+      box-shadow: var(--shadow), 0 0 32px rgba(247, 147, 26, 0.18);
+    }
+
+    .side-art-left .side-art-link:hover,
+    .side-art-left .side-art-link:focus-visible {
+      border-color: rgba(247, 147, 26, 0.75);
+      box-shadow: var(--shadow), 0 0 40px rgba(247, 147, 26, 0.32);
+    }
+
+    .side-art-right .side-art-link {
+      border-color: rgba(45, 212, 168, 0.4);
+      box-shadow: var(--shadow), 0 0 32px rgba(45, 212, 168, 0.15);
+    }
+
+    .side-art-right .side-art-link:hover,
+    .side-art-right .side-art-link:focus-visible {
+      border-color: rgba(45, 212, 168, 0.65);
+      box-shadow: var(--shadow), 0 0 40px rgba(45, 212, 168, 0.28);
+    }
+
+    .side-art .img-frame {
+      position: relative;
+      display: block;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .side-art img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 2 / 3;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+
+    .side-art-link:hover img,
+    .side-art-link:focus-visible img {
+      transform: scale(1.04);
+    }
+
+    /* Text written on the picture */
+    .side-art .pic-label {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 2.4rem 0.75rem 0.9rem;
+      text-align: center;
+      background: linear-gradient(
+        180deg,
+        transparent 0%,
+        rgba(6, 10, 14, 0.55) 35%,
+        rgba(4, 8, 12, 0.92) 100%
+      );
+      pointer-events: none;
+    }
+
+    .side-art .pic-label-title {
+      display: block;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(1.05rem, 1.6vw, 1.35rem);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: 0.02em;
+      color: #fff8e8;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
+    }
+
+    .side-art .pic-label-sub {
+      display: block;
+      margin-top: 0.35rem;
+      font-size: clamp(0.72rem, 1vw, 0.85rem);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      line-height: 1.35;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
+    }
+
+    .side-art-left .pic-label-sub {
+      color: #ffd089;
+    }
+
+    .side-art-right .pic-label-sub {
+      color: #7dffc9;
+    }
+
+    .side-art figcaption {
+      display: none;
+    }
+
+    /* Room for larger side panels */
+    @media (min-width: 1280px) {
+      .side-art {
+        display: block;
+      }
+
+      .hero,
+      main,
+      footer,
+      .info-hubs,
+      .side-art-mobile {
+        position: relative;
+        z-index: 1;
+      }
+    }
+
+    @media (min-width: 1280px) and (max-width: 1600px) {
+      .side-art {
+        width: min(280px, 20vw);
+      }
+    }
+
+    /* Mobile / tablet: larger side cards under the hero */
+    @media (max-width: 1279px) {
+      .side-art-mobile {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+        max-width: min(720px, 96vw);
+        margin: 0 auto 1.75rem;
+        padding: 0 1.25rem;
+      }
+
+      .side-art-mobile figure,
+      .side-art-mobile .side-art-link {
+        margin: 0;
+        border-radius: 16px;
+        overflow: hidden;
+        border: 1px solid var(--border);
+        background: var(--bg-card);
+        box-shadow: var(--shadow);
+        display: block;
+        text-decoration: none;
+        color: inherit;
+        cursor: pointer;
+        position: relative;
+      }
+
+      .side-art-mobile .img-frame {
+        position: relative;
+        display: block;
+        width: 100%;
+      }
+
+      .side-art-mobile img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 2 / 3;
+        object-fit: cover;
+        min-height: 220px;
+      }
+
+      .side-art-mobile .pic-label {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        padding: 2rem 0.55rem 0.75rem;
+        text-align: center;
+        background: linear-gradient(
+          180deg,
+          transparent 0%,
+          rgba(6, 10, 14, 0.6) 40%,
+          rgba(4, 8, 12, 0.94) 100%
+        );
+      }
+
+      .side-art-mobile .pic-label-title {
+        display: block;
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: #fff8e8;
+        line-height: 1.2;
+      }
+
+      .side-art-mobile .pic-label-sub {
+        display: block;
+        margin-top: 0.3rem;
+        font-size: 0.75rem;
+        font-weight: 700;
+        line-height: 1.35;
+      }
+
+      .side-art-mobile .cap-crypto {
+        border-color: rgba(247, 147, 26, 0.4);
+      }
+
+      .side-art-mobile .cap-crypto .pic-label-sub {
+        color: #ffd089;
+      }
+
+      .side-art-mobile .cap-wall {
+        border-color: rgba(45, 212, 168, 0.4);
+      }
+
+      .side-art-mobile .cap-wall .pic-label-sub {
+        color: #7dffc9;
+      }
+
+      .side-art-mobile figcaption {
+        display: none;
+      }
+    }
+
+    @media (min-width: 1280px) {
+      .side-art-mobile {
+        display: none;
+      }
+    }
+
+    /* Financial chart structure background */
+    .market-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        radial-gradient(ellipse 80% 50% at 20% 10%, rgba(45, 212, 168, 0.08), transparent 55%),
+        radial-gradient(ellipse 60% 40% at 80% 80%, rgba(212, 175, 55, 0.07), transparent 50%),
+        radial-gradient(ellipse 50% 60% at 50% 50%, rgba(20, 40, 55, 0.9), var(--bg-deep));
+    }
+
+    .market-bg::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.45;
+      background-image:
+        linear-gradient(rgba(45, 212, 168, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(45, 212, 168, 0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse 90% 80% at 50% 40%, black 20%, transparent 75%);
+    }
+
+    .chart-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      width: 100%;
+      height: 100%;
+      opacity: 0.55;
+      pointer-events: none;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(16px);
+      background: rgba(8, 14, 20, 0.85);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.5rem;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+      transition: opacity 0.15s;
+    }
+
+    .brand:hover,
+    .brand:focus-visible {
+      opacity: 0.9;
+      outline: none;
+    }
+
+    .brand:hover .brand-title,
+    .brand:focus-visible .brand-title {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .brand-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--gold-soft);
+    }
+
+    .hero h1 a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .hero h1 a:hover,
+    .hero h1 a:focus-visible {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      outline: none;
+    }
+
+    .footer-title a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .footer-title a:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .brand-tag {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem 1rem;
+    }
+
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--teal);
+    }
+
+    /* Live prices */
+    .price-ticker {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 1.25rem 1rem;
+    }
+
+    .price-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .price-card[hidden] {
+      display: none !important;
+    }
+
+    @media (max-width: 720px) {
+      .price-row {
+        grid-template-columns: 1fr;
+      }
+      nav {
+        width: 100%;
+      }
+    }
+
+    /* Live animated asset logos */
+    .live-logos {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      padding: 0.35rem 1.25rem 0.85rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .live-logo {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.35rem;
+      text-decoration: none;
+      color: inherit;
+      background: none;
+      border: none;
+      font: inherit;
+      cursor: default;
+      padding: 0.25rem;
+    }
+
+    .live-logo.clickable-logo {
+      cursor: pointer;
+    }
+
+    .live-logo-mark {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      position: relative;
+      box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.1);
+    }
+
+    .live-logo-mark svg {
+      width: 30px;
+      height: 30px;
+      display: block;
+      position: relative;
+      z-index: 1;
+    }
+
+    .live-logo-mark::before {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      animation: logo-orbit 3.2s linear infinite;
+    }
+
+    .live-logo-mark::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      animation: logo-pulse 2.4s ease-in-out infinite;
+    }
+
+    .live-logo.btc .live-logo-mark {
+      background: radial-gradient(circle at 35% 30%, #ffd089, #f7931a 55%, #c46b00);
+      animation: logo-float 3.5s ease-in-out infinite;
+    }
+
+    .live-logo.btc .live-logo-mark::before {
+      border-top-color: #ffd089;
+      border-right-color: rgba(247, 147, 26, 0.35);
+    }
+
+    .live-logo.btc .live-logo-mark::after {
+      box-shadow: 0 0 18px 4px rgba(247, 147, 26, 0.45);
+    }
+
+    .live-logo.eth .live-logo-mark {
+      background: radial-gradient(circle at 35% 30%, #a8b6ff, #627eea 55%, #3b4fa0);
+      animation: logo-float 3.5s ease-in-out infinite 0.4s;
+    }
+
+    .live-logo.eth .live-logo-mark::before {
+      border-top-color: #c5ceff;
+      border-right-color: rgba(98, 126, 234, 0.4);
+      animation-duration: 2.8s;
+    }
+
+    .live-logo.eth .live-logo-mark::after {
+      box-shadow: 0 0 18px 4px rgba(98, 126, 234, 0.45);
+      animation-delay: 0.4s;
+    }
+
+    .live-logo.spx .live-logo-mark {
+      background: radial-gradient(circle at 35% 30%, #7dffc9, #1a9b7a 55%, #0d5c48);
+      animation: logo-float 3.5s ease-in-out infinite 0.8s;
+    }
+
+    .live-logo.spx .live-logo-mark::before {
+      border-top-color: #9af0d0;
+      border-right-color: rgba(45, 212, 168, 0.4);
+      animation-duration: 3.6s;
+    }
+
+    .live-logo.spx .live-logo-mark::after {
+      box-shadow: 0 0 18px 4px rgba(45, 212, 168, 0.4);
+      animation-delay: 0.8s;
+    }
+
+    .live-logo-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .live-logo.btc .live-logo-label { color: #f7931a; }
+    .live-logo.eth .live-logo-label { color: #8fa2f5; }
+    .live-logo.spx .live-logo-label { color: var(--teal); }
+
+    .asset-logo-inline {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: inline-grid;
+      place-items: center;
+      flex-shrink: 0;
+      animation: logo-spin-soft 8s linear infinite;
+    }
+
+    .asset-logo-inline svg {
+      width: 13px;
+      height: 13px;
+      display: block;
+    }
+
+    .asset-logo-inline.btc {
+      background: linear-gradient(145deg, #ffd089, #f7931a);
+      box-shadow: 0 0 10px rgba(247, 147, 26, 0.45);
+    }
+
+    .asset-logo-inline.eth {
+      background: linear-gradient(145deg, #a8b6ff, #627eea);
+      box-shadow: 0 0 10px rgba(98, 126, 234, 0.45);
+      animation-duration: 7s;
+    }
+
+    .asset-logo-inline.spx {
+      background: linear-gradient(145deg, #7dffc9, #1a9b7a);
+      box-shadow: 0 0 10px rgba(45, 212, 168, 0.4);
+      animation-duration: 9s;
+    }
+
+    .asset {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .asset .asset-name {
+      flex: 1;
+    }
+
+    @keyframes logo-float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @keyframes logo-pulse {
+      0%, 100% { opacity: 0.55; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.08); }
+    }
+
+    @keyframes logo-orbit {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes logo-spin-soft {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .live-logo-mark,
+      .live-logo-mark::before,
+      .live-logo-mark::after,
+      .asset-logo-inline {
+        animation: none !important;
+      }
+    }
+
+    .price-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .price-card.clickable {
+      cursor: pointer;
+      transition: border-color 0.2s, transform 0.15s, box-shadow 0.2s;
+      text-align: left;
+      width: 100%;
+      font: inherit;
+      color: inherit;
+    }
+
+    .price-card.clickable:hover,
+    .price-card.clickable:focus-visible {
+      border-color: rgba(45, 212, 168, 0.55);
+      transform: translateY(-2px);
+      box-shadow: 0 16px 44px rgba(0, 0, 0, 0.5);
+      outline: none;
+    }
+
+    .price-card.clickable:active {
+      transform: translateY(0);
+    }
+
+    .chart-hint {
+      font-size: 0.72rem;
+      color: var(--teal);
+      font-weight: 500;
+      margin-top: 0.2rem;
+      opacity: 0.9;
+    }
+
+    /* Full-history chart modal */
+    .chart-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .chart-modal.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .chart-modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(4, 8, 12, 0.78);
+      backdrop-filter: blur(8px);
+    }
+
+    .chart-modal-panel {
+      position: relative;
+      z-index: 1;
+      width: min(980px, 100%);
+      max-height: min(92vh, 760px);
+      background: linear-gradient(165deg, rgba(14, 26, 38, 0.98), rgba(10, 18, 28, 0.98));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .chart-modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.15rem 1.25rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .chart-modal-header h2 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.55rem;
+      font-weight: 600;
+      color: var(--gold-soft);
+      line-height: 1.2;
+    }
+
+    .chart-modal-sub {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    .chart-close {
+      flex-shrink: 0;
+      width: 2.25rem;
+      height: 2.25rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-soft);
+      font-size: 1.25rem;
+      line-height: 1;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .chart-close:hover,
+    .chart-close:focus-visible {
+      background: rgba(240, 113, 120, 0.15);
+      border-color: rgba(240, 113, 120, 0.4);
+      outline: none;
+    }
+
+    .chart-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 0.65rem;
+      padding: 0.85rem 1.25rem;
+    }
+
+    .chart-stat {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.55rem 0.75rem;
+    }
+
+    .chart-stat .label {
+      display: block;
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.15rem;
+    }
+
+    .chart-stat .val {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .chart-stat .val.up { color: var(--teal); }
+    .chart-stat .val.down { color: var(--red); }
+
+    .chart-canvas-wrap {
+      position: relative;
+      flex: 1;
+      min-height: 280px;
+      padding: 0.25rem 0.75rem 0.5rem;
+    }
+
+    #historyChart {
+      width: 100%;
+      height: min(42vh, 380px);
+      display: block;
+    }
+
+    #historyChart[hidden],
+    #tv-chart-host[hidden] {
+      display: none !important;
+    }
+
+    #tv-chart-host {
+      width: 100%;
+      height: min(52vh, 460px);
+      min-height: 340px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #0a121c;
+    }
+
+    #tv-chart-host .tradingview-widget-container,
+    #tv-chart-host .tradingview-widget-container__widget {
+      height: 100% !important;
+      width: 100% !important;
+    }
+
+    .chart-modal-panel.etf-mode .chart-stats {
+      display: none;
+    }
+
+    .chart-modal-panel.etf-mode #chart-replay {
+      display: none;
+    }
+
+    .chart-modal-panel.etf-mode .chart-canvas-wrap {
+      min-height: 360px;
+    }
+
+    .chart-loading,
+    .chart-error {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1.5rem;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      background: rgba(10, 16, 24, 0.55);
+    }
+
+    .chart-loading[hidden],
+    .chart-error[hidden] {
+      display: none !important;
+    }
+
+    .chart-loading::before {
+      content: "";
+      width: 1.1rem;
+      height: 1.1rem;
+      margin-right: 0.65rem;
+      border: 2px solid var(--border);
+      border-top-color: var(--teal);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .chart-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.75rem 1.25rem 1.1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .chart-footer p {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .chart-replay {
+      border: 1px solid rgba(45, 212, 168, 0.4);
+      background: rgba(45, 212, 168, 0.1);
+      color: var(--teal);
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .chart-replay:hover,
+    .chart-replay:focus-visible {
+      background: rgba(45, 212, 168, 0.2);
+      outline: none;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    .price-card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--teal-dim), transparent);
+    }
+
+    .price-card .asset {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 0.45rem;
+    }
+
+    .price-card .asset .live-dot {
+      margin-left: auto;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--teal);
+      box-shadow: 0 0 8px var(--teal);
+      animation: pulse 1.8s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    .price-card .value {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.65rem;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: 0.01em;
+    }
+
+    .price-card .change {
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .change.up { color: var(--teal); }
+    .change.down { color: var(--red); }
+    .change.flat { color: var(--text-muted); }
+
+    .price-meta {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 0.15rem;
+    }
+
+    /* Hero */
+    .hero {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 3.5rem 1.25rem 2rem;
+      text-align: center;
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--teal);
+      border: 1px solid rgba(45, 212, 168, 0.35);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      margin-bottom: 1.25rem;
+      background: rgba(45, 212, 168, 0.08);
+    }
+
+    .hero h1 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(2.4rem, 6vw, 3.6rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--gold-soft);
+      margin-bottom: 1rem;
+    }
+
+    .hero .dedication {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.35rem;
+      font-style: italic;
+      font-weight: 600;
+      color: var(--gold-soft);
+      max-width: 36rem;
+      margin: 0 auto 0.45rem;
+    }
+
+    .hero .dedication-sub {
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: var(--text-soft);
+      margin: 0 auto 1.5rem;
+    }
+
+    .hero .purpose {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 38rem;
+      margin: 0 auto;
+    }
+
+    .divider {
+      width: 72px;
+      height: 2px;
+      margin: 2rem auto;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    /* Latest-info hub pictures (BTC/ETH + S&P 500) */
+    .info-hubs {
+      max-width: var(--max);
+      margin: 0 auto 2rem;
+      padding: 0 1.25rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    @media (max-width: 640px) {
+      .info-hubs {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .info-hub {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      box-shadow: var(--shadow);
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+    }
+
+    .info-hub:hover,
+    .info-hub:focus-visible {
+      transform: translateY(-3px);
+      outline: none;
+    }
+
+    .info-hub.crypto:hover,
+    .info-hub.crypto:focus-visible {
+      border-color: rgba(247, 147, 26, 0.55);
+      box-shadow: 0 16px 40px rgba(247, 147, 26, 0.15);
+    }
+
+    .info-hub.spx:hover,
+    .info-hub.spx:focus-visible {
+      border-color: rgba(45, 212, 168, 0.5);
+      box-shadow: 0 16px 40px rgba(45, 212, 168, 0.12);
+    }
+
+    .info-hub img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+    }
+
+    .info-hub .hub-body {
+      padding: 0.85rem 1rem 1rem;
+    }
+
+    .info-hub .hub-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--gold-soft);
+      margin-bottom: 0.25rem;
+    }
+
+    .info-hub.crypto .hub-title { color: #f0b24a; }
+    .info-hub.spx .hub-title { color: var(--teal); }
+
+    .info-hub .hub-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .info-hub .hub-cta {
+      display: inline-block;
+      margin-top: 0.55rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--teal);
+    }
+
+    .info-hub.crypto .hub-cta { color: #f7931a; }
+
+    /* Content */
+    main {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 1.25rem 4rem;
+    }
+
+    .section {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem 1.75rem 1.9rem;
+      margin-bottom: 1.35rem;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    .section::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 1.4rem;
+      bottom: 1.4rem;
+      width: 3px;
+      border-radius: 0 3px 3px 0;
+      background: linear-gradient(180deg, var(--gold), var(--teal-dim));
+      opacity: 0.85;
+    }
+
+    .section-number {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.4rem;
+    }
+
+    .section h2 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.75rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 1rem;
+      line-height: 1.25;
+    }
+
+    .section p {
+      color: var(--text-soft);
+      margin-bottom: 1rem;
+      font-size: 1.05rem;
+    }
+
+    .section p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Memorial */
+    .memorial {
+      text-align: center;
+      border-color: var(--border-strong);
+      background:
+        linear-gradient(180deg, rgba(212, 175, 55, 0.08), transparent 40%),
+        var(--bg-panel);
+      padding: 2.25rem 1.75rem;
+    }
+
+    .memorial::before {
+      background: linear-gradient(180deg, var(--gold), rgba(212, 175, 55, 0.2));
+      left: 50%;
+      top: 0;
+      bottom: auto;
+      width: 80px;
+      height: 3px;
+      transform: translateX(-50%);
+      border-radius: 0 0 3px 3px;
+    }
+
+    .memorial h2 {
+      color: var(--gold-soft);
+      font-size: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .memorial .love {
+      font-size: 1.1rem;
+      color: var(--text-soft);
+      margin-bottom: 1rem;
+    }
+
+    .memorial blockquote {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.35rem;
+      font-style: italic;
+      color: var(--gold-soft);
+      max-width: 34rem;
+      margin: 0 auto;
+      line-height: 1.55;
+      border: none;
+      padding: 0;
+    }
+
+    .memorial .quote-mark {
+      display: block;
+      font-size: 2.5rem;
+      line-height: 1;
+      color: var(--gold);
+      opacity: 0.55;
+      margin-bottom: 0.25rem;
+    }
+
+    /* Audience & disclaimer */
+    .meta-block h2 {
+      font-size: 1.45rem;
+    }
+
+    .meta-block .label {
+      font-weight: 700;
+      color: var(--teal);
+    }
+
+    .disclaimer {
+      border-color: rgba(240, 113, 120, 0.25);
+    }
+
+    .disclaimer::before {
+      background: linear-gradient(180deg, var(--red), rgba(240, 113, 120, 0.2));
+    }
+
+    .disclaimer h2 {
+      color: var(--red);
+      font-size: 1.35rem;
+    }
+
+    .disclaimer p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .risk-note {
+      margin-top: 1rem;
+      padding: 0.85rem 1rem;
+      border-radius: 8px;
+      background: rgba(240, 113, 120, 0.08);
+      border: 1px solid rgba(240, 113, 120, 0.2);
+      font-weight: 600;
+      color: var(--red) !important;
+      text-align: center;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 1.25rem 2.5rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    footer .footer-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.2rem;
+      color: var(--gold-soft);
+      margin-bottom: 0.4rem;
+    }
+
+    footer p {
+      max-width: 32rem;
+      margin: 0.35rem auto;
+    }
+
+    .update-status {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-align: center;
+      padding: 0 1.25rem 0.5rem;
+    }
+
+    .update-status.error {
+      color: var(--red);
+    }
+
+    /* Live contact / chat — bottom-left so main content stays readable */
+    .chat-fab {
+      position: fixed;
+      left: 1.1rem;
+      right: auto;
+      bottom: 1.25rem;
+      z-index: 10050;
+      border: 2px solid #fff3c4;
+      border-radius: 999px;
+      padding: 0.85rem 1.25rem;
+      font: inherit;
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: 0.03em;
+      color: #0a0f14;
+      background: linear-gradient(135deg, #fff1b8 0%, #e8d48b 40%, #d4af37 100%);
+      box-shadow:
+        0 0 0 3px rgba(212, 175, 55, 0.25),
+        0 10px 28px rgba(0, 0, 0, 0.5),
+        0 0 22px rgba(232, 212, 139, 0.45);
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+      animation: chat-fab-pulse 2.2s ease-in-out infinite;
+    }
+
+    @keyframes chat-fab-pulse {
+      0%, 100% {
+        box-shadow:
+          0 0 0 3px rgba(212, 175, 55, 0.25),
+          0 10px 28px rgba(0, 0, 0, 0.5),
+          0 0 22px rgba(232, 212, 139, 0.4);
+      }
+      50% {
+        box-shadow:
+          0 0 0 6px rgba(212, 175, 55, 0.16),
+          0 12px 32px rgba(0, 0, 0, 0.5),
+          0 0 30px rgba(255, 241, 184, 0.6);
+      }
+    }
+
+    .chat-fab:hover,
+    .chat-fab:focus-visible {
+      transform: translateY(-2px) scale(1.03);
+      animation: none;
+      box-shadow:
+        0 0 0 4px rgba(212, 175, 55, 0.35),
+        0 14px 34px rgba(0, 0, 0, 0.5),
+        0 0 34px rgba(255, 241, 184, 0.65);
+      outline: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .chat-fab {
+        animation: none;
+      }
+    }
+
+    /* On wide screens, sit just right of the left side picture so it stays visible */
+    @media (min-width: 1280px) {
+      .chat-fab {
+        left: max(1.1rem, calc(min(280px, 20vw) + 1.35rem));
+        bottom: 1.35rem;
+      }
+      .chat-panel {
+        left: max(1.1rem, calc(min(280px, 20vw) + 1.35rem));
+      }
+      .side-art {
+        max-height: min(58vh, 520px);
+        top: 46%;
+        transform: translateY(-50%);
+      }
+      .side-art img {
+        max-height: min(52vh, 480px);
+        width: 100%;
+        object-fit: cover;
+      }
+    }
+
+    .chat-panel {
+      position: fixed;
+      left: 1.1rem;
+      right: auto;
+      bottom: 4.75rem;
+      transform: none;
+      z-index: 10051;
+      width: min(360px, calc(100vw - 1.5rem));
+      background: rgba(12, 22, 32, 0.98);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 16px;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+      padding: 1.1rem 1.15rem 1.15rem;
+      display: none;
+    }
+
+    .chat-panel.open {
+      display: block;
+    }
+
+    .chat-panel h2 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.35rem;
+      color: var(--gold-soft);
+      margin-bottom: 0.35rem;
+    }
+
+    .chat-panel .chat-lead {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .chat-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .chat-actions a,
+    .chat-actions button.chat-action {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      font: inherit;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 0.7rem 0.85rem;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .chat-actions a.wa {
+      background: rgba(37, 211, 102, 0.18);
+      border-color: rgba(37, 211, 102, 0.45);
+      color: #9af0c0;
+    }
+
+    .chat-actions a.mail {
+      background: rgba(45, 212, 168, 0.12);
+      border-color: rgba(45, 212, 168, 0.35);
+      color: var(--teal);
+    }
+
+    .chat-actions button.tawk-btn {
+      background: rgba(98, 126, 234, 0.18);
+      border-color: rgba(98, 126, 234, 0.4);
+      color: #c5ceff;
+    }
+
+    .chat-note {
+      margin-top: 0.85rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .chat-note code {
+      font-size: 0.72rem;
+      color: var(--gold-soft);
+    }
+
+    .chat-close-x {
+      position: absolute;
+      top: 0.55rem;
+      right: 0.65rem;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 1.25rem;
+      cursor: pointer;
+      line-height: 1;
+      padding: 0.25rem;
+    }
+
+    .chat-setup-warn {
+      font-size: 0.85rem;
+      color: #f0d78c;
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 8px;
+      padding: 0.65rem 0.75rem;
+      margin-bottom: 0.75rem;
+      line-height: 1.45;
+    }
+  </style>
+</head>
+<body>
+  <div class="market-bg" aria-hidden="true"></div>
+  <canvas class="chart-canvas" id="chartBg" aria-hidden="true"></canvas>
+
+  <!-- Desktop side art: left = crypto brothers → white papers; right = Wall Street → history -->
+  <aside class="side-art side-art-left" aria-label="Bitcoin and Ethereum illustration">
+    <a
+      class="side-art-link"
+      href="crypto-whitepapers.html?autopen=1"
+      target="_blank"
+      rel="noopener noreferrer"
+      title="Open Bitcoin and Ethereum white papers"
+      id="side-art-crypto"
+    >
+      <span class="img-frame">
+        <img
+          src="images/bitcoin-ethereum-brothers.jpg"
+          alt="Bitcoin and Ethereum portrayed as brotherly crypto icons — click for white papers"
+          width="400"
+          height="600"
+          loading="eager"
+          decoding="async"
+        />
+        <span class="pic-label">
+          <span class="pic-label-title">Bitcoin &amp; Ethereum</span>
+          <span class="pic-label-sub">White papers · click to open</span>
+        </span>
+      </span>
+    </a>
+  </aside>
+  <aside class="side-art side-art-right" aria-label="Wall Street and S&amp;P 500 illustration">
+    <a
+      class="side-art-link"
+      href="wall-street-sp500-history.html"
+      target="_blank"
+      rel="noopener noreferrer"
+      title="Open Wall Street and S&amp;P 500 history"
+      id="side-art-wall"
+    >
+      <span class="img-frame">
+        <img
+          src="images/wall-street-sp500.jpg"
+          alt="Wall Street representing the S&amp;P 500 — click for brief history"
+          width="400"
+          height="600"
+          loading="eager"
+          decoding="async"
+        />
+        <span class="pic-label">
+          <span class="pic-label-title">Wall Street · S&amp;P 500</span>
+          <span class="pic-label-sub">Brief history · click to open</span>
+        </span>
+      </span>
+    </a>
+  </aside>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a
+        class="brand"
+        href="tales-whitepaper.html"
+        target="_blank"
+        rel="noopener noreferrer"
+        title="Read the full white paper / document transcript"
+      >
+        <span class="brand-title">Tales of a Young Investor</span>
+        <span class="brand-tag">Financial education for retail investors · click for white paper</span>
+      </a>
+      <nav aria-label="Sections">
+        <a href="#beginning" data-nav-section>Beginning</a>
+        <a href="#lessons" data-nav-section>Lessons</a>
+        <a href="#exit" data-nav-section>Exit</a>
+        <a href="#crypto" data-nav-section>Crypto</a>
+        <a href="#chapter-5" data-nav-section>Traditional Finance</a>
+        <a href="#chapter-6" data-nav-section>Takeaways</a>
+        <a href="#memory" data-nav-section>In Memory</a>
+      </nav>
+    </div>
+    <div class="price-ticker" id="top">
+      <!-- Live animated logos: Bitcoin, Ethereum, S&P 500 -->
+      <div class="live-logos" aria-label="Live market logos">
+        <button type="button" class="live-logo btc clickable-logo" id="btc-logo-btn" title="Bitcoin — open full history chart" aria-label="Bitcoin logo, open price chart">
+          <span class="live-logo-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path fill="#fff" d="M23.2 14.1c.3-2.1-1.3-3.3-3.5-4l.7-2.9-1.7-.4-.7 2.8c-.5-.1-.9-.2-1.4-.3l.7-2.8-1.7-.4-.7 2.9c-.4-.1-.8-.2-1.1-.3l-2.4-.6-.5 1.8s1.3.3 1.2.3c.7.2.8.6.8 1l-.8 3.2c0 0 .1 0 .2.1h-.2l-1.1 4.5c-.1.2-.3.5-.8.4 0 0-1.2-.3-1.2-.3l-.9 1.9 2.2.6c.4.1.8.2 1.2.3l-.7 2.9 1.7.4.7-2.9c.5.1 1 .3 1.4.3l-.7 2.8 1.7.4.7-2.9c3 .6 5.2.3 6.2-2.3.8-2.1 0-3.4-1.6-4.2 1.2-.3 2-1.1 2.3-2.7zm-4 5.7c-.5 2.2-4.2 1-5.4.7l1-3.8c1.2.3 5 .9 4.4 3.1zm.6-5.7c-.5 2-3.6.97-4.6.72l.9-3.5c1 .2 4.1.7 3.7 2.8z"/>
+            </svg>
+          </span>
+          <span class="live-logo-label">Bitcoin</span>
+        </button>
+        <button type="button" class="live-logo eth clickable-logo" id="eth-logo-btn" title="Ethereum — open full history chart" aria-label="Ethereum logo, open price chart">
+          <span class="live-logo-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path fill="#fff" fill-opacity="0.9" d="M16 3.5v9.1l7.7 3.4L16 3.5z"/>
+              <path fill="#fff" d="M16 3.5 8.3 16l7.7-3.4V3.5z"/>
+              <path fill="#fff" fill-opacity="0.9" d="M16 21.9v6.6l7.7-10.7L16 21.9z"/>
+              <path fill="#fff" d="M16 28.5v-6.6L8.3 17.8 16 28.5z"/>
+              <path fill="#fff" fill-opacity="0.75" d="m16 20.4 7.7-4.4L16 12.5v7.9z"/>
+              <path fill="#fff" fill-opacity="0.9" d="m8.3 16 7.7 4.4v-7.9L8.3 16z"/>
+            </svg>
+          </span>
+          <span class="live-logo-label">Ethereum</span>
+        </button>
+        <button type="button" class="live-logo spx clickable-logo" id="spx-logo-btn" title="S&amp;P 500 ETF (SPY) — open full history chart" aria-label="S&amp;P 500 logo, open price chart">
+          <span class="live-logo-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path fill="#fff" d="M7 22.5 12.2 14l3.4 4.6L21 10.5 25 22.5h-2.2l-1.8-5.5-4.6 6.1-3.5-4.7L9.2 22.5H7z"/>
+              <path fill="#fff" fill-opacity="0.85" d="M6 24.5h20v1.6H6z"/>
+              <circle cx="21" cy="10.5" r="1.4" fill="#fff"/>
+            </svg>
+          </span>
+          <span class="live-logo-label">S&amp;P 500</span>
+        </button>
+      </div>
+
+      <div class="price-row">
+        <button type="button" class="price-card clickable" id="btc-card" aria-live="polite" data-asset="bitcoin" aria-haspopup="dialog" aria-controls="chart-modal" title="View full Bitcoin price history">
+          <div class="asset">
+            <span class="asset-logo-inline btc" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none"><path fill="#fff" d="M23.2 14.1c.3-2.1-1.3-3.3-3.5-4l.7-2.9-1.7-.4-.7 2.8c-.5-.1-.9-.2-1.4-.3l.7-2.8-1.7-.4-.7 2.9c-.4-.1-.8-.2-1.1-.3l-2.4-.6-.5 1.8s1.3.3 1.2.3c.7.2.8.6.8 1l-.8 3.2c0 0 .1 0 .2.1h-.2l-1.1 4.5c-.1.2-.3.5-.8.4 0 0-1.2-.3-1.2-.3l-.9 1.9 2.2.6c.4.1.8.2 1.2.3l-.7 2.9 1.7.4.7-2.9c.5.1 1 .3 1.4.3l-.7 2.8 1.7.4.7-2.9c3 .6 5.2.3 6.2-2.3.8-2.1 0-3.4-1.6-4.2 1.2-.3 2-1.1 2.3-2.7zm-4 5.7c-.5 2.2-4.2 1-5.4.7l1-3.8c1.2.3 5 .9 4.4 3.1zm.6-5.7c-.5 2-3.6.97-4.6.72l.9-3.5c1 .2 4.1.7 3.7 2.8z"/></svg>
+            </span>
+            <span class="asset-name">Bitcoin</span>
+            <span class="live-dot" title="Live"></span>
+          </div>
+          <div class="value" id="btc-price">—</div>
+          <div class="change flat" id="btc-change">24h: —</div>
+          <div class="chart-hint">Click for full history chart →</div>
+        </button>
+        <button type="button" class="price-card clickable" id="eth-card" aria-live="polite" data-asset="ethereum" aria-haspopup="dialog" aria-controls="chart-modal" title="View full Ethereum price history">
+          <div class="asset">
+            <span class="asset-logo-inline eth" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none">
+                <path fill="#fff" fill-opacity="0.9" d="M16 3.5v9.1l7.7 3.4L16 3.5z"/>
+                <path fill="#fff" d="M16 3.5 8.3 16l7.7-3.4V3.5z"/>
+                <path fill="#fff" fill-opacity="0.9" d="M16 21.9v6.6l7.7-10.7L16 21.9z"/>
+                <path fill="#fff" d="M16 28.5v-6.6L8.3 17.8 16 28.5z"/>
+              </svg>
+            </span>
+            <span class="asset-name">Ethereum</span>
+            <span class="live-dot" title="Live"></span>
+          </div>
+          <div class="value" id="eth-price">—</div>
+          <div class="change flat" id="eth-change">24h: —</div>
+          <div class="chart-hint">Click for full history chart →</div>
+        </button>
+        <button type="button" class="price-card clickable" id="spy-card" aria-live="polite" data-asset="spy" aria-haspopup="dialog" aria-controls="chart-modal" title="View full S&amp;P 500 ETF (SPY) price history">
+          <div class="asset">
+            <span class="asset-logo-inline spx" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none">
+                <path fill="#fff" d="M7 22.5 12.2 14l3.4 4.6L21 10.5 25 22.5h-2.2l-1.8-5.5-4.6 6.1-3.5-4.7L9.2 22.5H7z"/>
+                <path fill="#fff" fill-opacity="0.85" d="M6 24.5h20v1.6H6z"/>
+              </svg>
+            </span>
+            <span class="asset-name">S&amp;P 500 ETF (SPY)</span>
+            <span class="live-dot" title="Live"></span>
+          </div>
+          <div class="value" id="spy-price">—</div>
+          <div class="change flat" id="spy-change">Day: —</div>
+          <div class="price-meta" id="spy-source">Loading…</div>
+          <div class="chart-hint">Click for full history chart →</div>
+        </button>
+      </div>
+    </div>
+    <p class="update-status" id="price-status">Loading live market prices…</p>
+  </header>
+
+  <!-- Full-history animated chart modal (Bitcoin / Ethereum) -->
+  <div class="chart-modal" id="chart-modal" role="dialog" aria-modal="true" aria-labelledby="chart-modal-title" hidden>
+    <div class="chart-modal-backdrop" data-close-chart></div>
+    <div class="chart-modal-panel">
+      <div class="chart-modal-header">
+        <div>
+          <h2 id="chart-modal-title">Price history</h2>
+          <p class="chart-modal-sub" id="chart-modal-sub">From the earliest available data to today</p>
+        </div>
+        <button type="button" class="chart-close" data-close-chart aria-label="Close chart">×</button>
+      </div>
+      <div class="chart-stats">
+        <div class="chart-stat">
+          <span class="label">Start</span>
+          <span class="val" id="stat-start">—</span>
+        </div>
+        <div class="chart-stat">
+          <span class="label">All-time high</span>
+          <span class="val" id="stat-ath">—</span>
+        </div>
+        <div class="chart-stat">
+          <span class="label">Current</span>
+          <span class="val" id="stat-current">—</span>
+        </div>
+        <div class="chart-stat">
+          <span class="label">All-time change</span>
+          <span class="val" id="stat-change">—</span>
+        </div>
+      </div>
+      <div class="chart-canvas-wrap">
+        <canvas id="historyChart" aria-label="Historical price chart"></canvas>
+        <div id="tv-chart-host" hidden aria-label="S&amp;P 500 interactive history chart"></div>
+        <div class="chart-loading" id="chart-loading">Loading full price history…</div>
+        <div class="chart-error" id="chart-error" hidden></div>
+      </div>
+      <div class="chart-footer">
+        <p id="chart-source-note">Animated graph: price from the beginning of available market data to present day.</p>
+        <button type="button" class="chart-replay" id="chart-replay">Replay animation</button>
+      </div>
+    </div>
+  </div>
+
+  <section class="hero">
+    <span class="hero-eyebrow">Worldwide · Average retail investor</span>
+    <h1>
+      <a
+        href="tales-whitepaper.html"
+        target="_blank"
+        rel="noopener noreferrer"
+        title="Read the full white paper / document transcript"
+      >Tales of a Young Investor</a>
+    </h1>
+    <p class="dedication">In loving memory of my late and dear father</p>
+    <p class="dedication dedication-sub">Dedicated to my late father, who passed away in 2026</p>
+    <p class="purpose">
+      A personal narrative for financial education — written for the average retail investor around the world,
+      sharing real experience with cryptocurrency and long-term investing in the S&amp;P 500.
+    </p>
+    <div class="divider"></div>
+  </section>
+
+  <!-- Clickable hubs: latest technical + financial info -->
+  <section class="info-hubs" aria-label="Latest market information hubs">
+    <a
+      class="info-hub crypto"
+      href="crypto-latest.html"
+      target="_blank"
+      rel="noopener noreferrer"
+      title="Latest Bitcoin and Ethereum technical and financial information"
+    >
+      <img
+        src="images/latest-crypto-hub.jpg"
+        alt="Bitcoin and Ethereum — open latest technical and financial overview"
+        width="640"
+        height="400"
+        loading="lazy"
+        decoding="async"
+      />
+      <div class="hub-body">
+        <p class="hub-title">Bitcoin &amp; Ethereum · Latest</p>
+        <p class="hub-desc">
+          Live prices, technical &amp; financial context, plus a weekly internet news digest (auto-refreshed when the site digests update).
+        </p>
+        <span class="hub-cta">Click for latest crypto view →</span>
+      </div>
+    </a>
+    <a
+      class="info-hub spx"
+      href="sp500-latest.html"
+      target="_blank"
+      rel="noopener noreferrer"
+      title="Latest S&amp;P 500 technical and financial information"
+    >
+      <img
+        src="images/wall-street-sp500.jpg"
+        alt="S&amp;P 500 / Wall Street — open latest technical and financial overview"
+        width="640"
+        height="400"
+        loading="lazy"
+        decoding="async"
+      />
+      <div class="hub-body">
+        <p class="hub-title">S&amp;P 500 · Latest</p>
+        <p class="hub-desc">
+          Live SPY quote, chart, technical &amp; financial context, plus a weekly internet news digest.
+        </p>
+        <span class="hub-cta">Click for latest S&amp;P 500 view →</span>
+      </div>
+    </a>
+  </section>
+
+  <!-- Mobile / tablet: same two pictures in a row (left crypto, right Wall Street) -->
+  <div class="side-art-mobile" aria-label="Market theme illustrations">
+    <a
+      class="side-art-link cap-crypto"
+      href="crypto-whitepapers.html?autopen=1"
+      target="_blank"
+      rel="noopener noreferrer"
+      title="Open Bitcoin and Ethereum white papers"
+    >
+      <span class="img-frame">
+        <img
+          src="images/bitcoin-ethereum-brothers.jpg"
+          alt="Bitcoin and Ethereum portrayed as brotherly crypto icons — click for white papers"
+          width="400"
+          height="600"
+          loading="lazy"
+          decoding="async"
+        />
+        <span class="pic-label">
+          <span class="pic-label-title">Bitcoin &amp; Ethereum</span>
+          <span class="pic-label-sub">White papers · click to open</span>
+        </span>
+      </span>
+    </a>
+    <a
+      class="side-art-link cap-wall"
+      href="wall-street-sp500-history.html"
+      target="_blank"
+      rel="noopener noreferrer"
+      title="Open Wall Street and S&amp;P 500 history"
+    >
+      <span class="img-frame">
+        <img
+          src="images/wall-street-sp500.jpg"
+          alt="Wall Street representing the S&amp;P 500 — click for brief history"
+          width="400"
+          height="600"
+          loading="lazy"
+          decoding="async"
+        />
+        <span class="pic-label">
+          <span class="pic-label-title">Wall Street · S&amp;P 500</span>
+          <span class="pic-label-sub">Brief history · click to open</span>
+        </span>
+      </span>
+    </a>
+  </div>
+
+  <main>
+    <article class="section" id="beginning">
+      <p class="section-number">Chapter 1</p>
+      <h2>The Beginning (2017)</h2>
+      <p>It was late 2017 when one of my best friends, who is also my godfather, first talked to me about investing in blockchain—specifically about buying Bitcoin. At that point in time, I didn't have the money to invest in such things. My brother and I started researching what my godfather told us, and we decided to go talk to our father.</p>
+      <p>He received the information about this high-risk asset with optimism and joy. He gave us a substantial amount of money and told us that even if we lost it, it didn't matter; we could do as we wanted. He gave us his full trust that we wouldn't lose the money.</p>
+    </article>
+
+    <article class="section" id="lessons">
+      <p class="section-number">Chapter 2</p>
+      <h2>Early Lessons and Market Turbulence</h2>
+      <p>In late 2017, my brother and I opened an account on Kraken—a done deal, and still one of the safest online cryptocurrency platforms to this day. Around that time, there was an active debate between Bitcoin Core and Bitcoin Cash. Based on the input we received, we initially bought Bitcoin with all our funds. However, looking back, we thought we could make more money by converting Bitcoin Core into Bitcoin Cash. That turned out to be a total mistake—something that is easy to see in hindsight.</p>
+      <p>Also in late 2017, Bitcoin peaked and the bear market began. We decided to diversify because all the so-called experts on YouTube recommended not keeping all your eggs in one basket. Nobody told us to simply buy Bitcoin and HODL; that realization only came years later. The bear market felt endless, leading up to the boom at the end of the bull market in 2021. The main lesson we learned is that bear markets feel endless, while bull markets are very short-lived.</p>
+      <p>Since this was the first bull market we experienced coming out of a bear market, we didn't cash anything out. The euphoria is brief; if you do not convert your crypto assets in that short window, you lose your gains because the price drops rapidly, taking a moral toll on you as well. Riding those ups and downs over the years certainly taught us valuable lessons—what to buy, what to HODL, and when to sell. Crucially, we learned not to sell based on what everyone online, on YouTube, or on TV shows is promoting.</p>
+    </article>
+
+    <article class="section" id="exit">
+      <p class="section-number">Chapter 3</p>
+      <h2>Exiting the Portfolio (2025)</h2>
+      <p>In the end, we managed to sell our entire portfolio during the 2025 bull run, grateful that we executed our exit. We didn't sell at the exact price we or everyone else dreamed of selling at—the absolute top—because doing that is virtually impossible, regardless of what YouTube podcasts or TV shows claim.</p>
+    </article>
+
+    <article class="section" id="crypto">
+      <p class="section-number">Chapter 4</p>
+      <h2>Core Insights: Cryptocurrency</h2>
+      <p>After years of watching our portfolio fluctuate and consuming endless YouTube podcasts, here is my takeaway on investing in general:</p>
+      <p>If you earn extra money month by month, simply invest it in Bitcoin or Ethereum and nothing else, then leave it alone in your account. Based on my personal experience—and always with two-factor authentication (2FA) activated—I recommend Kraken, though you should feel free to do your own research and choose what suits you best.</p>
+      <p>It took me many years to realize that attempting to time the market—trying to sell high and buy low—usually leads to selling low and losing money rather than making it. If you are an average investor looking to put money away for the long term, simply buy and HODL. Do not watch your portfolio constantly; doing so will cause panic and lead to panic-selling in a market that is highly volatile, immature, and relatively small.</p>
+    </article>
+
+    <article class="section" id="chapter-5" data-chapter="5">
+      <p class="section-number">Chapter 5</p>
+      <h2>Traditional Finance &amp; S&amp;P 500</h2>
+      <p>There is also a strong place for traditional finance. After years of investing in crypto, I started investing in traditional markets—specifically, the S&amp;P 500 index. In my opinion, investing in the broad S&amp;P 500 long-term is the best choice compared to picking individual stocks or random ETFs. If you analyze individual stocks against the S&amp;P 500 over a long timeframe—even with the help of an AI agent—you will find that the S&amp;P 500 consistently comes out on top.</p>
+      <p>For people who want a good night's sleep over a long-term horizon (10+ years), I would not recommend other financial investments at this time.</p>
+    </article>
+
+    <article class="section" id="chapter-6" data-chapter="6">
+      <p class="section-number">Chapter 6</p>
+      <h2>Key Takeaways &amp; Strategy</h2>
+      <p>From my personal experience, watching YouTube podcasts and listening to crypto gurus or Wall Street gurus will not help you—and I mean AT ALL. Most of the time, it will only cause you to lose money. The only proven way to build wealth is over the long term, buying month by month and steadily increasing your portfolio. Trying to chase a unicorn, a trending online company, or a crypto coin promising 10x or 100x gains carries an extremely low long-term success rate—I would personally estimate no more than 1%.</p>
+    </article>
+
+    <article class="section memorial" id="memory">
+      <h2>In loving memory of my late and dear father</h2>
+      <p class="love">Love you very much dad. Thank you for all the hard work in order for me and my brother to have a better future. I quote:</p>
+      <blockquote>
+        <span class="quote-mark" aria-hidden="true">“</span>
+        I did better than my parents did for me, now you do better and more for your kids than I did for you.
+      </blockquote>
+    </article>
+
+    <article class="section meta-block" id="audience">
+      <h2>Target Audience</h2>
+      <p><span class="label">Target Audience:</span> This narrative is not intended for institutional or highly educated financial professionals; it is written for the average retail investor.</p>
+    </article>
+
+    <article class="section disclaimer" id="disclaimer">
+      <h2>Financial Disclaimer</h2>
+      <p>This story shares only my personal experiences and opinions. It is not financial, investment, tax, or legal advice of any kind.</p>
+      <p>Cryptocurrency and stock market investing involve a high risk of loss, including the possible loss of all money invested. Past performance is not a guarantee of future results.</p>
+      <p>You should always do your own research and, if needed, consult a qualified financial advisor before making any investment decisions. I am not responsible for any losses or decisions you make based on what you read here.</p>
+      <p class="risk-note">Invest at your own risk.</p>
+    </article>
+  </main>
+
+  <footer>
+    <p class="footer-title">
+      <a href="tales-whitepaper.html" target="_blank" rel="noopener noreferrer" title="Read the full white paper">Tales of a Young Investor</a>
+    </p>
+    <p>Financial education for the average retail investor worldwide.</p>
+    <p>In loving memory of my late and dear father.</p>
+  </footer>
+
+  <!-- Live contact / chat (configure js/contact-config.js) — no WhatsApp -->
+  <button type="button" class="chat-fab" id="chat-fab" aria-haspopup="dialog" aria-controls="chat-panel">
+    Live chat
+  </button>
+  <div class="chat-panel" id="chat-panel" role="dialog" aria-labelledby="chat-panel-title" hidden>
+    <button type="button" class="chat-close-x" id="chat-close" aria-label="Close chat panel">×</button>
+    <h2 id="chat-panel-title">Live chat</h2>
+    <p class="chat-lead">
+      Chat live in your browser. Replies come from the site host (name shown is set in Tawk.to profile or alias, not your login username).
+    </p>
+    <div id="chat-setup-warn" class="chat-setup-warn" hidden></div>
+    <div class="chat-actions" id="chat-actions"></div>
+    <p class="chat-note">
+      Setup: create a free account at tawk.to, then put your Property ID and Widget ID in
+      <code>js/contact-config.js</code>. Optional email only. No WhatsApp.
+      Personal contact — not financial advice.
+    </p>
+  </div>
+
+  <script src="js/contact-config.js"></script>
+  <script>
+    /* ——— Contact / live chat panel (Tawk.to + optional email; no WhatsApp) ——— */
+    (function setupContactChat() {
+      "use strict";
+      var cfg = window.TOI_CONTACT || {};
+      var fab = document.getElementById("chat-fab");
+      var panel = document.getElementById("chat-panel");
+      var closeBtn = document.getElementById("chat-close");
+      var actions = document.getElementById("chat-actions");
+      var warn = document.getElementById("chat-setup-warn");
+      if (!fab || !panel || !actions) return;
+
+      if (cfg.buttonLabel) fab.textContent = String(cfg.buttonLabel).slice(0, 40);
+
+      function clear(el) {
+        while (el.firstChild) el.removeChild(el.firstChild);
+      }
+
+      clear(actions);
+      var hasAny = false;
+
+      var prop = String(cfg.tawkPropertyId || "").trim();
+      var wid = String(cfg.tawkWidgetId || "").trim();
+      var tawkOk =
+        /^[a-zA-Z0-9]+$/.test(prop) &&
+        prop.length >= 8 &&
+        prop.length <= 40 &&
+        /^[a-zA-Z0-9]+$/.test(wid) &&
+        wid.length >= 4 &&
+        wid.length <= 40;
+
+      if (tawkOk) {
+        var tb = document.createElement("button");
+        tb.type = "button";
+        tb.className = "chat-action tawk-btn";
+        tb.textContent = "Open live chat";
+        tb.addEventListener("click", function () {
+          if (window.Tawk_API && typeof window.Tawk_API.maximize === "function") {
+            window.Tawk_API.maximize();
+            closePanel();
+          } else {
+            alert("Live chat is loading… try again in a second.");
+          }
+        });
+        actions.appendChild(tb);
+        hasAny = true;
+
+        if (!window.__toiTawkLoading) {
+          window.__toiTawkLoading = true;
+          window.Tawk_API = window.Tawk_API || {};
+          window.Tawk_LoadStart = new Date();
+          var s1 = document.createElement("script");
+          s1.async = true;
+          s1.src = "https://embed.tawk.to/" + prop + "/" + wid;
+          s1.charset = "UTF-8";
+          s1.setAttribute("crossorigin", "*");
+          document.body.appendChild(s1);
+        }
+      }
+
+      var email = String(cfg.email || "").trim();
+      if (email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) && email.length < 120) {
+        var ma = document.createElement("a");
+        ma.href =
+          "mailto:" +
+          email +
+          "?subject=" +
+          encodeURIComponent("Tales of a Young Investor");
+        ma.className = "mail";
+        ma.textContent = "Email me (not live)";
+        actions.appendChild(ma);
+        hasAny = true;
+      }
+
+      if (!hasAny) {
+        warn.hidden = false;
+        warn.textContent =
+          "Live chat is not connected yet. Edit js/contact-config.js and set tawkPropertyId + tawkWidgetId from a free tawk.to account. Install the tawk.to app on Android to answer from your phone.";
+      } else {
+        warn.hidden = true;
+      }
+
+      function openPanel() {
+        panel.hidden = false;
+        panel.classList.add("open");
+        fab.setAttribute("aria-expanded", "true");
+      }
+      function closePanel() {
+        panel.classList.remove("open");
+        panel.hidden = true;
+        fab.setAttribute("aria-expanded", "false");
+      }
+
+      fab.addEventListener("click", function () {
+        if (panel.classList.contains("open")) closePanel();
+        else openPanel();
+      });
+      closeBtn.addEventListener("click", closePanel);
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") closePanel();
+      });
+    })();
+  </script>
+
+  <script>
+    /* ——— Security helpers (static educational site hardening) ——— */
+    (function securityBootstrap() {
+      "use strict";
+      // Reduce accidental global pollution / some gadget chains
+      try {
+        if (Object.freeze) {
+          // Do not freeze Object.prototype (breaks many libs); freeze our config later where used
+        }
+      } catch (_) { /* ignore */ }
+    })();
+
+    /** Safe JSON.parse — strips prototype-pollution keys */
+    function safeJsonParse(text) {
+      if (typeof text !== "string" || !text.length || text.length > 5_000_000) {
+        throw new Error("Invalid JSON payload");
+      }
+      return JSON.parse(text, function (key, value) {
+        if (key === "__proto__" || key === "constructor" || key === "prototype") {
+          return undefined;
+        }
+        return value;
+      });
+    }
+
+    /** Allow only known external/local navigation targets for window.open / links we build */
+    const ALLOWED_OPEN_URLS = Object.freeze([
+      "crypto-whitepapers.html",
+      "crypto-whitepapers.html?autopen=1",
+      "crypto-latest.html",
+      "sp500-latest.html",
+      "wall-street-sp500-history.html",
+      "tales-whitepaper.html",
+      "index.html",
+      "https://bitcoin.org/bitcoin.pdf",
+      "https://ethereum.org/en/whitepaper/",
+      "https://www.tradingview.com/symbols/AMEX-SPY/",
+      "https://finance.yahoo.com/quote/SPY/chart",
+    ]);
+
+    function isAllowedOpenUrl(url) {
+      if (typeof url !== "string" || !url) return false;
+      // Relative site pages only (no protocol-relative //evil.com)
+      if (url.startsWith("/") || url.startsWith("./") || url.startsWith("../")) {
+        return false; // keep allowlist explicit
+      }
+      if (ALLOWED_OPEN_URLS.indexOf(url) !== -1) return true;
+      // Allow same-folder relative with query we already listed
+      try {
+        if (!/^[a-zA-Z0-9._?=&/-]+$/.test(url)) return false;
+        const base = url.split("?")[0];
+        return (
+          base === "crypto-whitepapers.html" ||
+          base === "crypto-latest.html" ||
+          base === "sp500-latest.html" ||
+          base === "wall-street-sp500-history.html" ||
+          base === "tales-whitepaper.html" ||
+          base === "index.html"
+        );
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function safeWindowOpen(url, name) {
+      if (!isAllowedOpenUrl(url)) {
+        console.warn("Blocked open of non-allowlisted URL");
+        return null;
+      }
+      // noopener/noreferrer: no window.opener access to this page
+      return window.open(url, name || "_blank", "noopener,noreferrer");
+    }
+
+    function clearElement(el) {
+      if (!el) return;
+      while (el.firstChild) el.removeChild(el.firstChild);
+    }
+
+    function setErrorWithLinks(el, message, links) {
+      if (!el) return;
+      clearElement(el);
+      el.appendChild(document.createTextNode(message + " "));
+      (links || []).forEach(function (link, i) {
+        if (!isAllowedOpenUrl(link.href)) return;
+        if (i > 0) el.appendChild(document.createTextNode(" · "));
+        const a = document.createElement("a");
+        a.href = link.href;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.textContent = link.label;
+        a.style.color = "#2dd4a8";
+        el.appendChild(a);
+      });
+    }
+
+    /** Hosts we may call via fetch (defense in depth beyond CSP) */
+    const ALLOWED_FETCH_HOSTS = Object.freeze([
+      "api.binance.com",
+      "api.coinbase.com",
+      "api.exchange.coinbase.com",
+      "query1.finance.yahoo.com",
+      "query2.finance.yahoo.com",
+      "r.jina.ai",
+      "stooq.com",
+    ]);
+
+    function assertAllowedFetchUrl(url) {
+      let u;
+      try {
+        u = new URL(url, window.location.href);
+      } catch (_) {
+        throw new Error("Invalid URL");
+      }
+      if (u.protocol !== "https:" && u.protocol !== "http:") {
+        throw new Error("Blocked non-http(s) URL");
+      }
+      // Prefer HTTPS for external; allow http only if upgraded by browser/CSP
+      if (u.origin === window.location.origin) return u.href;
+      if (ALLOWED_FETCH_HOSTS.indexOf(u.hostname) === -1) {
+        throw new Error("Blocked fetch host: " + u.hostname);
+      }
+      return u.href;
+    }
+
+    function isValidSpyQuote(q) {
+      return (
+        q &&
+        typeof q === "object" &&
+        typeof q.price === "number" &&
+        Number.isFinite(q.price) &&
+        q.price > 0 &&
+        q.price < 1000000 &&
+        (q.changePct == null ||
+          (typeof q.changePct === "number" &&
+            Number.isFinite(q.changePct) &&
+            Math.abs(q.changePct) < 1000)) &&
+        (q.source == null ||
+          (typeof q.source === "string" && q.source.length < 80))
+      );
+    }
+
+    /* ——— Animated financial chart background ——— */
+    (function drawChartBackground() {
+      const canvas = document.getElementById("chartBg");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        paint();
+      }
+
+      function paint() {
+        const w = canvas.width;
+        const h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+
+        // Candlestick-style structure across mid-lower area
+        const cols = Math.max(18, Math.floor(w / 42));
+        const baseY = h * 0.55;
+        const amp = h * 0.18;
+        let price = 0.45;
+
+        for (let i = 0; i < cols; i++) {
+          const x = (w / cols) * (i + 0.5);
+          const open = price;
+          const drift = (Math.sin(i * 0.55) + Math.cos(i * 0.21) * 0.6) * 0.045;
+          const close = Math.min(0.95, Math.max(0.08, open + drift + (i % 5 === 0 ? 0.03 : -0.01)));
+          const high = Math.max(open, close) + 0.025 + (i % 3) * 0.008;
+          const low = Math.min(open, close) - 0.02 - (i % 4) * 0.006;
+          price = close;
+
+          const bull = close >= open;
+          const color = bull ? "rgba(45, 212, 168, 0.22)" : "rgba(240, 113, 120, 0.18)";
+          const wick = bull ? "rgba(45, 212, 168, 0.28)" : "rgba(240, 113, 120, 0.22)";
+
+          const yOpen = baseY - open * amp * 2.2;
+          const yClose = baseY - close * amp * 2.2;
+          const yHigh = baseY - high * amp * 2.2;
+          const yLow = baseY - low * amp * 2.2;
+          const bodyTop = Math.min(yOpen, yClose);
+          const bodyH = Math.max(3, Math.abs(yClose - yOpen));
+          const bodyW = Math.min(14, w / cols * 0.45);
+
+          ctx.strokeStyle = wick;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(x, yHigh);
+          ctx.lineTo(x, yLow);
+          ctx.stroke();
+
+          ctx.fillStyle = color;
+          ctx.fillRect(x - bodyW / 2, bodyTop, bodyW, bodyH);
+        }
+
+        // Subtle rising equity curve
+        ctx.beginPath();
+        ctx.strokeStyle = "rgba(212, 175, 55, 0.18)";
+        ctx.lineWidth = 1.5;
+        for (let i = 0; i <= 60; i++) {
+          const t = i / 60;
+          const x = t * w;
+          const y = h * 0.72 - Math.sin(t * Math.PI * 1.4) * h * 0.06 - t * h * 0.12 + Math.sin(t * 18) * 6;
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      }
+
+      window.addEventListener("resize", resize);
+      resize();
+    })();
+
+    /* ——— Live prices: BTC, ETH, and S&P 500 ETF (SPY) only ——— */
+    const fmtUSD = new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency: "USD",
+      maximumFractionDigits: 2,
+    });
+
+    function setChange(el, pct) {
+      if (pct == null || Number.isNaN(pct)) {
+        el.textContent = "Day: —";
+        el.className = "change flat";
+        return;
+      }
+      const sign = pct > 0 ? "+" : "";
+      el.textContent = `Day: ${sign}${pct.toFixed(2)}%`;
+      el.className = "change " + (pct > 0 ? "up" : pct < 0 ? "down" : "flat");
+    }
+
+    function setCryptoChange(el, pct) {
+      if (pct == null || Number.isNaN(pct)) {
+        el.textContent = "24h: —";
+        el.className = "change flat";
+        return;
+      }
+      const sign = pct > 0 ? "+" : "";
+      el.textContent = `24h: ${sign}${pct.toFixed(2)}%`;
+      el.className = "change " + (pct > 0 ? "up" : pct < 0 ? "down" : "flat");
+    }
+
+    async function fetchCrypto() {
+      // Prefer Binance public API (CORS-friendly). Fixed symbols only.
+      try {
+        const [btcRes, ethRes] = await Promise.all([
+          fetchWithTimeout(
+            "https://api.binance.com/api/v3/ticker/24hr?symbol=BTCUSDT",
+            8000
+          ),
+          fetchWithTimeout(
+            "https://api.binance.com/api/v3/ticker/24hr?symbol=ETHUSDT",
+            8000
+          ),
+        ]);
+        if (btcRes.ok && ethRes.ok) {
+          const btc = safeJsonParse(await btcRes.text());
+          const eth = safeJsonParse(await ethRes.text());
+          const btcPrice = parseFloat(btc.lastPrice);
+          const ethPrice = parseFloat(eth.lastPrice);
+          if (
+            !Number.isFinite(btcPrice) ||
+            !Number.isFinite(ethPrice) ||
+            btcPrice <= 0 ||
+            ethPrice <= 0
+          ) {
+            throw new Error("Invalid crypto prices");
+          }
+          return {
+            bitcoin: {
+              usd: btcPrice,
+              usd_24h_change: parseFloat(btc.priceChangePercent),
+            },
+            ethereum: {
+              usd: ethPrice,
+              usd_24h_change: parseFloat(eth.priceChangePercent),
+            },
+            source: "Binance",
+          };
+        }
+      } catch (_) { /* fall through */ }
+
+      // Coinbase spot prices (no 24h % — change left null)
+      try {
+        const [btcRes, ethRes] = await Promise.all([
+          fetchWithTimeout("https://api.coinbase.com/v2/prices/BTC-USD/spot", 8000),
+          fetchWithTimeout("https://api.coinbase.com/v2/prices/ETH-USD/spot", 8000),
+        ]);
+        if (btcRes.ok && ethRes.ok) {
+          const btc = safeJsonParse(await btcRes.text());
+          const eth = safeJsonParse(await ethRes.text());
+          const btcPrice = parseFloat(btc.data && btc.data.amount);
+          const ethPrice = parseFloat(eth.data && eth.data.amount);
+          if (
+            !Number.isFinite(btcPrice) ||
+            !Number.isFinite(ethPrice) ||
+            btcPrice <= 0 ||
+            ethPrice <= 0
+          ) {
+            throw new Error("Invalid Coinbase prices");
+          }
+          return {
+            bitcoin: { usd: btcPrice, usd_24h_change: null },
+            ethereum: { usd: ethPrice, usd_24h_change: null },
+            source: "Coinbase",
+          };
+        }
+      } catch (_) { /* fall through */ }
+
+      throw new Error("Crypto price request failed");
+    }
+
+    function parseYahooQuote(data) {
+      if (!data || typeof data !== "object") throw new Error("Quote data missing");
+      const meta = data.chart && data.chart.result && data.chart.result[0]
+        ? data.chart.result[0].meta
+        : null;
+      if (!meta || meta.regularMarketPrice == null) {
+        throw new Error("Quote data missing");
+      }
+      const price = Number(meta.regularMarketPrice);
+      const prev = Number(meta.chartPreviousClose ?? meta.previousClose);
+      if (!Number.isFinite(price) || price <= 0) throw new Error("Invalid price");
+      const changePct =
+        Number.isFinite(prev) && prev !== 0 ? ((price - prev) / prev) * 100 : null;
+      return { price, changePct };
+    }
+
+    function parseStooqCSV(text) {
+      const lines = text.trim().split(/\r?\n/);
+      if (lines.length < 2) throw new Error("Stooq empty");
+      const parts = lines[1].split(",");
+      // Symbol,Date,Time,Open,High,Low,Close,Volume
+      const close = parseFloat(parts[6]);
+      const open = parseFloat(parts[3]);
+      if (Number.isNaN(close) || close <= 0) throw new Error("Stooq parse failed");
+      // Stooq may return N/A for closed markets in some fields
+      if (parts[6] === "N/D" || parts[6] === "N/A") throw new Error("Stooq N/A");
+      const changePct =
+        !Number.isNaN(open) && open !== 0 ? ((close - open) / open) * 100 : null;
+      return { price: close, changePct };
+    }
+
+    async function fetchWithTimeout(url, ms) {
+      const safeUrl = assertAllowedFetchUrl(url);
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), ms || 10000);
+      try {
+        const res = await fetch(safeUrl, {
+          signal: controller.signal,
+          cache: "no-store",
+          mode: "cors",
+          credentials: "omit",
+          referrerPolicy: "no-referrer",
+        });
+        return res;
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    /**
+     * Read-only CORS helper for Yahoo chart JSON only.
+     * Untrusted generic open proxies removed (they can inject malicious payloads).
+     * jina.ai is allowlisted and responses are schema-validated.
+     */
+    async function fetchViaProxy(targetUrl) {
+      // Only allow proxying known market endpoints
+      assertAllowedFetchUrl(targetUrl);
+      const bare = targetUrl.replace(/^https?:\/\//, "");
+      if (
+        !bare.startsWith("query1.finance.yahoo.com/") &&
+        !bare.startsWith("query2.finance.yahoo.com/") &&
+        !bare.startsWith("stooq.com/")
+      ) {
+        throw new Error("Proxy target not allowed");
+      }
+
+      const jinaUrls = [
+        `https://r.jina.ai/https://${bare}`,
+        `https://r.jina.ai/http://${bare}`,
+      ];
+      let lastErr;
+      for (const ju of jinaUrls) {
+        try {
+          const res = await fetchWithTimeout(ju, 12000);
+          if (!res.ok) throw new Error("proxy status " + res.status);
+          const text = await res.text();
+          return {
+            ok: true,
+            text: async () => text,
+            json: async () => extractJsonObject(text),
+          };
+        } catch (e) {
+          lastErr = e;
+        }
+      }
+      throw lastErr || new Error("All proxies failed");
+    }
+
+    /** Pull the first complete JSON object from a text/markdown proxy response */
+    function extractJsonObject(text) {
+      if (!text || text.length > 5_000_000) throw new Error("empty/oversized proxy body");
+      const trimmed = text.trim();
+      if (trimmed.startsWith("{")) {
+        try {
+          return safeJsonParse(trimmed);
+        } catch (_) { /* fall through to scan */ }
+      }
+      const start = text.indexOf('{"chart"');
+      const alt = start >= 0 ? start : text.indexOf("{");
+      if (alt < 0) throw new Error("no JSON in proxy body");
+      let depth = 0;
+      let inStr = false;
+      let esc = false;
+      for (let i = alt; i < text.length; i++) {
+        const ch = text[i];
+        if (inStr) {
+          if (esc) esc = false;
+          else if (ch === "\\") esc = true;
+          else if (ch === '"') inStr = false;
+          continue;
+        }
+        if (ch === '"') inStr = true;
+        else if (ch === "{") depth++;
+        else if (ch === "}") {
+          depth--;
+          if (depth === 0) {
+            return safeJsonParse(text.slice(alt, i + 1));
+          }
+        }
+      }
+      throw new Error("incomplete JSON in proxy body");
+    }
+
+    const SPY_STORAGE_KEY = "toi_spy_last_quote_v1";
+
+    /** Last successful SPY quote — memory + localStorage so every refresh can show a price */
+    let lastSpyQuote = null;
+    let priceUpdateInFlight = false;
+
+    function loadSpyQuoteFromStorage() {
+      try {
+        const raw = localStorage.getItem(SPY_STORAGE_KEY);
+        if (!raw || raw.length > 2000) return null;
+        const q = safeJsonParse(raw);
+        if (!isValidSpyQuote(q)) return null;
+        // Only keep numeric fields we trust
+        return {
+          price: q.price,
+          changePct: q.changePct == null ? null : q.changePct,
+          source:
+            typeof q.source === "string" ? q.source.slice(0, 60) : "cache",
+        };
+      } catch (_) { /* ignore corrupt storage */ }
+      return null;
+    }
+
+    function saveSpyQuoteToStorage(quote) {
+      if (!isValidSpyQuote(quote)) return;
+      try {
+        localStorage.setItem(
+          SPY_STORAGE_KEY,
+          JSON.stringify({
+            price: quote.price,
+            changePct: quote.changePct == null ? null : quote.changePct,
+            source:
+              typeof quote.source === "string"
+                ? quote.source.slice(0, 60)
+                : "market data",
+            savedAt: Date.now(),
+          })
+        );
+      } catch (_) { /* private mode etc. */ }
+    }
+
+    async function fetchYahooSpyDirect(yahooUrl) {
+      const res = await fetchWithTimeout(yahooUrl, 8000);
+      if (!res.ok) throw new Error("Yahoo HTTP " + res.status);
+      const data = safeJsonParse(await res.text());
+      const parsed = parseYahooQuote(data);
+      if (!isValidSpyQuote({ ...parsed, source: "Yahoo Finance" })) {
+        throw new Error("Yahoo quote failed validation");
+      }
+      return {
+        ...parsed,
+        source: "Yahoo Finance",
+      };
+    }
+
+    async function fetchYahooSpyViaJina(yahooUrl) {
+      // jina.ai is CORS-friendly and reliably mirrors Yahoo chart JSON
+      const bare = yahooUrl.replace(/^https?:\/\//, "");
+      const jinaUrls = [
+        `https://r.jina.ai/http://${bare}`,
+        `https://r.jina.ai/https://${bare}`,
+      ];
+      let lastErr;
+      for (const ju of jinaUrls) {
+        try {
+          const res = await fetchWithTimeout(ju, 12000);
+          if (!res.ok) throw new Error("jina HTTP " + res.status);
+          const data = extractJsonObject(await res.text());
+          return {
+            ...parseYahooQuote(data),
+            source: "Yahoo Finance",
+          };
+        } catch (e) {
+          lastErr = e;
+        }
+      }
+      throw lastErr || new Error("jina failed");
+    }
+
+    async function fetchStooqSpy() {
+      const stooqUrl = "https://stooq.com/q/l/?s=spy.us&f=sd2t2ohlcv&h&e=csv";
+      try {
+        const res = await fetchWithTimeout(stooqUrl, 8000);
+        if (res.ok) {
+          const text = await res.text();
+          if (!text.trim().startsWith("<!")) {
+            return { ...parseStooqCSV(text), source: "Stooq" };
+          }
+        }
+      } catch (_) { /* proxy next */ }
+      const res = await fetchViaProxy(stooqUrl);
+      const text = await res.text();
+      if (text.trim().startsWith("<!")) throw new Error("Stooq HTML challenge");
+      return { ...parseStooqCSV(text), source: "Stooq" };
+    }
+
+    /**
+     * S&P 500 ETF only: SPY.
+     * Race several sources in parallel so a price almost always returns.
+     */
+    async function fetchSpyEtf() {
+      const yahooUrls = [
+        "https://query1.finance.yahoo.com/v8/finance/chart/SPY?interval=1d&range=5d",
+        "https://query2.finance.yahoo.com/v8/finance/chart/SPY?interval=1d&range=5d",
+      ];
+
+      const attempts = [
+        ...yahooUrls.map((u) => () => fetchYahooSpyDirect(u)),
+        ...yahooUrls.map((u) => () => fetchYahooSpyViaJina(u)),
+        () => fetchStooqSpy(),
+        // Generic proxy path for Yahoo as extra backup
+        async () => {
+          const res = await fetchViaProxy(yahooUrls[0]);
+          const parsed = parseYahooQuote(await res.json());
+          if (!isValidSpyQuote({ ...parsed, source: "Yahoo Finance" })) {
+            throw new Error("invalid proxy quote");
+          }
+          return {
+            ...parsed,
+            source: "Yahoo Finance",
+          };
+        },
+      ];
+
+      // Run in parallel; first valid quote wins
+      return await new Promise((resolve, reject) => {
+        let pending = attempts.length;
+        let settled = false;
+        const errors = [];
+
+        attempts.forEach((fn) => {
+          Promise.resolve()
+            .then(fn)
+            .then((quote) => {
+              if (settled) return;
+              if (isValidSpyQuote(quote)) {
+                settled = true;
+                resolve(quote);
+              } else {
+                errors.push(new Error("invalid quote"));
+                pending -= 1;
+                if (pending === 0 && !settled) {
+                  reject(new Error("SPY price unavailable"));
+                }
+              }
+            })
+            .catch((e) => {
+              errors.push(e);
+              pending -= 1;
+              if (pending === 0 && !settled) {
+                reject(
+                  new Error(
+                    "SPY ETF price unavailable from all sources: " +
+                      (errors[0] && errors[0].message ? errors[0].message : "failed")
+                  )
+                );
+              }
+            });
+        });
+      });
+    }
+
+    /** Retry SPY a few times on load so empty price is rare */
+    async function fetchSpyEtfWithRetries(maxTries) {
+      const tries = maxTries || 4;
+      let lastErr;
+      for (let i = 0; i < tries; i++) {
+        try {
+          const quote = await fetchSpyEtf();
+          if (quote && Number.isFinite(quote.price) && quote.price > 0) {
+            return quote;
+          }
+        } catch (e) {
+          lastErr = e;
+        }
+        // brief backoff between attempts
+        await new Promise((r) => setTimeout(r, 400 + i * 500));
+      }
+      throw lastErr || new Error("SPY retries exhausted");
+    }
+
+    function showSpyCard(quote, options) {
+      const card = document.getElementById("spy-card");
+      if (!card) return;
+      // Always keep the card visible beside Ethereum — never hide it
+      card.hidden = false;
+
+      if (!isValidSpyQuote(quote)) return;
+
+      document.getElementById("spy-price").textContent = fmtUSD.format(quote.price);
+      setChange(document.getElementById("spy-change"), quote.changePct);
+      const stale = options && options.stale;
+      const src =
+        typeof quote.source === "string" && quote.source
+          ? quote.source.slice(0, 60)
+          : "market data";
+      // textContent only — never inject HTML from remote/cache strings
+      document.getElementById("spy-source").textContent = stale
+        ? "Source: " + src + " · last known"
+        : "Source: " + src;
+    }
+
+    async function updatePrices() {
+      // Avoid overlapping refreshes that can race and flicker the SPY card
+      if (priceUpdateInFlight) return;
+      priceUpdateInFlight = true;
+
+      try {
+        const status = document.getElementById("price-status");
+        const spyCard = document.getElementById("spy-card");
+        if (spyCard) spyCard.hidden = false;
+
+        // Instant paint from memory / localStorage so SPY is never blank on refresh
+        if (!lastSpyQuote) {
+          lastSpyQuote = loadSpyQuoteFromStorage();
+        }
+        if (lastSpyQuote) {
+          showSpyCard(lastSpyQuote, { stale: true });
+        }
+
+        let cryptoOk = false;
+        let spyOk = false;
+
+        try {
+          const crypto = await fetchCrypto();
+          if (crypto.bitcoin) {
+            document.getElementById("btc-price").textContent = fmtUSD.format(
+              crypto.bitcoin.usd
+            );
+            setCryptoChange(
+              document.getElementById("btc-change"),
+              crypto.bitcoin.usd_24h_change
+            );
+            cryptoOk = true;
+          }
+          if (crypto.ethereum) {
+            document.getElementById("eth-price").textContent = fmtUSD.format(
+              crypto.ethereum.usd
+            );
+            setCryptoChange(
+              document.getElementById("eth-change"),
+              crypto.ethereum.usd_24h_change
+            );
+          }
+        } catch (e) {
+          console.warn(e);
+        }
+
+        // SPY: retries + cache — card stays filled whenever possible
+        try {
+          const spy = await fetchSpyEtfWithRetries(4);
+          if (spy && Number.isFinite(spy.price) && spy.price > 0) {
+            lastSpyQuote = spy;
+            saveSpyQuoteToStorage(spy);
+            showSpyCard(spy, { stale: false });
+            spyOk = true;
+          } else if (lastSpyQuote) {
+            showSpyCard(lastSpyQuote, { stale: true });
+            spyOk = true;
+          }
+        } catch (e) {
+          console.warn(e);
+          if (!lastSpyQuote) lastSpyQuote = loadSpyQuoteFromStorage();
+          if (lastSpyQuote) {
+            showSpyCard(lastSpyQuote, { stale: true });
+            spyOk = true;
+          } else {
+            const srcEl = document.getElementById("spy-source");
+            if (srcEl) srcEl.textContent = "Retrying S&P 500 price…";
+            // One more delayed background attempt after UI settles
+            setTimeout(() => {
+              fetchSpyEtfWithRetries(3)
+                .then((spy) => {
+                  if (spy && Number.isFinite(spy.price)) {
+                    lastSpyQuote = spy;
+                    saveSpyQuoteToStorage(spy);
+                    showSpyCard(spy, { stale: false });
+                  }
+                })
+                .catch(() => {
+                  if (document.getElementById("spy-price").textContent === "—") {
+                    const s = document.getElementById("spy-source");
+                    if (s) s.textContent = "Price temporarily unavailable — refresh again";
+                  }
+                });
+            }, 1500);
+          }
+        }
+
+        const now = new Date().toLocaleTimeString(undefined, {
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+        });
+
+        if (cryptoOk && spyOk) {
+          status.textContent = `Live prices · last updated ${now} · Bitcoin, Ethereum & S&P 500 ETF (SPY)`;
+          status.className = "update-status";
+        } else if (cryptoOk) {
+          status.textContent = `Live crypto · updated ${now}. S&P 500 price is loading / retrying…`;
+          status.className = "update-status";
+        } else if (spyOk) {
+          status.textContent = `S&P 500 ETF (SPY) · updated ${now}. Crypto feeds temporarily unavailable.`;
+          status.className = "update-status";
+        } else {
+          status.textContent =
+            "Loading market prices… cards stay on screen while feeds connect.";
+          status.className = "update-status";
+        }
+      } finally {
+        priceUpdateInFlight = false;
+      }
+    }
+
+    // Ensure SPY card is visible immediately and show cached price on every page load
+    (function initSpyCardVisible() {
+      const card = document.getElementById("spy-card");
+      if (card) card.hidden = false;
+      lastSpyQuote = loadSpyQuoteFromStorage();
+      if (lastSpyQuote) showSpyCard(lastSpyQuote, { stale: true });
+    })();
+
+    updatePrices();
+    setInterval(updatePrices, 60_000);
+
+    /* ——— Side pictures: white papers (left) · Wall Street history (right) ——— */
+    (function setupSideArtLinks() {
+      const btcPaper = "https://bitcoin.org/bitcoin.pdf";
+      const ethPaper = "https://ethereum.org/en/whitepaper/";
+
+      function openCryptoWhitepapers(e) {
+        // Open hub page + try both official white papers in separate windows
+        // (hub always works if multi-popup is blocked)
+        try {
+          safeWindowOpen("crypto-whitepapers.html?autopen=1", "crypto_whitepapers");
+          safeWindowOpen(btcPaper, "btc_whitepaper");
+          window.setTimeout(function () {
+            safeWindowOpen(ethPaper, "eth_whitepaper");
+          }, 300);
+        } catch (_) {
+          safeWindowOpen("crypto-whitepapers.html?autopen=1", "_blank");
+        }
+        if (e) {
+          e.preventDefault();
+        }
+      }
+
+      function openWallHistory(e) {
+        safeWindowOpen("wall-street-sp500-history.html", "wall_sp500_history");
+        if (e) e.preventDefault();
+      }
+
+      document.querySelectorAll('a[href*="crypto-whitepapers"]').forEach(function (el) {
+        el.addEventListener("click", openCryptoWhitepapers);
+      });
+      document.querySelectorAll('a[href*="wall-street-sp500-history"]').forEach(function (el) {
+        el.addEventListener("click", openWallHistory);
+      });
+    })();
+
+    /* ——— Nav scroll: land on the real section, not under the sticky header ——— */
+    (function setupNavScroll() {
+      const header = document.querySelector(".site-header");
+
+      function headerOffset() {
+        // Extra 12px gap so the chapter title is fully visible below the bar
+        return (header ? header.getBoundingClientRect().height : 280) + 12;
+      }
+
+      function applyHeaderOffsetVar() {
+        document.documentElement.style.setProperty(
+          "--header-offset",
+          headerOffset() + "px"
+        );
+      }
+
+      function scrollToSection(id) {
+        const el = document.getElementById(id);
+        if (!el) return false;
+        applyHeaderOffsetVar();
+        const top =
+          el.getBoundingClientRect().top + window.pageYOffset - headerOffset();
+        window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+        // Keep URL hash in sync without a second native jump
+        if (history.replaceState) {
+          history.replaceState(null, "", "#" + id);
+        } else {
+          location.hash = id;
+        }
+        return true;
+      }
+
+      applyHeaderOffsetVar();
+      window.addEventListener("resize", applyHeaderOffsetVar);
+
+      document.querySelectorAll("[data-nav-section]").forEach((link) => {
+        link.addEventListener("click", (e) => {
+          const href = link.getAttribute("href") || "";
+          if (!href.startsWith("#") || href.length < 2) return;
+          const id = href.slice(1);
+          if (!document.getElementById(id)) return;
+          e.preventDefault();
+          scrollToSection(id);
+        });
+      });
+
+      // Direct load / refresh with a hash (e.g. index.html#chapter-6)
+      function fixHashOnLoad() {
+        const id = (location.hash || "").replace(/^#/, "");
+        if (!id || !document.getElementById(id)) return;
+        // Wait a frame so layout/header height is correct
+        requestAnimationFrame(() => {
+          scrollToSection(id);
+        });
+      }
+      window.addEventListener("load", fixHashOnLoad);
+      if (document.readyState === "complete") fixHashOnLoad();
+    })();
+
+    /* ——— Full-history animated charts (Bitcoin, Ethereum, S&P 500 ETF) ——— */
+    const historyCache = Object.create(null);
+    let chartAnimId = null;
+    let chartResizeHandler = null;
+    let lastChartPoints = null;
+    let lastChartMeta = null;
+    let lastFocusedEl = null;
+
+    const ASSET_META = {
+      bitcoin: {
+        id: "bitcoin",
+        kind: "crypto",
+        name: "Bitcoin",
+        color: "#f7931a",
+        fill: "rgba(247, 147, 26, 0.18)",
+        note: "Bitcoin daily USD price from the earliest available exchange data through today.",
+        binance: "BTCUSDT",
+        coinbase: "BTC-USD",
+        yahoo: "BTC-USD",
+        // Coinbase BTC-USD market era; earlier empty chunks are skipped
+        historyStartMs: Date.UTC(2014, 11, 1),
+        yahooPeriod1: 1410912000,
+      },
+      ethereum: {
+        id: "ethereum",
+        kind: "crypto",
+        name: "Ethereum",
+        color: "#627eea",
+        fill: "rgba(98, 126, 234, 0.18)",
+        note: "Ethereum daily USD price from the earliest available exchange data through today.",
+        binance: "ETHUSDT",
+        coinbase: "ETH-USD",
+        yahoo: "ETH-USD",
+        historyStartMs: Date.UTC(2016, 4, 18),
+        yahooPeriod1: 1438905600,
+      },
+      spy: {
+        id: "spy",
+        kind: "etf",
+        name: "S&P 500 ETF (SPY)",
+        color: "#2dd4a8",
+        fill: "rgba(45, 212, 168, 0.18)",
+        note: "SPDR S&P 500 ETF Trust (SPY) daily USD price from earliest available data through today.",
+        // SPY inception ~ Jan 29, 1993
+        yahoo: "SPY",
+        yahooPeriod1: 728265600,
+        yahooIndex: "^GSPC",
+        yahooIndexPeriod1: 631152000, // ~1990 for index fallback
+      },
+    };
+
+    function formatCompactUSD(n) {
+      if (n == null || Number.isNaN(n)) return "—";
+      if (n >= 1000) {
+        return new Intl.NumberFormat("en-US", {
+          style: "currency",
+          currency: "USD",
+          maximumFractionDigits: 0,
+        }).format(n);
+      }
+      return new Intl.NumberFormat("en-US", {
+        style: "currency",
+        currency: "USD",
+        maximumFractionDigits: 2,
+      }).format(n);
+    }
+
+    function formatDate(ts) {
+      return new Date(ts).toLocaleDateString(undefined, {
+        year: "numeric",
+        month: "short",
+        day: "numeric",
+      });
+    }
+
+    function downsamplePoints(points, maxPoints) {
+      if (points.length <= maxPoints) return points;
+      const step = Math.ceil(points.length / maxPoints);
+      const sampled = [];
+      for (let i = 0; i < points.length; i += step) sampled.push(points[i]);
+      const last = points[points.length - 1];
+      if (sampled[sampled.length - 1].t !== last.t) sampled.push(last);
+      return sampled;
+    }
+
+    function normalizePoints(raw) {
+      const cleaned = raw
+        .filter((pt) => pt && Number.isFinite(pt.t) && Number.isFinite(pt.p) && pt.p > 0)
+        .sort((a, b) => a.t - b.t);
+      // Dedupe same-day timestamps (keep last)
+      const byDay = new Map();
+      for (const pt of cleaned) {
+        const day = Math.floor(pt.t / 86400000);
+        byDay.set(day, pt);
+      }
+      return downsamplePoints([...byDay.values()].sort((a, b) => a.t - b.t), 900);
+    }
+
+    async function fetchJsonDirect(url) {
+      const res = await fetchWithTimeout(url, 15000);
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const text = await res.text();
+      if (text.length > 8_000_000) throw new Error("Response too large");
+      return safeJsonParse(text);
+    }
+
+    /** Coinbase Exchange daily candles — CORS allowed, longer history than Binance */
+    async function fetchCoinbaseHistory(productId, startMs) {
+      // Allowlist product ids (no free-form user input)
+      if (productId !== "BTC-USD" && productId !== "ETH-USD") {
+        throw new Error("Unsupported Coinbase product");
+      }
+      const DAY = 86400000;
+      const CHUNK_DAYS = 280; // under Coinbase 300-candle cap
+      const points = [];
+      let cursor = startMs;
+      const end = Date.now();
+
+      while (cursor < end) {
+        const chunkEnd = Math.min(cursor + CHUNK_DAYS * DAY, end);
+        const url =
+          `https://api.exchange.coinbase.com/products/${productId}/candles` +
+          `?granularity=86400&start=${new Date(cursor).toISOString()}` +
+          `&end=${new Date(chunkEnd).toISOString()}`;
+        const candles = await fetchJsonDirect(url);
+        if (!Array.isArray(candles)) throw new Error("Coinbase bad response");
+        if (candles.length === 0) {
+          cursor = chunkEnd + 1;
+          continue;
+        }
+        // [ time(sec), low, high, open, close, volume ]
+        for (const c of candles) {
+          const t = Number(c[0]) * 1000;
+          const p = Number(c[4]);
+          if (Number.isFinite(t) && Number.isFinite(p) && p > 0) {
+            points.push({ t, p });
+          }
+        }
+        cursor = chunkEnd + 1;
+      }
+
+      if (points.length < 2) throw new Error("Coinbase history too short");
+      return { points: normalizePoints(points), source: "Coinbase" };
+    }
+
+    /** Binance daily klines — CORS allowed, reliable from listing date (~2017) */
+    async function fetchBinanceHistory(symbol) {
+      if (symbol !== "BTCUSDT" && symbol !== "ETHUSDT") {
+        throw new Error("Unsupported Binance symbol");
+      }
+      const points = [];
+      // BTCUSDT / ETHUSDT listed mid-2017 on Binance
+      let startTime = Date.UTC(2017, 6, 1);
+      const endTime = Date.now();
+
+      while (startTime < endTime) {
+        const url =
+          `https://api.binance.com/api/v3/klines?symbol=${symbol}` +
+          `&interval=1d&limit=1000&startTime=${startTime}&endTime=${endTime}`;
+        const rows = await fetchJsonDirect(url);
+        if (!Array.isArray(rows) || rows.length === 0) break;
+        for (const row of rows) {
+          const t = Number(row[0]);
+          const p = parseFloat(row[4]); // close
+          if (Number.isFinite(t) && Number.isFinite(p) && p > 0) {
+            points.push({ t, p });
+          }
+        }
+        const lastOpen = Number(rows[rows.length - 1][0]);
+        const next = lastOpen + 86400000;
+        if (next <= startTime) break;
+        startTime = next;
+        if (rows.length < 1000) break;
+      }
+
+      if (points.length < 2) throw new Error("Binance history too short");
+      return { points: normalizePoints(points), source: "Binance" };
+    }
+
+    /** Yahoo Finance full daily series (often needs proxy in the browser) */
+    async function fetchYahooHistory(symbol, period1) {
+      const allowedYahoo = {
+        "BTC-USD": true,
+        "ETH-USD": true,
+        SPY: true,
+        "^GSPC": true,
+      };
+      if (!allowedYahoo[symbol]) throw new Error("Unsupported Yahoo symbol");
+      const period2 = Math.floor(Date.now() / 1000);
+      if (!Number.isFinite(period1) || period1 < 0) throw new Error("Bad period");
+      const url =
+        `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}` +
+        `?period1=${period1}&period2=${period2}&interval=1d`;
+
+      let data;
+      try {
+        data = await fetchJsonDirect(url);
+      } catch (_) {
+        const res = await fetchViaProxy(url);
+        data = await res.json();
+      }
+
+      const result = data?.chart?.result?.[0];
+      const ts = result?.timestamp;
+      const closes = result?.indicators?.quote?.[0]?.close;
+      if (!ts || !closes || ts.length < 2) throw new Error("Yahoo history empty");
+
+      const points = [];
+      for (let i = 0; i < ts.length; i++) {
+        const p = closes[i];
+        if (p != null && Number.isFinite(p) && p > 0) {
+          points.push({ t: ts[i] * 1000, p });
+        }
+      }
+      if (points.length < 2) throw new Error("Yahoo history too short");
+      return { points: normalizePoints(points), source: "Yahoo Finance" };
+    }
+
+    /** Stooq daily history CSV (SPY ETF) — may need proxy */
+    async function fetchStooqHistory(symbol) {
+      // Fixed allowlist only — no free-form symbols
+      if (symbol !== "spy.us") throw new Error("Unsupported Stooq symbol");
+      const url = "https://stooq.com/q/d/l/?s=spy.us&i=d";
+      let text;
+      try {
+        const res = await fetchWithTimeout(url, 12000);
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        text = await res.text();
+        if (text.length > 5_000_000) throw new Error("Response too large");
+      } catch (_) {
+        const res = await fetchViaProxy(url);
+        text = await res.text();
+        if (text.length > 5_000_000) throw new Error("Response too large");
+      }
+      if (!text || text.trim().startsWith("<!")) {
+        throw new Error("Stooq blocked or empty");
+      }
+      const lines = text.trim().split(/\r?\n/);
+      if (lines.length < 3) throw new Error("Stooq history too short");
+      // Date,Open,High,Low,Close,Volume
+      const points = [];
+      for (let i = 1; i < lines.length; i++) {
+        const parts = lines[i].split(",");
+        if (parts.length < 5) continue;
+        const dateStr = parts[0];
+        const close = parseFloat(parts[4]);
+        const t = Date.parse(dateStr);
+        if (!Number.isFinite(t) || !Number.isFinite(close) || close <= 0) continue;
+        points.push({ t, p: close });
+      }
+      if (points.length < 2) throw new Error("Stooq parse failed");
+      return { points: normalizePoints(points), source: "Stooq" };
+    }
+
+    async function fetchFullHistory(assetKey) {
+      if (historyCache[assetKey]) return historyCache[assetKey];
+
+      const meta = ASSET_META[assetKey];
+      if (!meta) throw new Error("Unknown asset");
+
+      const errors = [];
+
+      // ——— S&P 500 ETF (SPY): Yahoo / Stooq (not crypto exchanges) ———
+      if (meta.kind === "etf") {
+        try {
+          const result = await fetchYahooHistory(meta.yahoo, meta.yahooPeriod1);
+          historyCache[assetKey] = result;
+          return result;
+        } catch (e) {
+          errors.push("Yahoo SPY: " + (e.message || e));
+        }
+
+        try {
+          const result = await fetchStooqHistory("spy.us");
+          historyCache[assetKey] = result;
+          return result;
+        } catch (e) {
+          errors.push("Stooq SPY: " + (e.message || e));
+        }
+
+        // Index level as last resort (still S&P 500, not individual stocks)
+        if (meta.yahooIndex) {
+          try {
+            const result = await fetchYahooHistory(
+              meta.yahooIndex,
+              meta.yahooIndexPeriod1
+            );
+            result.source = (result.source || "Yahoo Finance") + " (^GSPC index)";
+            historyCache[assetKey] = result;
+            return result;
+          } catch (e) {
+            errors.push("Yahoo ^GSPC: " + (e.message || e));
+          }
+        }
+
+        console.warn("SPY history fetch failed:", errors);
+        throw new Error(
+          "Could not load S&P 500 ETF history from Yahoo or Stooq. Check your network and try again."
+        );
+      }
+
+      // ——— Crypto: Binance → Coinbase → Yahoo ———
+      try {
+        const result = await fetchBinanceHistory(meta.binance);
+        historyCache[assetKey] = result;
+        return result;
+      } catch (e) {
+        errors.push("Binance: " + (e.message || e));
+      }
+
+      try {
+        const result = await fetchCoinbaseHistory(meta.coinbase, meta.historyStartMs);
+        historyCache[assetKey] = result;
+        return result;
+      } catch (e) {
+        errors.push("Coinbase: " + (e.message || e));
+      }
+
+      try {
+        const result = await fetchYahooHistory(meta.yahoo, meta.yahooPeriod1);
+        historyCache[assetKey] = result;
+        return result;
+      } catch (e) {
+        errors.push("Yahoo: " + (e.message || e));
+      }
+
+      console.warn("History fetch failed:", errors);
+      throw new Error(
+        "Could not load full price history from Binance, Coinbase, or Yahoo. Check your network and try again."
+      );
+    }
+
+    function stopChartAnimation() {
+      if (chartAnimId != null) {
+        cancelAnimationFrame(chartAnimId);
+        chartAnimId = null;
+      }
+    }
+
+    function drawHistoryFrame(canvas, points, meta, progress) {
+      const dpr = window.devicePixelRatio || 1;
+      const cssW = canvas.clientWidth || 600;
+      const cssH = canvas.clientHeight || 320;
+      if (canvas.width !== Math.floor(cssW * dpr) || canvas.height !== Math.floor(cssH * dpr)) {
+        canvas.width = Math.floor(cssW * dpr);
+        canvas.height = Math.floor(cssH * dpr);
+      }
+      const ctx = canvas.getContext("2d");
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, cssW, cssH);
+
+      const pad = { top: 18, right: 16, bottom: 36, left: 62 };
+      const plotW = cssW - pad.left - pad.right;
+      const plotH = cssH - pad.top - pad.bottom;
+      if (plotW < 40 || plotH < 40 || !points.length) return;
+
+      const n = Math.max(2, Math.floor(1 + (points.length - 1) * progress));
+      const visible = points.slice(0, n);
+      let minP = Infinity;
+      let maxP = -Infinity;
+      for (const pt of visible) {
+        if (pt.p < minP) minP = pt.p;
+        if (pt.p > maxP) maxP = pt.p;
+      }
+      // Slight padding on Y so the line isn't clipped
+      const span = maxP - minP || maxP * 0.1 || 1;
+      minP -= span * 0.06;
+      maxP += span * 0.08;
+
+      const xAt = (i) => pad.left + (i / (points.length - 1)) * plotW;
+      const yAt = (p) => pad.top + (1 - (p - minP) / (maxP - minP)) * plotH;
+
+      // Grid
+      ctx.strokeStyle = "rgba(45, 212, 168, 0.08)";
+      ctx.lineWidth = 1;
+      ctx.fillStyle = "rgba(154, 171, 186, 0.75)";
+      ctx.font = "11px Source Sans 3, system-ui, sans-serif";
+      ctx.textAlign = "right";
+      ctx.textBaseline = "middle";
+      const gridLines = 5;
+      for (let g = 0; g <= gridLines; g++) {
+        const t = g / gridLines;
+        const y = pad.top + t * plotH;
+        const price = maxP - t * (maxP - minP);
+        ctx.beginPath();
+        ctx.moveTo(pad.left, y);
+        ctx.lineTo(pad.left + plotW, y);
+        ctx.stroke();
+        ctx.fillText(formatCompactUSD(price), pad.left - 8, y);
+      }
+
+      // X-axis date labels (start / mid of visible / end of full range labels at ends)
+      ctx.textAlign = "center";
+      ctx.textBaseline = "top";
+      const labelIdx = [0, Math.floor((points.length - 1) / 2), points.length - 1];
+      const seen = new Set();
+      for (const i of labelIdx) {
+        if (seen.has(i)) continue;
+        seen.add(i);
+        const x = xAt(i);
+        ctx.fillStyle = "rgba(154, 171, 186, 0.75)";
+        ctx.fillText(formatDate(points[i].t), x, pad.top + plotH + 10);
+      }
+
+      // Area fill under line
+      ctx.beginPath();
+      visible.forEach((pt, i) => {
+        const x = xAt(i);
+        const y = yAt(pt.p);
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      const lastVis = visible[visible.length - 1];
+      ctx.lineTo(xAt(visible.length - 1), pad.top + plotH);
+      ctx.lineTo(xAt(0), pad.top + plotH);
+      ctx.closePath();
+      const grad = ctx.createLinearGradient(0, pad.top, 0, pad.top + plotH);
+      grad.addColorStop(0, meta.fill);
+      grad.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      // Price line
+      ctx.beginPath();
+      visible.forEach((pt, i) => {
+        const x = xAt(i);
+        const y = yAt(pt.p);
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.strokeStyle = meta.color;
+      ctx.lineWidth = 2.25;
+      ctx.lineJoin = "round";
+      ctx.lineCap = "round";
+      ctx.shadowColor = meta.color;
+      ctx.shadowBlur = 8;
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+
+      // Head marker (animated tip)
+      const tipX = xAt(visible.length - 1);
+      const tipY = yAt(lastVis.p);
+      ctx.beginPath();
+      ctx.arc(tipX, tipY, 5, 0, Math.PI * 2);
+      ctx.fillStyle = meta.color;
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(tipX, tipY, 10, 0, Math.PI * 2);
+      ctx.strokeStyle = meta.color;
+      ctx.globalAlpha = 0.35;
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+
+      // Live price label near tip
+      ctx.font = "600 12px Source Sans 3, system-ui, sans-serif";
+      ctx.fillStyle = meta.color;
+      ctx.textAlign = tipX > pad.left + plotW * 0.7 ? "right" : "left";
+      ctx.textBaseline = "bottom";
+      const labelX = tipX > pad.left + plotW * 0.7 ? tipX - 10 : tipX + 10;
+      ctx.fillText(formatCompactUSD(lastVis.p), labelX, tipY - 8);
+    }
+
+    function animateHistoryChart(points, meta) {
+      stopChartAnimation();
+      const canvas = document.getElementById("historyChart");
+      lastChartPoints = points;
+      lastChartMeta = meta;
+
+      const duration = 4200; // ms — draw from start to present
+      const start = performance.now();
+
+      // Ease-out cubic so early years pass a bit faster, recent moves linger
+      function easeOutCubic(t) {
+        return 1 - Math.pow(1 - t, 3);
+      }
+
+      function frame(now) {
+        const raw = Math.min(1, (now - start) / duration);
+        const progress = easeOutCubic(raw);
+        drawHistoryFrame(canvas, points, meta, progress);
+        if (raw < 1) {
+          chartAnimId = requestAnimationFrame(frame);
+        } else {
+          chartAnimId = null;
+          drawHistoryFrame(canvas, points, meta, 1);
+        }
+      }
+      chartAnimId = requestAnimationFrame(frame);
+    }
+
+    function updateChartStats(points) {
+      const first = points[0];
+      const last = points[points.length - 1];
+      let ath = first.p;
+      let athT = first.t;
+      for (const pt of points) {
+        if (pt.p > ath) {
+          ath = pt.p;
+          athT = pt.t;
+        }
+      }
+      const changePct = first.p ? ((last.p - first.p) / first.p) * 100 : 0;
+      const changeEl = document.getElementById("stat-change");
+
+      document.getElementById("stat-start").textContent = formatCompactUSD(first.p);
+      document.getElementById("stat-start").title = formatDate(first.t);
+      document.getElementById("stat-ath").textContent = formatCompactUSD(ath);
+      document.getElementById("stat-ath").title = formatDate(athT);
+      document.getElementById("stat-current").textContent = formatCompactUSD(last.p);
+      document.getElementById("stat-current").title = formatDate(last.t);
+
+      const sign = changePct > 0 ? "+" : "";
+      changeEl.textContent = `${sign}${changePct.toFixed(1)}%`;
+      changeEl.className = "val " + (changePct >= 0 ? "up" : "down");
+      changeEl.title = `${formatDate(first.t)} → ${formatDate(last.t)}`;
+    }
+
+    function clearTradingViewHost() {
+      const host = document.getElementById("tv-chart-host");
+      if (host) {
+        clearElement(host);
+        host.hidden = true;
+      }
+    }
+
+    /**
+     * S&P 500 / SPY: free stock APIs often fail in the browser (CORS / anti-bot).
+     * Use TradingView's public embed iframe — full interactive history, no API keys.
+     */
+    function mountSpyTradingViewChart() {
+      const host = document.getElementById("tv-chart-host");
+      const canvas = document.getElementById("historyChart");
+      const loading = document.getElementById("chart-loading");
+      const errorEl = document.getElementById("chart-error");
+      if (!host) throw new Error("Chart host missing");
+
+      stopChartAnimation();
+      if (canvas) canvas.hidden = true;
+      clearTradingViewHost();
+      host.hidden = false;
+      loading.hidden = false;
+      loading.textContent = "Loading S&P 500 history chart…";
+      errorEl.hidden = true;
+      clearElement(errorEl);
+
+      const wrap = document.createElement("div");
+      wrap.style.cssText = "display:flex;flex-direction:column;height:100%;width:100%;";
+
+      // Fixed allowlisted embed URL only — no user-controlled symbol/params from input
+      const params = new URLSearchParams({
+        frameElementId: "tv_spy_frame",
+        symbol: "AMEX:SPY",
+        interval: "D",
+        range: "all",
+        theme: "dark",
+        style: "1",
+        timezone: "Etc/UTC",
+        locale: "en",
+        toolbarbg: "0a121c",
+        enable_publishing: "0",
+        hide_top_toolbar: "0",
+        hide_legend: "0",
+        hide_side_toolbar: "0",
+        allow_symbol_change: "0",
+        save_image: "0",
+        withdateranges: "1",
+        details: "0",
+        calendar: "0",
+        studies: "[]",
+        backgroundColor: "rgba(10, 18, 28, 1)",
+        gridColor: "rgba(45, 212, 168, 0.12)",
+      });
+
+      const iframe = document.createElement("iframe");
+      iframe.id = "tv_spy_frame";
+      iframe.title = "S&P 500 ETF (SPY) full price history";
+      iframe.setAttribute("allowtransparency", "true");
+      iframe.setAttribute("scrolling", "no");
+      iframe.setAttribute(
+        "sandbox",
+        "allow-scripts allow-same-origin allow-popups allow-forms allow-popups-to-escape-sandbox"
+      );
+      iframe.referrerPolicy = "no-referrer";
+      iframe.style.cssText =
+        "width:100%;flex:1;min-height:300px;border:0;display:block;background:#0a121c;";
+      // Host fixed to TradingView widget CDN only
+      iframe.src =
+        "https://s.tradingview.com/widgetembed/?" + params.toString();
+
+      const copyright = document.createElement("div");
+      copyright.style.cssText =
+        "font-size:11px;text-align:center;padding:6px 4px;color:#9aabba;flex-shrink:0;";
+      copyright.appendChild(document.createTextNode("Interactive history · "));
+      const tvLink = document.createElement("a");
+      tvLink.href = "https://www.tradingview.com/symbols/AMEX-SPY/";
+      tvLink.target = "_blank";
+      tvLink.rel = "noopener noreferrer nofollow";
+      tvLink.textContent = "SPY on TradingView";
+      tvLink.style.color = "#2dd4a8";
+      tvLink.style.textDecoration = "none";
+      copyright.appendChild(tvLink);
+
+      iframe.addEventListener("load", () => {
+        loading.hidden = true;
+      });
+      iframe.addEventListener("error", () => {
+        loading.hidden = true;
+        errorEl.hidden = false;
+        setErrorWithLinks(
+          errorEl,
+          "Could not embed the chart. Open full history on",
+          [
+            {
+              href: "https://www.tradingview.com/symbols/AMEX-SPY/",
+              label: "TradingView SPY",
+            },
+            {
+              href: "https://finance.yahoo.com/quote/SPY/chart",
+              label: "Yahoo Finance SPY",
+            },
+          ]
+        );
+      });
+
+      wrap.appendChild(iframe);
+      wrap.appendChild(copyright);
+      host.appendChild(wrap);
+
+      // Hide spinner even if cross-origin iframe never fires a reliable load event
+      window.setTimeout(() => {
+        loading.hidden = true;
+      }, 2200);
+    }
+
+    function openChartModal(assetKey) {
+      // Only fixed keys — never open charts from free-form input
+      if (assetKey !== "bitcoin" && assetKey !== "ethereum" && assetKey !== "spy") {
+        return;
+      }
+      const meta = ASSET_META[assetKey];
+      if (!meta) return;
+
+      const modal = document.getElementById("chart-modal");
+      const panel = modal.querySelector(".chart-modal-panel");
+      const loading = document.getElementById("chart-loading");
+      const errorEl = document.getElementById("chart-error");
+      const canvas = document.getElementById("historyChart");
+
+      lastFocusedEl = document.activeElement;
+      modal.hidden = false;
+      // Force reflow for transition
+      void modal.offsetWidth;
+      modal.classList.add("open");
+      document.body.classList.add("modal-open");
+
+      document.getElementById("chart-modal-title").textContent =
+        `${meta.name} — full price history`;
+      errorEl.hidden = true;
+      errorEl.textContent = "";
+      stopChartAnimation();
+
+      // ——— S&P 500 ETF: TradingView embed (reliable for stocks/ETFs) ———
+      if (meta.kind === "etf") {
+        if (panel) panel.classList.add("etf-mode");
+        document.getElementById("chart-modal-sub").textContent =
+          "Interactive full history (SPY · SPDR S&P 500 ETF Trust) — all available data to present";
+        document.getElementById("chart-source-note").textContent =
+          "S&P 500 chart via TradingView (AMEX:SPY). Zoom, range, and pan tools are on the chart. Not financial advice.";
+        lastChartPoints = null;
+        lastChartMeta = null;
+        try {
+          mountSpyTradingViewChart();
+        } catch (err) {
+          loading.hidden = true;
+          errorEl.hidden = false;
+          setErrorWithLinks(
+            errorEl,
+            (err && err.message) || "Could not load the S&P 500 chart.",
+            [
+              {
+                href: "https://www.tradingview.com/symbols/AMEX-SPY/",
+                label: "TradingView SPY",
+              },
+            ]
+          );
+        }
+        document.getElementById("chart-replay").onclick = null;
+        const closeBtnEtf = modal.querySelector(".chart-close");
+        if (closeBtnEtf) closeBtnEtf.focus();
+        return;
+      }
+
+      // ——— Bitcoin / Ethereum: animated canvas history ———
+      if (panel) panel.classList.remove("etf-mode");
+      clearTradingViewHost();
+      if (canvas) canvas.hidden = false;
+
+      document.getElementById("chart-modal-sub").textContent =
+        "Animated graph from the beginning of available data to present day";
+      document.getElementById("chart-source-note").textContent = meta.note;
+      loading.hidden = false;
+      loading.textContent = "Loading full price history…";
+
+      const ctx = canvas.getContext("2d");
+      ctx && ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      ["stat-start", "stat-ath", "stat-current", "stat-change"].forEach((id) => {
+        const el = document.getElementById(id);
+        el.textContent = "—";
+        el.className = "val";
+        el.title = "";
+      });
+
+      fetchFullHistory(assetKey)
+        .then((result) => {
+          const points = result.points;
+          loading.hidden = true;
+          document.getElementById("chart-source-note").textContent =
+            `${meta.note} Source: ${result.source}.`;
+          document.getElementById("chart-modal-sub").textContent =
+            `${formatDate(points[0].t)} → ${formatDate(points[points.length - 1].t)} · ${points.length} points · ${result.source}`;
+          updateChartStats(points);
+          animateHistoryChart(points, meta);
+        })
+        .catch((err) => {
+          loading.hidden = true;
+          errorEl.hidden = false;
+          errorEl.textContent =
+            err.message ||
+            "Could not load the full price history. Please try again later.";
+        });
+
+      document.getElementById("chart-replay").onclick = () => {
+        if (lastChartPoints && lastChartMeta) {
+          animateHistoryChart(lastChartPoints, lastChartMeta);
+        }
+      };
+
+      if (chartResizeHandler) {
+        window.removeEventListener("resize", chartResizeHandler);
+      }
+      chartResizeHandler = () => {
+        if (!modal.classList.contains("open") || !lastChartPoints || !lastChartMeta) return;
+        // Redraw full chart on resize without restarting animation mid-way if done
+        if (chartAnimId == null) {
+          drawHistoryFrame(canvas, lastChartPoints, lastChartMeta, 1);
+        }
+      };
+      window.addEventListener("resize", chartResizeHandler);
+
+      // Focus close button for accessibility
+      const closeBtn = modal.querySelector(".chart-close");
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function closeChartModal() {
+      const modal = document.getElementById("chart-modal");
+      if (!modal || modal.hidden) return;
+      modal.classList.remove("open");
+      document.body.classList.remove("modal-open");
+      stopChartAnimation();
+      const panel = modal.querySelector(".chart-modal-panel");
+      if (panel) panel.classList.remove("etf-mode");
+      // Tear down TradingView iframe when closing (frees memory / stops auto-refresh)
+      setTimeout(() => {
+        if (!modal.classList.contains("open")) {
+          modal.hidden = true;
+          clearTradingViewHost();
+          const canvas = document.getElementById("historyChart");
+          if (canvas) canvas.hidden = false;
+        }
+      }, 250);
+      if (lastFocusedEl && typeof lastFocusedEl.focus === "function") {
+        lastFocusedEl.focus();
+      }
+    }
+
+    document.getElementById("btc-card").addEventListener("click", () => openChartModal("bitcoin"));
+    document.getElementById("eth-card").addEventListener("click", () => openChartModal("ethereum"));
+    const spyCard = document.getElementById("spy-card");
+    if (spyCard) spyCard.addEventListener("click", () => openChartModal("spy"));
+    const btcLogoBtn = document.getElementById("btc-logo-btn");
+    const ethLogoBtn = document.getElementById("eth-logo-btn");
+    const spxLogoBtn = document.getElementById("spx-logo-btn");
+    if (btcLogoBtn) btcLogoBtn.addEventListener("click", () => openChartModal("bitcoin"));
+    if (ethLogoBtn) ethLogoBtn.addEventListener("click", () => openChartModal("ethereum"));
+    if (spxLogoBtn) spxLogoBtn.addEventListener("click", () => openChartModal("spy"));
+
+    document.getElementById("chart-modal").addEventListener("click", (e) => {
+      if (e.target.closest("[data-close-chart]")) closeChartModal();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeChartModal();
+    });
+  </script>
+</body>
+</html>

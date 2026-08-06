@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Present-day technical and financial overview of the S&amp;P 500 — Tales of a Young Investor." />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'none'; img-src 'self' data:; font-src 'self' https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'self' 'unsafe-inline'; connect-src 'self' https://query1.finance.yahoo.com https://query2.finance.yahoo.com https://r.jina.ai; frame-src https://s.tradingview.com https://www.tradingview.com; child-src https://s.tradingview.com; upgrade-insecure-requests" />
+  <title>S&amp;P 500 — Latest Technical &amp; Financial View | Tales of a Young Investor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a0f14;
+      --panel: rgba(12, 22, 32, 0.94);
+      --border: rgba(45, 212, 168, 0.28);
+      --gold: #d4af37;
+      --gold-soft: #e8d48b;
+      --teal: #2dd4a8;
+      --red: #f07178;
+      --text: #e8eef4;
+      --muted: #9aabba;
+      --soft: #c5d0da;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Source Sans 3", system-ui, sans-serif;
+      background:
+        radial-gradient(ellipse 70% 45% at 80% 0%, rgba(45, 212, 168, 0.1), transparent 50%),
+        radial-gradient(ellipse 50% 40% at 10% 80%, rgba(212, 175, 55, 0.07), transparent 50%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+      padding: 1.5rem 1.15rem 3rem;
+    }
+    .wrap { max-width: 900px; margin: 0 auto; }
+    a.back { color: var(--teal); text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+    a.back:hover { text-decoration: underline; }
+    header { text-align: center; margin: 1.25rem 0 1.5rem; }
+    .eyebrow {
+      font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--teal); font-weight: 700; margin-bottom: 0.5rem;
+    }
+    h1 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(1.75rem, 4vw, 2.45rem);
+      color: var(--gold-soft);
+      line-height: 1.15;
+      margin-bottom: 0.5rem;
+    }
+    .lead { color: var(--muted); max-width: 40rem; margin: 0 auto; font-size: 1rem; }
+    .updated { margin-top: 0.75rem; font-size: 0.85rem; color: var(--muted); }
+    .updated strong { color: var(--teal); }
+    .live-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.15rem 1.25rem;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 12px 36px rgba(0,0,0,0.35);
+    }
+    .live-card h2 {
+      font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--teal); margin-bottom: 0.35rem;
+    }
+    .price {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 2.15rem; font-weight: 700;
+    }
+    .chg { font-weight: 700; font-size: 0.95rem; margin-top: 0.2rem; }
+    .chg.up { color: var(--teal); }
+    .chg.down { color: var(--red); }
+    .chg.flat { color: var(--muted); }
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 0.55rem;
+      margin-top: 0.85rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .stat-row span { display: block; color: var(--soft); font-weight: 600; font-size: 0.95rem; }
+    .chart-box {
+      width: 100%;
+      height: min(48vh, 420px);
+      min-height: 300px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin: 0 0 1.25rem;
+      background: #0a121c;
+    }
+    .chart-box iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+    article.section {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.25rem 1.35rem 1.4rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 10px 32px rgba(0,0,0,0.3);
+    }
+    article.section h3 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.4rem;
+      color: var(--gold-soft);
+      margin-bottom: 0.65rem;
+    }
+    article.section h4 {
+      font-size: 0.95rem;
+      color: var(--teal);
+      margin: 0.85rem 0 0.35rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    article.section p, article.section li {
+      color: var(--soft);
+      font-size: 1.02rem;
+      margin-bottom: 0.7rem;
+    }
+    article.section ul { margin: 0.35rem 0 0.7rem 1.2rem; }
+    .links {
+      display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem;
+    }
+    .links a {
+      display: inline-block;
+      padding: 0.45rem 0.8rem;
+      border-radius: 8px;
+      border: 1px solid rgba(45, 212, 168, 0.35);
+      color: var(--teal);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      background: rgba(45, 212, 168, 0.08);
+    }
+    .links a:hover { background: rgba(45, 212, 168, 0.16); }
+    .note {
+      font-size: 0.88rem;
+      color: var(--muted);
+      border-left: 3px solid var(--gold);
+      padding: 0.65rem 0.9rem;
+      background: rgba(212, 175, 55, 0.06);
+      border-radius: 0 10px 10px 0;
+      margin-top: 0.5rem;
+    }
+    #weekly-digest {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.25rem 1.35rem 1.4rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 10px 32px rgba(0,0,0,0.3);
+    }
+    #weekly-digest .week-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 0.55rem;
+    }
+    #weekly-digest h3 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.4rem;
+      color: var(--gold-soft);
+      margin-bottom: 0.55rem;
+    }
+    #weekly-digest h4 {
+      font-size: 0.9rem;
+      color: var(--teal);
+      margin: 0.85rem 0 0.35rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    #weekly-digest .week-summary { color: var(--soft); margin-bottom: 0.65rem; }
+    #weekly-digest ul { margin: 0.25rem 0 0.5rem 1.15rem; color: var(--soft); }
+    #weekly-digest li { margin-bottom: 0.4rem; }
+    #weekly-digest .headline-row { margin: 0.55rem 0; }
+    #weekly-digest .headline-row a {
+      color: var(--teal);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    #weekly-digest .headline-row a:hover { text-decoration: underline; }
+    #weekly-digest .headline-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    footer {
+      margin-top: 1.75rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    footer a { color: var(--teal); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a class="back" href="index.html">← Back to Tales of a Young Investor</a>
+    <header>
+      <p class="eyebrow">Live hub · Technical + financial</p>
+      <h1>S&amp;P 500 — Present-Day View</h1>
+      <p class="lead">
+        Live SPY (S&amp;P 500 ETF) pricing, an interactive chart, and a plain-language technical and financial
+        overview for the average retail investor.
+      </p>
+      <p class="updated">Live data status: <strong id="status">Loading…</strong></p>
+    </header>
+
+    <div class="live-card">
+      <h2>S&amp;P 500 via SPY ETF (live)</h2>
+      <div class="price" id="spy-price">—</div>
+      <div class="chg flat" id="spy-chg">Day: —</div>
+      <div class="stat-row">
+        <div>Instrument<span>SPY · SPDR S&amp;P 500 ETF Trust</span></div>
+        <div>Tracks<span>S&amp;P 500 large-cap U.S. stocks</span></div>
+        <div>Source<span id="spy-src">—</span></div>
+        <div>As of<span id="spy-time">—</span></div>
+      </div>
+    </div>
+
+    <div class="chart-box" id="chart-box" aria-label="S&amp;P 500 SPY interactive chart">
+      <!-- TradingView embed filled by script -->
+    </div>
+
+    <section id="weekly-digest" aria-live="polite">
+      <p class="week-badge">Loading weekly internet digest…</p>
+    </section>
+
+    <article class="section">
+      <h3>Technical side (how the index works)</h3>
+      <ul>
+        <li><strong>What it is:</strong> The S&amp;P 500 is a market-capitalization-weighted index of about 500 leading U.S. publicly traded companies across major sectors.</li>
+        <li><strong>Selection:</strong> Companies must meet size, liquidity, and other eligibility criteria set by S&amp;P Dow Jones Indices (not “every U.S. stock”).</li>
+        <li><strong>Weighting:</strong> Larger companies (by float-adjusted market cap) move the index more than smaller ones — so mega-cap technology can dominate returns in some periods.</li>
+        <li><strong>How retail investors access it:</strong> Most people use index funds or ETFs (e.g. SPY and similar products) rather than buying hundreds of stocks one by one.</li>
+        <li><strong>What technicians watch:</strong> Trend vs major moving averages, breadth (how many stocks participate), sector rotation, volatility (VIX), support/resistance on the index or SPY, earnings seasons.</li>
+      </ul>
+      <p class="note">The chart above is interactive (TradingView SPY). Use range tools to view recent months or longer history.</p>
+    </article>
+
+    <article class="section">
+      <h3>Financial side (how markets see it today)</h3>
+      <p>
+        Mid-2026 research from large investment firms has generally framed the S&amp;P 500 as supported by strong corporate earnings —
+        including reports of full-year 2026 earnings growth estimates often cited in the low-to-mid 20% range — while valuations and
+        concentration in large growth / AI-related names remain key debates. Bank outlooks in 2026 have referenced year-end index
+        targets in elevated ranges (for example, some strategists discussing roughly 7,800–8,000 type levels), but targets change
+        and are not guarantees.
+      </p>
+      <h4>Drivers investors discuss now</h4>
+      <ul>
+        <li><strong>Earnings:</strong> Profit growth vs expectations; margins; contribution from mega-cap technology and broader index members.</li>
+        <li><strong>Macro:</strong> Interest rates / Fed policy, inflation, labor market, USD, energy prices, geopolitical headlines.</li>
+        <li><strong>Flows &amp; structure:</strong> Passive indexing, ETF volumes, sector leadership (e.g. tech vs value rotation).</li>
+        <li><strong>Risk:</strong> Corrections, high valuations in pockets of the market, concentration risk, recession or earnings misses, geopolitical shocks.</li>
+      </ul>
+      <p class="note">
+        Educational only — not investment advice. Past performance is not a guarantee of future results.
+        Always do your own research and consider a qualified advisor.
+      </p>
+    </article>
+
+    <article class="section">
+      <h3>Keep learning (reputable live sources)</h3>
+      <div class="links">
+        <a href="https://www.spglobal.com/spdji/en/indices/equity/sp-500/" target="_blank" rel="noopener noreferrer">S&amp;P 500 index (S&amp;P Global)</a>
+        <a href="https://finance.yahoo.com/quote/%5EGSPC" target="_blank" rel="noopener noreferrer">^GSPC on Yahoo</a>
+        <a href="https://finance.yahoo.com/quote/SPY" target="_blank" rel="noopener noreferrer">SPY ETF on Yahoo</a>
+        <a href="https://www.tradingview.com/symbols/AMEX-SPY/" target="_blank" rel="noopener noreferrer">SPY on TradingView</a>
+        <a href="wall-street-sp500-history.html" target="_blank" rel="noopener noreferrer">Wall Street &amp; S&amp;P origins (this site)</a>
+      </div>
+    </article>
+
+    <footer>
+      <p>Part of <a href="index.html">Tales of a Young Investor</a></p>
+      <p>In loving memory of my late and dear father.</p>
+    </footer>
+  </div>
+
+  <script src="js/weekly-sp500-data.js"></script>
+  <script src="js/weekly-digest.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      if (window.TOIWeeklyDigest) {
+        window.TOIWeeklyDigest.load({
+          path: "data/weekly-sp500.json",
+          topic: "sp500",
+          rootId: "weekly-digest",
+        });
+      }
+
+      const fmt = new Intl.NumberFormat("en-US", {
+        style: "currency",
+        currency: "USD",
+        maximumFractionDigits: 2,
+      });
+
+      function safeParse(text) {
+        if (typeof text !== "string" || text.length > 5_000_000) throw new Error("bad body");
+        return JSON.parse(text, function (k, v) {
+          if (k === "__proto__" || k === "constructor" || k === "prototype") return undefined;
+          return v;
+        });
+      }
+
+      function extractJson(text) {
+        const start = text.indexOf('{"chart"');
+        if (start < 0) return safeParse(text.trim());
+        let depth = 0, inStr = false, esc = false;
+        for (let i = start; i < text.length; i++) {
+          const ch = text[i];
+          if (inStr) {
+            if (esc) esc = false;
+            else if (ch === "\\") esc = true;
+            else if (ch === '"') inStr = false;
+            continue;
+          }
+          if (ch === '"') inStr = true;
+          else if (ch === "{") depth++;
+          else if (ch === "}") {
+            depth--;
+            if (depth === 0) return safeParse(text.slice(start, i + 1));
+          }
+        }
+        throw new Error("incomplete json");
+      }
+
+      function parseYahoo(data) {
+        const meta = data && data.chart && data.chart.result && data.chart.result[0]
+          ? data.chart.result[0].meta
+          : null;
+        if (!meta || meta.regularMarketPrice == null) throw new Error("no price");
+        const price = Number(meta.regularMarketPrice);
+        const prev = Number(meta.chartPreviousClose ?? meta.previousClose);
+        if (!Number.isFinite(price) || price <= 0 || price > 1e6) throw new Error("bad price");
+        const changePct =
+          Number.isFinite(prev) && prev !== 0 ? ((price - prev) / prev) * 100 : null;
+        return { price, changePct };
+      }
+
+      async function fetchSpy() {
+        const yahoo =
+          "https://query1.finance.yahoo.com/v8/finance/chart/SPY?interval=1d&range=5d";
+        try {
+          const res = await fetch(yahoo, {
+            cache: "no-store",
+            credentials: "omit",
+            mode: "cors",
+          });
+          if (res.ok) {
+            return {
+              ...parseYahoo(safeParse(await res.text())),
+              source: "Yahoo Finance",
+            };
+          }
+        } catch (_) { /* jina */ }
+
+        const bare = yahoo.replace(/^https?:\/\//, "");
+        const jina = "https://r.jina.ai/https://" + bare;
+        const res = await fetch(jina, {
+          cache: "no-store",
+          credentials: "omit",
+          mode: "cors",
+        });
+        if (!res.ok) throw new Error("proxy failed");
+        return {
+          ...parseYahoo(extractJson(await res.text())),
+          source: "Yahoo Finance",
+        };
+      }
+
+      function setChg(el, pct) {
+        if (pct == null || Number.isNaN(pct)) {
+          el.textContent = "Day: —";
+          el.className = "chg flat";
+          return;
+        }
+        const sign = pct > 0 ? "+" : "";
+        el.textContent = "Day: " + sign + pct.toFixed(2) + "%";
+        el.className = "chg " + (pct > 0 ? "up" : pct < 0 ? "down" : "flat");
+      }
+
+      async function refreshPrice() {
+        const status = document.getElementById("status");
+        try {
+          const q = await fetchSpy();
+          document.getElementById("spy-price").textContent = fmt.format(q.price);
+          setChg(document.getElementById("spy-chg"), q.changePct);
+          document.getElementById("spy-src").textContent = q.source;
+          document.getElementById("spy-time").textContent = new Date().toLocaleString();
+          status.textContent =
+            "Updated " + new Date().toLocaleString() + " · SPY live quote";
+        } catch (_) {
+          status.textContent =
+            "Price feed delayed — chart below still works. Refresh later for the number.";
+        }
+      }
+
+      function mountChart() {
+        const box = document.getElementById("chart-box");
+        if (!box) return;
+        const params = new URLSearchParams({
+          frameElementId: "tv_spy_latest",
+          symbol: "AMEX:SPY",
+          interval: "D",
+          range: "ytd",
+          theme: "dark",
+          style: "1",
+          timezone: "Etc/UTC",
+          locale: "en",
+          toolbarbg: "0a121c",
+          enable_publishing: "0",
+          hide_top_toolbar: "0",
+          allow_symbol_change: "0",
+          save_image: "0",
+          withdateranges: "1",
+          details: "0",
+          calendar: "0",
+          studies: "[]",
+          backgroundColor: "rgba(10, 18, 28, 1)",
+        });
+        const iframe = document.createElement("iframe");
+        iframe.id = "tv_spy_latest";
+        iframe.title = "SPY S&P 500 ETF chart";
+        iframe.referrerPolicy = "no-referrer";
+        iframe.setAttribute(
+          "sandbox",
+          "allow-scripts allow-same-origin allow-popups allow-forms allow-popups-to-escape-sandbox"
+        );
+        iframe.src = "https://s.tradingview.com/widgetembed/?" + params.toString();
+        box.appendChild(iframe);
+      }
+
+      mountChart();
+      refreshPrice();
+      setInterval(refreshPrice, 60_000);
+    })();
+  </script>
+</body>
+</html>

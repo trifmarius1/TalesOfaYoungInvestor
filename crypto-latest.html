@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Present-day technical and financial overview of Bitcoin and Ethereum — Tales of a Young Investor." />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'none'; img-src 'self' data:; font-src 'self' https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'self' 'unsafe-inline'; connect-src 'self' https://api.binance.com https://api.coinbase.com; upgrade-insecure-requests" />
+  <title>Bitcoin &amp; Ethereum — Latest Technical &amp; Financial View | Tales of a Young Investor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a0f14;
+      --panel: rgba(12, 22, 32, 0.94);
+      --border: rgba(64, 140, 120, 0.25);
+      --btc: #f7931a;
+      --eth: #8fa2f5;
+      --gold: #d4af37;
+      --gold-soft: #e8d48b;
+      --teal: #2dd4a8;
+      --red: #f07178;
+      --text: #e8eef4;
+      --muted: #9aabba;
+      --soft: #c5d0da;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Source Sans 3", system-ui, sans-serif;
+      background:
+        radial-gradient(ellipse 70% 45% at 15% 0%, rgba(247, 147, 26, 0.1), transparent 50%),
+        radial-gradient(ellipse 60% 40% at 90% 20%, rgba(98, 126, 234, 0.1), transparent 50%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+      padding: 1.5rem 1.15rem 3rem;
+    }
+    .wrap { max-width: 900px; margin: 0 auto; }
+    a.back { color: var(--teal); text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+    a.back:hover { text-decoration: underline; }
+    header { text-align: center; margin: 1.25rem 0 1.5rem; }
+    .eyebrow {
+      font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--btc); font-weight: 700; margin-bottom: 0.5rem;
+    }
+    h1 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(1.75rem, 4vw, 2.45rem);
+      color: var(--gold-soft);
+      line-height: 1.15;
+      margin-bottom: 0.5rem;
+    }
+    .lead { color: var(--muted); max-width: 38rem; margin: 0 auto; font-size: 1rem; }
+    .updated {
+      margin-top: 0.75rem; font-size: 0.85rem; color: var(--muted);
+    }
+    .updated strong { color: var(--teal); }
+    .live-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+      margin: 1.25rem 0 1.5rem;
+    }
+    @media (max-width: 640px) { .live-grid { grid-template-columns: 1fr; } }
+    .live-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem 1.1rem;
+      box-shadow: 0 12px 36px rgba(0,0,0,0.35);
+    }
+    .live-card.btc { border-color: rgba(247, 147, 26, 0.4); }
+    .live-card.eth { border-color: rgba(98, 126, 234, 0.4); }
+    .live-card h2 {
+      font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 0.35rem;
+    }
+    .live-card.btc h2 { color: var(--btc); }
+    .live-card.eth h2 { color: var(--eth); }
+    .price {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 2rem; font-weight: 700;
+    }
+    .chg { font-weight: 700; font-size: 0.95rem; margin-top: 0.2rem; }
+    .chg.up { color: var(--teal); }
+    .chg.down { color: var(--red); }
+    .chg.flat { color: var(--muted); }
+    .stat-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.45rem;
+      margin-top: 0.75rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .stat-row span { display: block; color: var(--soft); font-weight: 600; font-size: 0.95rem; }
+    article.section {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.25rem 1.35rem 1.4rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 10px 32px rgba(0,0,0,0.3);
+    }
+    article.section h3 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.4rem;
+      color: var(--gold-soft);
+      margin-bottom: 0.65rem;
+    }
+    article.section h4 {
+      font-size: 0.95rem;
+      color: var(--teal);
+      margin: 0.85rem 0 0.35rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    article.section p, article.section li {
+      color: var(--soft);
+      font-size: 1.02rem;
+      margin-bottom: 0.7rem;
+    }
+    article.section ul { margin: 0.35rem 0 0.7rem 1.2rem; }
+    .links {
+      display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem;
+    }
+    .links a {
+      display: inline-block;
+      padding: 0.45rem 0.8rem;
+      border-radius: 8px;
+      border: 1px solid rgba(45, 212, 168, 0.35);
+      color: var(--teal);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      background: rgba(45, 212, 168, 0.08);
+    }
+    .links a:hover { background: rgba(45, 212, 168, 0.16); }
+    .note {
+      font-size: 0.88rem;
+      color: var(--muted);
+      border-left: 3px solid var(--gold);
+      padding: 0.65rem 0.9rem;
+      background: rgba(212, 175, 55, 0.06);
+      border-radius: 0 10px 10px 0;
+      margin-top: 0.5rem;
+    }
+    #weekly-digest {
+      background: var(--panel);
+      border: 1px solid rgba(247, 147, 26, 0.35);
+      border-radius: 14px;
+      padding: 1.25rem 1.35rem 1.4rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 10px 32px rgba(0,0,0,0.3);
+    }
+    #weekly-digest .week-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--btc);
+      margin-bottom: 0.55rem;
+    }
+    #weekly-digest h3 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.4rem;
+      color: var(--gold-soft);
+      margin-bottom: 0.55rem;
+    }
+    #weekly-digest h4 {
+      font-size: 0.9rem;
+      color: var(--teal);
+      margin: 0.85rem 0 0.35rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    #weekly-digest .week-summary { color: var(--soft); margin-bottom: 0.65rem; }
+    #weekly-digest ul { margin: 0.25rem 0 0.5rem 1.15rem; color: var(--soft); }
+    #weekly-digest li { margin-bottom: 0.4rem; }
+    #weekly-digest .headline-row { margin: 0.55rem 0; }
+    #weekly-digest .headline-row a {
+      color: var(--btc);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    #weekly-digest .headline-row a:hover { text-decoration: underline; }
+    #weekly-digest .headline-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    footer {
+      margin-top: 1.75rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    footer a { color: var(--teal); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a class="back" href="index.html">← Back to Tales of a Young Investor</a>
+    <header>
+      <p class="eyebrow">Live hub · Technical + financial</p>
+      <h1>Bitcoin &amp; Ethereum — Present-Day View</h1>
+      <p class="lead">
+        Live market metrics plus a plain-language technical and financial overview for the average retail investor.
+        Figures refresh when you open this page.
+      </p>
+      <p class="updated">Live data status: <strong id="status">Loading…</strong></p>
+    </header>
+
+    <div class="live-grid">
+      <div class="live-card btc">
+        <h2>Bitcoin (BTC)</h2>
+        <div class="price" id="btc-price">—</div>
+        <div class="chg flat" id="btc-chg">24h: —</div>
+        <div class="stat-row">
+          <div>24h high<span id="btc-high">—</span></div>
+          <div>24h low<span id="btc-low">—</span></div>
+          <div>24h volume (quote)<span id="btc-vol">—</span></div>
+          <div>Source<span id="btc-src">—</span></div>
+        </div>
+      </div>
+      <div class="live-card eth">
+        <h2>Ethereum (ETH)</h2>
+        <div class="price" id="eth-price">—</div>
+        <div class="chg flat" id="eth-chg">24h: —</div>
+        <div class="stat-row">
+          <div>24h high<span id="eth-high">—</span></div>
+          <div>24h low<span id="eth-low">—</span></div>
+          <div>24h volume (quote)<span id="eth-vol">—</span></div>
+          <div>Source<span id="eth-src">—</span></div>
+        </div>
+      </div>
+    </div>
+
+    <section id="weekly-digest" aria-live="polite">
+      <p class="week-badge">Loading weekly internet digest…</p>
+    </section>
+
+    <article class="section">
+      <h3>Technical side (how they work today)</h3>
+      <h4>Bitcoin</h4>
+      <ul>
+        <li><strong>Role:</strong> Decentralized digital money and settlement network — often described as “digital gold” for long-term holders.</li>
+        <li><strong>Consensus:</strong> Proof-of-Work (miners secure the chain with computation energy).</li>
+        <li><strong>Supply design:</strong> Hard cap of 21 million BTC; new issuance declines over time via halvings.</li>
+        <li><strong>What to watch technically:</strong> Hash rate / network security trends, mempool fees, halving cycle context, on-chain transfer volumes, ETF and exchange flow narratives.</li>
+      </ul>
+      <h4>Ethereum</h4>
+      <ul>
+        <li><strong>Role:</strong> Programmable blockchain for smart contracts, DeFi, NFTs, and Layer-2 apps — native asset is ETH.</li>
+        <li><strong>Consensus:</strong> Proof-of-Stake (validators stake ETH; The Merge completed 2022).</li>
+        <li><strong>Fees &amp; scaling:</strong> Base-layer gas fees; much activity sits on Layer-2 networks for lower cost and higher throughput.</li>
+        <li><strong>What to watch technically:</strong> Staking participation, L2 adoption, EIP/upgrade roadmap, network usage (transactions / gas), ETH burned vs issued (supply dynamics after fee burn).</li>
+      </ul>
+      <p class="note">Technical health is not the same as short-term price. Networks can be robust while prices are volatile.</p>
+    </article>
+
+    <article class="section">
+      <h3>Financial side (how markets see them today)</h3>
+      <p>
+        As of the mid-2026 market environment reported by major crypto outlets, Bitcoin remains the largest crypto asset by market capitalization
+        (often cited near the low–mid $60,000s with roughly multi-trillion-dollar sector leadership), while Ethereum is typically #2
+        (often cited in the high-$1,000s with a market cap in the low hundreds of billions). Always prefer the live boxes above for
+        <em>today’s</em> spot numbers — published articles lag.
+      </p>
+      <ul>
+        <li><strong>Macro drivers (both):</strong> Interest rates / Fed path, USD strength, risk appetite, inflation and jobs data, liquidity conditions.</li>
+        <li><strong>Bitcoin-specific financial angles:</strong> Spot ETF flows, institutional custody adoption, correlation with risk assets vs “safe haven” narratives, halving-cycle supply shocks.</li>
+        <li><strong>Ethereum-specific financial angles:</strong> Staking yields vs alternatives, DeFi total value locked, L2 fee markets, competition from other smart-contract chains, ETH/BTC relative strength.</li>
+        <li><strong>Risk:</strong> High volatility, regulatory news, exchange and custody risk, smart-contract risk (especially for on-chain products), and possible loss of principal.</li>
+      </ul>
+      <p class="note">
+        This page is educational only — not investment advice. The site author is not responsible for decisions you make.
+        Past performance is not a guarantee of future results.
+      </p>
+    </article>
+
+    <article class="section">
+      <h3>Keep learning (reputable live sources)</h3>
+      <p>For continuously updated charts, news, and docs, open these official or well-known references:</p>
+      <div class="links">
+        <a href="https://bitcoin.org/en/" target="_blank" rel="noopener noreferrer">Bitcoin.org</a>
+        <a href="https://bitcoin.org/bitcoin.pdf" target="_blank" rel="noopener noreferrer">Bitcoin white paper</a>
+        <a href="https://ethereum.org/en/" target="_blank" rel="noopener noreferrer">Ethereum.org</a>
+        <a href="https://ethereum.org/en/whitepaper/" target="_blank" rel="noopener noreferrer">Ethereum white paper</a>
+        <a href="https://www.coindesk.com/" target="_blank" rel="noopener noreferrer">CoinDesk news</a>
+        <a href="https://www.tradingview.com/symbols/BTCUSD/" target="_blank" rel="noopener noreferrer">BTC chart (TradingView)</a>
+        <a href="https://www.tradingview.com/symbols/ETHUSD/" target="_blank" rel="noopener noreferrer">ETH chart (TradingView)</a>
+        <a href="crypto-whitepapers.html" target="_blank" rel="noopener noreferrer">White papers hub (this site)</a>
+      </div>
+    </article>
+
+    <footer>
+      <p>Part of <a href="index.html">Tales of a Young Investor</a></p>
+      <p>In loving memory of my late and dear father.</p>
+    </footer>
+  </div>
+
+  <script src="js/weekly-crypto-data.js"></script>
+  <script src="js/weekly-digest.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      if (window.TOIWeeklyDigest) {
+        window.TOIWeeklyDigest.load({
+          path: "data/weekly-crypto.json",
+          topic: "crypto",
+          rootId: "weekly-digest",
+        });
+      }
+
+      const fmt = new Intl.NumberFormat("en-US", {
+        style: "currency",
+        currency: "USD",
+        maximumFractionDigits: 2,
+      });
+      const fmtVol = new Intl.NumberFormat("en-US", {
+        style: "currency",
+        currency: "USD",
+        notation: "compact",
+        maximumFractionDigits: 2,
+      });
+
+      function setChg(el, pct) {
+        if (pct == null || Number.isNaN(pct)) {
+          el.textContent = "24h: —";
+          el.className = "chg flat";
+          return;
+        }
+        const sign = pct > 0 ? "+" : "";
+        el.textContent = "24h: " + sign + pct.toFixed(2) + "%";
+        el.className = "chg " + (pct > 0 ? "up" : pct < 0 ? "down" : "flat");
+      }
+
+      function safeParse(text) {
+        return JSON.parse(text, function (k, v) {
+          if (k === "__proto__" || k === "constructor" || k === "prototype") return undefined;
+          return v;
+        });
+      }
+
+      async function loadBinance(symbol) {
+        const url =
+          "https://api.binance.com/api/v3/ticker/24hr?symbol=" + encodeURIComponent(symbol);
+        const res = await fetch(url, {
+          cache: "no-store",
+          credentials: "omit",
+          mode: "cors",
+        });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const d = safeParse(await res.text());
+        const price = parseFloat(d.lastPrice);
+        const chg = parseFloat(d.priceChangePercent);
+        const high = parseFloat(d.highPrice);
+        const low = parseFloat(d.lowPrice);
+        const vol = parseFloat(d.quoteVolume);
+        if (!Number.isFinite(price) || price <= 0) throw new Error("bad price");
+        return { price, chg, high, low, vol, source: "Binance" };
+      }
+
+      async function loadCoinbase(pair) {
+        const res = await fetch(
+          "https://api.coinbase.com/v2/prices/" + pair + "/spot",
+          { cache: "no-store", credentials: "omit", mode: "cors" }
+        );
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const d = safeParse(await res.text());
+        const price = parseFloat(d.data && d.data.amount);
+        if (!Number.isFinite(price) || price <= 0) throw new Error("bad price");
+        return { price, chg: null, high: null, low: null, vol: null, source: "Coinbase" };
+      }
+
+      async function loadOne(binanceSym, coinbasePair) {
+        try {
+          return await loadBinance(binanceSym);
+        } catch (_) {
+          return await loadCoinbase(coinbasePair);
+        }
+      }
+
+      function paint(prefix, q) {
+        document.getElementById(prefix + "-price").textContent = fmt.format(q.price);
+        setChg(document.getElementById(prefix + "-chg"), q.chg);
+        document.getElementById(prefix + "-high").textContent =
+          q.high != null && Number.isFinite(q.high) ? fmt.format(q.high) : "—";
+        document.getElementById(prefix + "-low").textContent =
+          q.low != null && Number.isFinite(q.low) ? fmt.format(q.low) : "—";
+        document.getElementById(prefix + "-vol").textContent =
+          q.vol != null && Number.isFinite(q.vol) ? fmtVol.format(q.vol) : "—";
+        document.getElementById(prefix + "-src").textContent = q.source || "—";
+      }
+
+      async function refresh() {
+        const status = document.getElementById("status");
+        try {
+          const [btc, eth] = await Promise.all([
+            loadOne("BTCUSDT", "BTC-USD"),
+            loadOne("ETHUSDT", "ETH-USD"),
+          ]);
+          paint("btc", btc);
+          paint("eth", eth);
+          status.textContent =
+            "Updated " +
+            new Date().toLocaleString() +
+            " · live spot from " +
+            btc.source +
+            " / " +
+            eth.source;
+        } catch (e) {
+          status.textContent =
+            "Could not load live prices. Check your network and refresh.";
+        }
+      }
+
+      refresh();
+      setInterval(refresh, 60_000);
+    })();
+  </script>
+</body>
+</html>

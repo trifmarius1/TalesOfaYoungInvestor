@@ -1,0 +1,10 @@
+# Public educational site — do not index private tooling paths
+User-agent: *
+Allow: /
+Disallow: /scripts/
+Disallow: /Tales_of_a_Young_Investor.docx
+Disallow: /*.docx$
+Disallow: /*.htaccess$
+Disallow: /private/
+
+Sitemap:

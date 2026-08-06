@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'none'; img-src 'self' data:; font-src 'self' https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'self' 'unsafe-inline'; connect-src 'self'; upgrade-insecure-requests" />
+  <title>Bitcoin &amp; Ethereum White Papers — Tales of a Young Investor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a0f14;
+      --panel: rgba(12, 22, 32, 0.94);
+      --border: rgba(247, 147, 26, 0.3);
+      --btc: #f7931a;
+      --eth: #8fa2f5;
+      --gold-soft: #e8d48b;
+      --teal: #2dd4a8;
+      --text: #e8eef4;
+      --muted: #9aabba;
+      --soft: #c5d0da;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Source Sans 3", system-ui, sans-serif;
+      background:
+        radial-gradient(ellipse 70% 50% at 20% 10%, rgba(247, 147, 26, 0.1), transparent 55%),
+        radial-gradient(ellipse 50% 40% at 90% 80%, rgba(98, 126, 234, 0.1), transparent 50%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+      padding: 2rem 1.25rem 3rem;
+    }
+    .wrap { max-width: 820px; margin: 0 auto; }
+    .back {
+      display: inline-block;
+      color: var(--teal);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+    }
+    .back:hover { text-decoration: underline; }
+    header {
+      text-align: center;
+      margin-bottom: 1.75rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .eyebrow {
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--btc);
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+    }
+    h1 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(1.85rem, 4.5vw, 2.5rem);
+      color: var(--gold-soft);
+      line-height: 1.2;
+      margin-bottom: 0.65rem;
+    }
+    .lead {
+      color: var(--muted);
+      font-size: 1.02rem;
+      max-width: 38rem;
+      margin: 0 auto;
+    }
+    .hero-img {
+      width: 100%;
+      max-height: 220px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      margin-bottom: 1.5rem;
+      display: block;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    @media (max-width: 640px) {
+      .cards { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 1.35rem 1.25rem 1.4rem;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.35);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .card.btc { border-color: rgba(247, 147, 26, 0.4); }
+    .card.eth { border-color: rgba(98, 126, 234, 0.4); }
+    .card h2 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.5rem;
+    }
+    .card.btc h2 { color: var(--btc); }
+    .card.eth h2 { color: var(--eth); }
+    .card p {
+      color: var(--soft);
+      font-size: 0.98rem;
+      flex: 1;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s, background 0.15s;
+      font-family: inherit;
+      width: 100%;
+      text-align: center;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-btc {
+      background: rgba(247, 147, 26, 0.18);
+      color: #ffd089;
+      border-color: rgba(247, 147, 26, 0.5);
+    }
+    .btn-eth {
+      background: rgba(98, 126, 234, 0.18);
+      color: #c5ceff;
+      border-color: rgba(98, 126, 234, 0.5);
+    }
+    .meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .note {
+      margin-top: 1.25rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.55;
+    }
+    footer {
+      margin-top: 1.75rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    footer a { color: var(--teal); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a class="back" href="index.html">← Back to Tales of a Young Investor</a>
+    <header>
+      <p class="eyebrow">Original founding documents</p>
+      <h1>Bitcoin &amp; Ethereum White Papers</h1>
+      <p class="lead">
+        Open the original papers that introduced Bitcoin and Ethereum.
+        Each document opens in its own browser window or tab.
+      </p>
+    </header>
+
+    <img
+      class="hero-img"
+      src="images/bitcoin-ethereum-brothers.jpg"
+      alt="Bitcoin and Ethereum as brothers"
+      width="820"
+      height="220"
+    />
+
+    <div class="cards">
+      <article class="card btc">
+        <h2>Bitcoin White Paper</h2>
+        <p>
+          <strong>Bitcoin: A Peer-to-Peer Electronic Cash System</strong> by Satoshi Nakamoto
+          (2008). The nine-page paper that described Bitcoin’s design for electronic cash
+          without a central authority.
+        </p>
+        <p class="meta">Official PDF · bitcoin.org</p>
+        <a
+          class="btn btn-btc"
+          id="open-btc"
+          href="https://bitcoin.org/bitcoin.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Open Bitcoin White Paper →
+        </a>
+      </article>
+
+      <article class="card eth">
+        <h2>Ethereum White Paper</h2>
+        <p>
+          <strong>Ethereum: A Next-Generation Smart Contract and Decentralized Application Platform</strong>
+          by Vitalik Buterin. The founding vision for a programmable blockchain beyond digital cash.
+        </p>
+        <p class="meta">Official page · ethereum.org</p>
+        <a
+          class="btn btn-eth"
+          id="open-eth"
+          href="https://ethereum.org/en/whitepaper/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Open Ethereum White Paper →
+        </a>
+      </article>
+    </div>
+
+    <p class="note">
+      These links go to official public sources. Educational use only — not investment advice.
+      If a popup was blocked, use the two buttons above to open each paper.
+    </p>
+
+    <footer>
+      <p>Part of <a href="index.html">Tales of a Young Investor</a></p>
+    </footer>
+  </div>
+
+  <script>
+    // Try to open both white papers in separate windows/tabs when this page loads.
+    // Only fixed allowlisted URLs — query string cannot inject other destinations.
+    (function () {
+      "use strict";
+      const params = new URLSearchParams(location.search);
+      if (params.get("autopen") !== "1") return;
+
+      const ALLOWED = Object.freeze({
+        btc: "https://bitcoin.org/bitcoin.pdf",
+        eth: "https://ethereum.org/en/whitepaper/",
+      });
+
+      function safeOpen(url, name) {
+        if (url !== ALLOWED.btc && url !== ALLOWED.eth) return;
+        window.open(url, name, "noopener,noreferrer");
+      }
+
+      safeOpen(ALLOWED.btc, "btc_whitepaper");
+      window.setTimeout(function () {
+        safeOpen(ALLOWED.eth, "eth_whitepaper");
+      }, 350);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Full transcript — Tales of a Young Investor white paper for the average retail investor." />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'none'; img-src 'self' data:; font-src 'self' https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'self'; connect-src 'self'; upgrade-insecure-requests" />
+  <title>Tales of a Young Investor — White Paper / Full Transcript</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a0f14;
+      --paper: #f7f3e8;
+      --ink: #1a1f24;
+      --ink-soft: #3a454f;
+      --muted: #5c6b76;
+      --gold: #a8892a;
+      --gold-dark: #7a6420;
+      --rule: #d9d0b8;
+      --panel: #fffdf7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Source Sans 3", Georgia, serif;
+      background:
+        radial-gradient(ellipse 80% 50% at 50% 0%, rgba(212, 175, 55, 0.12), transparent 55%),
+        var(--bg);
+      color: var(--ink);
+      line-height: 1.75;
+      min-height: 100vh;
+      padding: 1.5rem 1rem 3rem;
+    }
+    .toolbar {
+      max-width: 820px;
+      margin: 0 auto 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .toolbar a {
+      color: #e8d48b;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+    .toolbar a:hover { text-decoration: underline; }
+    .toolbar .meta {
+      color: #9aabba;
+      font-size: 0.8rem;
+    }
+    .paper {
+      max-width: 820px;
+      margin: 0 auto;
+      background: var(--paper);
+      color: var(--ink);
+      border-radius: 4px;
+      box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.06),
+        0 24px 60px rgba(0, 0, 0, 0.45);
+      padding: clamp(1.75rem, 4vw, 3.25rem) clamp(1.35rem, 4vw, 3.5rem) clamp(2rem, 4vw, 3.5rem);
+    }
+    .paper-header {
+      text-align: center;
+      border-bottom: 2px solid var(--rule);
+      padding-bottom: 1.5rem;
+      margin-bottom: 1.75rem;
+    }
+    .paper-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-bottom: 0.75rem;
+    }
+    .paper-header h1 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(2rem, 5vw, 2.85rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--ink);
+      margin-bottom: 0.85rem;
+    }
+    .paper-header .dedication {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.2rem;
+      font-style: italic;
+      color: var(--ink-soft);
+      margin-bottom: 0.75rem;
+    }
+    .paper-header .subtitle {
+      font-size: 0.95rem;
+      color: var(--muted);
+      max-width: 34rem;
+      margin: 0 auto;
+    }
+    .toc {
+      background: var(--panel);
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      padding: 1rem 1.2rem;
+      margin-bottom: 2rem;
+    }
+    .toc h2 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.2rem;
+      margin-bottom: 0.55rem;
+      color: var(--ink);
+    }
+    .toc ol {
+      margin-left: 1.25rem;
+      color: var(--ink-soft);
+      font-size: 0.95rem;
+    }
+    .toc a {
+      color: var(--gold-dark);
+      text-decoration: none;
+    }
+    .toc a:hover { text-decoration: underline; }
+    section.chapter {
+      margin-bottom: 1.85rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--rule);
+    }
+    section.chapter:last-of-type {
+      border-bottom: none;
+    }
+    .chapter-num {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-bottom: 0.3rem;
+    }
+    section.chapter h2 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 0.85rem;
+      line-height: 1.25;
+    }
+    section.chapter p {
+      font-size: 1.05rem;
+      color: var(--ink-soft);
+      margin-bottom: 0.9rem;
+    }
+    section.chapter p:last-child { margin-bottom: 0; }
+    .memorial-block {
+      text-align: center;
+      background: var(--panel);
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      padding: 1.5rem 1.25rem;
+      margin: 1.5rem 0;
+    }
+    .memorial-block h2 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.4rem;
+      margin-bottom: 0.85rem;
+      color: var(--ink);
+    }
+    .memorial-block p {
+      color: var(--ink-soft);
+      margin-bottom: 0.75rem;
+    }
+    .memorial-block blockquote {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.25rem;
+      font-style: italic;
+      color: var(--gold-dark);
+      max-width: 32rem;
+      margin: 0.75rem auto 0;
+      line-height: 1.5;
+    }
+    .disclaimer {
+      background: #f3efe3;
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      padding: 1.25rem 1.35rem;
+      margin-top: 0.5rem;
+    }
+    .disclaimer h2 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.25rem;
+      margin-bottom: 0.65rem;
+    }
+    .disclaimer p {
+      font-size: 0.95rem;
+      color: var(--ink-soft);
+      margin-bottom: 0.65rem;
+    }
+    .disclaimer .risk {
+      font-weight: 700;
+      color: #8b3a3a;
+      text-align: center;
+      margin-top: 0.75rem;
+      margin-bottom: 0;
+    }
+    .paper-footer {
+      margin-top: 2rem;
+      padding-top: 1rem;
+      border-top: 2px solid var(--rule);
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .toolbar { display: none; }
+      .paper { box-shadow: none; max-width: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <a href="index.html">← Back to website</a>
+    <span class="meta">Full transcript from the original document · White paper format</span>
+  </div>
+
+  <article class="paper">
+    <header class="paper-header">
+      <p class="paper-label">White paper · Average retail investor</p>
+      <h1>Tales of a Young Investor</h1>
+      <p class="dedication">Dedicated to my late father, who passed away in 2026</p>
+      <p class="subtitle">
+        Full transcript of the source document on which this website is based.
+        Text is preserved as written — structured only for reading.
+      </p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <h2>Contents</h2>
+      <ol>
+        <li><a href="#ch1">The Beginning (2017)</a></li>
+        <li><a href="#ch2">Early Lessons and Market Turbulence</a></li>
+        <li><a href="#ch3">Exiting the Portfolio (2025)</a></li>
+        <li><a href="#ch4">Core Insights: Cryptocurrency</a></li>
+        <li><a href="#ch5">Traditional Finance &amp; S&amp;P 500</a></li>
+        <li><a href="#ch6">Key Takeaways &amp; Strategy</a></li>
+        <li><a href="#memory">In memory of my late and dear father</a></li>
+        <li><a href="#disclaimer">Target Audience &amp; Disclaimer</a></li>
+      </ol>
+    </nav>
+
+    <section class="chapter" id="ch1">
+      <p class="chapter-num">1</p>
+      <h2>The Beginning (2017)</h2>
+      <p>It was late 2017 when one of my best friends, who is also my godfather, first talked to me about investing in blockchain—specifically about buying Bitcoin. At that point in time, I didn't have the money to invest in such things. My brother and I started researching what my godfather told us, and we decided to go talk to our father.</p>
+      <p>He received the information about this high-risk asset with optimism and joy. He gave us a substantial amount of money and told us that even if we lost it, it didn't matter; we could do as we wanted. He gave us his full trust that we wouldn't lose the money.</p>
+    </section>
+
+    <section class="chapter" id="ch2">
+      <p class="chapter-num">2</p>
+      <h2>Early Lessons and Market Turbulence</h2>
+      <p>In late 2017, my brother and I opened an account on Kraken—a done deal, and still one of the safest online cryptocurrency platforms to this day. Around that time, there was an active debate between Bitcoin Core and Bitcoin Cash. Based on the input we received, we initially bought Bitcoin with all our funds. However, looking back, we thought we could make more money by converting Bitcoin Core into Bitcoin Cash. That turned out to be a total mistake—something that is easy to see in hindsight.</p>
+      <p>Also in late 2017, Bitcoin peaked and the bear market began. We decided to diversify because all the so-called experts on YouTube recommended not keeping all your eggs in one basket. Nobody told us to simply buy Bitcoin and HODL; that realization only came years later. The bear market felt endless, leading up to the boom at the end of the bull market in 2021. The main lesson we learned is that bear markets feel endless, while bull markets are very short-lived.</p>
+      <p>Since this was the first bull market we experienced coming out of a bear market, we didn't cash anything out. The euphoria is brief; if you do not convert your crypto assets in that short window, you lose your gains because the price drops rapidly, taking a moral toll on you as well. Riding those ups and downs over the years certainly taught us valuable lessons—what to buy, what to HODL, and when to sell. Crucially, we learned not to sell based on what everyone online, on YouTube, or on TV shows is promoting.</p>
+    </section>
+
+    <section class="chapter" id="ch3">
+      <p class="chapter-num">3</p>
+      <h2>Exiting the Portfolio (2025)</h2>
+      <p>In the end, we managed to sell our entire portfolio during the 2025 bull run, grateful that we executed our exit. We didn't sell at the exact price we or everyone else dreamed of selling at—the absolute top—because doing that is virtually impossible, regardless of what YouTube podcasts or TV shows claim.</p>
+    </section>
+
+    <section class="chapter" id="ch4">
+      <p class="chapter-num">4</p>
+      <h2>Core Insights: Cryptocurrency</h2>
+      <p>After years of watching our portfolio fluctuate and consuming endless YouTube podcasts, here is my takeaway on investing in general:</p>
+      <p>If you earn extra money month by month, simply invest it in Bitcoin or Ethereum and nothing else, then leave it alone in your account. Based on my personal experience—and always with two-factor authentication (2FA) activated—I recommend Kraken, though you should feel free to do your own research and choose what suits you best.</p>
+      <p>It took me many years to realize that attempting to time the market—trying to sell high and buy low—usually leads to selling low and losing money rather than making it. If you are an average investor looking to put money away for the long term, simply buy and HODL. Do not watch your portfolio constantly; doing so will cause panic and lead to panic-selling in a market that is highly volatile, immature, and relatively small.</p>
+    </section>
+
+    <section class="chapter" id="ch5">
+      <p class="chapter-num">5</p>
+      <h2>Traditional Finance &amp; S&amp;P 500</h2>
+      <p>There is also a strong place for traditional finance. After years of investing in crypto, I started investing in traditional markets—specifically, the S&amp;P 500 index. In my opinion, investing in the broad S&amp;P 500 long-term is the best choice compared to picking individual stocks or random ETFs. If you analyze individual stocks against the S&amp;P 500 over a long timeframe—even with the help of an AI agent—you will find that the S&amp;P 500 consistently comes out on top.</p>
+      <p>For people who want a good night's sleep over a long-term horizon (10+ years), I would not recommend other financial investments at this time.</p>
+    </section>
+
+    <section class="chapter" id="ch6">
+      <p class="chapter-num">6</p>
+      <h2>Key Takeaways &amp; Strategy</h2>
+      <p>From my personal experience, watching YouTube podcasts and listening to crypto gurus or Wall Street gurus will not help you—and I mean AT ALL. Most of the time, it will only cause you to lose money. The only proven way to build wealth is over the long term, buying month by month and steadily increasing your portfolio. Trying to chase a unicorn, a trending online company, or a crypto coin promising 10x or 100x gains carries an extremely low long-term success rate—I would personally estimate no more than 1%.</p>
+    </section>
+
+    <div class="memorial-block" id="memory">
+      <h2>In memory of my late and dear father:</h2>
+      <p>Love you very much dad. Thank you for all the hard work in order for me and my brother to have a better future. I quote:</p>
+      <blockquote>
+        “I did better than my parents did for me, now you do better and more for your kids than I did for you."
+      </blockquote>
+    </div>
+
+    <div class="disclaimer" id="disclaimer">
+      <h2>Target Audience &amp; Disclaimer</h2>
+      <p><strong>Target Audience:</strong> This narrative is not intended for institutional or highly educated financial professionals; it is written for the average retail investor.</p>
+      <p><strong>Financial Disclaimer:</strong> This story shares only my personal experiences and opinions. It is not financial, investment, tax, or legal advice of any kind.</p>
+      <p>Cryptocurrency and stock market investing involve a high risk of loss, including the possible loss of all money invested. Past performance is not a guarantee of future results.</p>
+      <p>You should always do your own research and, if needed, consult a qualified financial advisor before making any investment decisions. I am not responsible for any losses or decisions you make based on what you read here.</p>
+      <p class="risk">Invest at your own risk.</p>
+    </div>
+
+    <footer class="paper-footer">
+      <p>Tales of a Young Investor · White paper / full transcript</p>
+      <p>Source document: Tales_of_a_Young_Investor.docx</p>
+      <p>In loving memory of my late and dear father.</p>
+    </footer>
+  </article>
+</body>
+</html>

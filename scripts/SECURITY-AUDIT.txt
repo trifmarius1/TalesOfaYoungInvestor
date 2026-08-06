@@ -1,0 +1,51 @@
+SECURITY AUDIT — Tales of a Young Investor (static site)
+========================================================
+Date of last automated review: 2026-08-06
+
+WHAT THIS SITE IS
+-----------------
+Static HTML/CSS/JS educational site. No user accounts, no database,
+no server-side login, no payment forms. Attack surface is small compared
+to apps with passwords stored on a server.
+
+WHAT WAS CHECKED
+----------------
+[x] No site passwords stored in code (Tawk login password must NEVER be in files)
+[x] contact-config.js has only public Tawk widget IDs (by design public)
+[x] No innerHTML injection of remote/user strings in main chat/digest paths
+[x] No eval() / document.write()
+[x] JSON.parse uses safe reviver (blocks __proto__ / prototype pollution keys)
+[x] localStorage SPY quotes validated before use
+[x] window.open restricted to allowlisted URLs
+[x] fetch restricted to allowlisted hosts (Binance, Coinbase, Yahoo, jina, Stooq, Tawk)
+[x] Market symbols fixed (BTCUSDT, ETHUSDT, SPY, etc.) — not user-controlled
+[x] Weekly digests: schema validation, https-only headlines, host allowlist
+[x] Content-Security-Policy on main pages
+[x] TradingView iframe sandboxed
+[x] Chat: no WhatsApp; Tawk IDs validated before load
+[x] .htaccess: security headers, block .docx from Apache hosting
+[x] robots.txt discourages indexing of scripts/docx
+
+RESIDUAL RISKS (honest)
+-----------------------
+1. Static files are readable if hosted publicly (that is normal for websites).
+2. Third parties: Google Fonts, Binance/Coinbase/Yahoo/jina, TradingView, Tawk.to
+   — you trust their security. Disable Tawk if you stop using chat.
+3. CSP allows 'unsafe-inline' scripts (needed for this static design).
+4. Local python http.server does NOT apply .htaccess headers — only full
+   Apache/Nginx/Netlify hosting does. Prefer HTTPS when you go public.
+5. AI "hackers" scanning random sites look for WordPress/login/SQL — this site
+   has none. Social engineering (phishing your Tawk password) is a bigger risk
+   than "cracking" the HTML.
+
+RECOMMENDATIONS FOR YOU
+-----------------------
+- Never put Tawk password in any project file or chat that becomes public.
+- Change Tawk password if it was shared outside a private channel.
+- When publishing online: use HTTPS host; do not upload .docx if private;
+  keep start-site.bat only for local use.
+- Keep phone OS and tawk.to app updated.
+- Use a Tawk alias so visitors do not see your login username.
+
+NO SITE CAN BE 100% "UNHACKABLE". This one has no accounts/database to steal
+from the site itself; follow the points above for the remaining risks.
