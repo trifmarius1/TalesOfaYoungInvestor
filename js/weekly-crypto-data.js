@@ -3,19 +3,19 @@ window.TOI_WEEKLY_CRYPTO = {
   "version": 1,
   "topic": "crypto",
   "weekOf": "2026-08-03",
-  "updatedAt": "2026-08-06T18:34:04Z",
+  "updatedAt": "2026-08-06T18:39:05Z",
   "title": "Weekly Bitcoin & Ethereum digest",
-  "summary": "Automated weekly digest for week of 2026-08-03. Live reference (update run): Bitcoin $64,459 (-0.36% 24h), Ethereum $1,909 (-0.35% 24h). BTC was slightly lower and ETH was slightly lower over the last 24 hours at capture time. Headlines below were pulled from public RSS feeds. Always prefer the live price boxes on the site page for the latest print.",
+  "summary": "Automated weekly digest for week of 2026-08-03. Reference prices at script run: Bitcoin $64,456 (-0.48% 24h, Binance), Ethereum $1,907 (-0.64% 24h, Binance). BTC was slightly lower; ETH was slightly lower. Headlines from: CoinDesk, CoinTelegraph, Yahoo Crypto, Decrypt, Bitcoin Magazine. Prefer live site price boxes for the absolute latest print.",
   "technical": [
-    "Bitcoin (PoW, capped supply narrative) last print $64,459; 24h range $64,172–$65,025 on Binance BTCUSDT.",
-    "Ethereum (PoS / smart-contract layer) last print $1,909; 24h range $1,892–$1,925 on Binance ETHUSDT.",
-    "ETH/BTC ratio at capture ≈ 0.029611 — relative strength of ETH vs BTC for the session snapshot.",
-    "On-chain and L2 activity, fees, and ETF flow stories may appear in the headline list when publishers cover them."
+    "Bitcoin (PoW / digital settlement narrative) $64,456; 24h range $64,172–$65,025 (Binance).",
+    "Ethereum (PoS / smart contracts) $1,907; 24h range $1,892–$1,925 (Binance).",
+    "ETH/BTC ratio ≈ 0.029586 at capture — relative ETH vs BTC snapshot.",
+    "Network fees, L2 usage, and ETF-flow stories appear when covered by the headline feeds."
   ],
   "financial": [
-    "24h quote volume (Binance): BTC ≈ $693,185,306, ETH ≈ $354,886,184 — liquidity snapshot only, not full market volume.",
-    "Near-term crypto prices often react to macro (rates, USD, risk appetite) and to large-cap ETF / institutional flow headlines.",
-    "Educational note: cryptocurrencies are highly volatile; this digest is not a buy/sell recommendation."
+    "24h turnover snapshot: BTC quote vol ≈ $692,081,421, ETH ≈ $354,794,934 (exchange-specific, not global).",
+    "Crypto prices often react to macro (rates, USD, risk appetite) and large-cap ETF / flow news.",
+    "Educational only — cryptocurrencies are volatile; this is not a buy/sell recommendation."
   ],
   "headlines": [
     {
@@ -55,5 +55,5 @@ window.TOI_WEEKLY_CRYPTO = {
       "date": "2026-08-06"
     }
   ],
-  "disclaimer": "Educational weekly summary generated automatically from public market APIs and RSS feeds. Not financial advice. Figures are a snapshot at script run time; verify with live prices and primary sources."
+  "disclaimer": "Educational weekly summary generated automatically from public market APIs and RSS feeds (with backup sources). Not financial advice. Snapshot at script run time."
 };

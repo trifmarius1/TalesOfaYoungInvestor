@@ -2,44 +2,20 @@
   "version": 1,
   "topic": "sp500",
   "weekOf": "2026-08-03",
-  "updatedAt": "2026-08-06T18:34:04Z",
+  "updatedAt": "2026-08-06T18:39:05Z",
   "title": "Weekly S&P 500 digest",
-  "summary": "Automated weekly digest for week of 2026-08-03. SPY (SPDR S&P 500 ETF Trust) reference price at capture: $769.20 (day change vs prior close ≈ +3.71%). SPY is a common retail proxy for the S&P 500 index. Headlines were collected from public market RSS feeds. Use the live SPY quote and chart on the site page for the latest level.",
+  "summary": "Automated weekly digest for week of 2026-08-03. SPY (S&P 500 ETF proxy) $768.86 (day change ≈ +3.66%, Yahoo (query1)). SPY tracks the S&P 500 large-cap U.S. equity index for many retail investors. Headlines from: Yahoo Markets, CNBC Top News, CNBC Finance, MarketWatch Top, MarketWatch Markets, Investing.com Stocks. Use the live SPY quote/chart on the site for the latest level.",
   "technical": [
-    "SPY last print $769.20 — liquid ETF tracking the S&P 500 large-cap U.S. equity index.",
-    "Index technicals investors watch: trend vs major moving averages, market breadth, sector leadership, and volatility (VIX context in news).",
-    "Cap-weighted structure means mega-cap names can dominate short-term S&P 500 / SPY moves."
+    "SPY last print $768.86 via Yahoo (query1) — liquid ETF linked to the S&P 500.",
+    "Technicals often watched: trend vs major averages, breadth, sector leadership, volatility.",
+    "Cap-weighted index: mega-cap names can dominate short-term S&P 500 / SPY moves."
   ],
   "financial": [
-    "Session snapshot day move for SPY ≈ +3.71% vs previous close at data capture.",
-    "Financial drivers often include corporate earnings, interest-rate expectations, inflation data, and geopolitical risk headlines.",
-    "Educational note: equities can fall as well as rise; this digest is not personalized investment advice."
+    "Session snapshot day move for SPY ≈ +3.66% vs prior close at capture.",
+    "Drivers in headlines often include earnings, rates, inflation, and geopolitical risk.",
+    "Educational only — equities can fall as well as rise; not personalized advice."
   ],
   "headlines": [
-    {
-      "title": "AMD falls as investors demand bigger AI payoff",
-      "source": "Yahoo Markets",
-      "url": "https://finance.yahoo.com/technology/ai/articles/amd-falls-as-investors-seek-bigger-ai-payoff-082709887.html",
-      "date": ""
-    },
-    {
-      "title": "Gran Tierra soars on $1.3 billion South America sale",
-      "source": "Yahoo Markets",
-      "url": "https://finance.yahoo.com/energy/articles/gran-tierra-soars-1-3-083100939.html",
-      "date": ""
-    },
-    {
-      "title": "AI Infrastructure Backlog: How Dell, HPE, SMCI, and GE Vernova Are Positioned",
-      "source": "Yahoo Markets",
-      "url": "https://finance.yahoo.com/technology/ai/articles/ai-infrastructure-backlog-dell-hpe-082249164.html",
-      "date": ""
-    },
-    {
-      "title": "Europe tackles 2028 loan maturity wall faster than expected, but software lags",
-      "source": "Yahoo Markets",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/europe-tackles-2028-loan-maturity-080033956.html",
-      "date": ""
-    },
     {
       "title": "Blackstone Stock: Analyst Estimates & Ratings",
       "source": "Yahoo Markets",
@@ -51,7 +27,31 @@
       "source": "Yahoo Markets",
       "url": "https://finance.yahoo.com/markets/stocks/articles/wall-street-analysts-oracle-stock-085348097.html",
       "date": ""
+    },
+    {
+      "title": "3 Reasons Chewy Stock Fits Peter Lynch's Blueprint for a 10-Bagger Stock",
+      "source": "Yahoo Markets",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/3-reasons-chewy-stock-fits-083500115.html",
+      "date": ""
+    },
+    {
+      "title": "Corning Stock Outlook: Is Wall Street Bullish or Bearish?",
+      "source": "Yahoo Markets",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/corning-stock-outlook-wall-street-085632910.html",
+      "date": ""
+    },
+    {
+      "title": "Are Wall Street Analysts Predicting Moderna Stock Will Climb or Sink?",
+      "source": "Yahoo Markets",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/wall-street-analysts-predicting-moderna-085917150.html",
+      "date": ""
+    },
+    {
+      "title": "Do Wall Street Analysts Like Intercontinental Exchange Stock?",
+      "source": "Yahoo Markets",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/wall-street-analysts-intercontinental-exchange-090442588.html",
+      "date": ""
     }
   ],
-  "disclaimer": "Educational weekly summary generated automatically from public market APIs and RSS feeds. Not financial advice. Figures are a snapshot at script run time; verify with live prices and primary sources."
+  "disclaimer": "Educational weekly summary generated automatically from public market APIs and RSS feeds (with backup sources). Not financial advice. Snapshot at script run time."
 }

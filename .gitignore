@@ -40,6 +40,9 @@ private/
 *.local.html
 *.local.js
 
+# Local digest backups (script keeps last copies on disk)
+data/backups/
+
 # Logs and temp
 *.log
 tmp/
