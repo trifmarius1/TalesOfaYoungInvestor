@@ -53,3 +53,7 @@ temp/
 dist/
 build/
 *.map
+
+# Local Cloudflare token (never commit)
+.cloudflare_token
+
