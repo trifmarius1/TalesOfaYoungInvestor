@@ -11,6 +11,9 @@
   <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta name="bingbot" content="index, follow" />
   <link rel="canonical" href="https://talesofayounginvestor.com/" />
+  <link rel="alternate" hreflang="en" href="https://talesofayounginvestor.com/" />
+  <link rel="alternate" hreflang="ja" href="https://talesofayounginvestor.com/?lang=ja" />
+  <link rel="alternate" hreflang="x-default" href="https://talesofayounginvestor.com/" />
   <link rel="sitemap" type="application/xml" title="Sitemap" href="https://talesofayounginvestor.com/sitemap.xml" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/favicon.svg" />
@@ -31,7 +34,7 @@
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
   <!-- Baseline CSP for static page: no plugins, limited frames/connect, no form posts -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'none'; img-src 'self' data: blob: https://embed.tawk.to https://*.tawk.to; font-src 'self' https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://embed.tawk.to; script-src 'self' 'unsafe-inline' https://embed.tawk.to; connect-src 'self' https://api.binance.com https://api.coinbase.com https://api.exchange.coinbase.com https://query1.finance.yahoo.com https://query2.finance.yahoo.com https://r.jina.ai https://stooq.com https://*.tawk.to wss://*.tawk.to; frame-src https://s.tradingview.com https://www.tradingview.com https://embed.tawk.to https://*.tawk.to; child-src https://s.tradingview.com https://embed.tawk.to; upgrade-insecure-requests" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'none'; img-src 'self' data: blob: https://embed.tawk.to https://*.tawk.to; font-src 'self' https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://embed.tawk.to; script-src 'self' 'unsafe-inline' https://embed.tawk.to; connect-src 'self' https://api.binance.com https://api.coinbase.com https://api.exchange.coinbase.com https://query1.finance.yahoo.com https://query2.finance.yahoo.com https://r.jina.ai https://stooq.com https://*.tawk.to wss://*.tawk.to https://get.geojs.io https://ipapi.co https://ipwho.is; frame-src https://s.tradingview.com https://www.tradingview.com https://embed.tawk.to https://*.tawk.to; child-src https://s.tradingview.com https://embed.tawk.to; upgrade-insecure-requests" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Source+Sans+3:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
@@ -2674,6 +2677,8 @@
   </div>
 
   <script src="js/contact-config.js"></script>
+  <script src="js/i18n-ja.js"></script>
+  <script src="js/i18n.js"></script>
   <script>
     /* ——— Contact / live chat panel (Tawk.to + optional email; no WhatsApp) ——— */
     (function setupContactChat() {
@@ -2709,13 +2714,17 @@
         var tb = document.createElement("button");
         tb.type = "button";
         tb.className = "chat-action tawk-btn";
-        tb.textContent = "Open live chat";
+        tb.textContent =
+          (window.TOI_i18n && window.TOI_i18n.t("chat.open")) || "Open live chat";
         tb.addEventListener("click", function () {
           if (window.Tawk_API && typeof window.Tawk_API.maximize === "function") {
             window.Tawk_API.maximize();
             closePanel();
           } else {
-            alert("Live chat is loading… try again in a second.");
+            alert(
+              (window.TOI_i18n && window.TOI_i18n.t("chat.loading")) ||
+                "Live chat is loading… try again in a second."
+            );
           }
         });
         actions.appendChild(tb);
@@ -3528,13 +3537,25 @@
         });
 
         if (cryptoOk && spyOk) {
-          status.textContent = `Live prices · last updated ${now} · Bitcoin, Ethereum & S&P 500 ETF (SPY)`;
+          status.textContent =
+            (window.TOI_i18n &&
+              window.TOI_i18n.t("status.liveAll") &&
+              window.TOI_i18n.t("status.liveAll").replace("{t}", now)) ||
+            `Live prices · last updated ${now} · Bitcoin, Ethereum & S&P 500 ETF (SPY)`;
           status.className = "update-status";
         } else if (cryptoOk) {
-          status.textContent = `Live crypto · updated ${now}. S&P 500 price is loading / retrying…`;
+          status.textContent =
+            (window.TOI_i18n &&
+              window.TOI_i18n.t("status.liveCrypto") &&
+              window.TOI_i18n.t("status.liveCrypto").replace("{t}", now)) ||
+            `Live crypto · updated ${now}. S&P 500 price is loading / retrying…`;
           status.className = "update-status";
         } else if (spyOk) {
-          status.textContent = `S&P 500 ETF (SPY) · updated ${now}. Crypto feeds temporarily unavailable.`;
+          status.textContent =
+            (window.TOI_i18n &&
+              window.TOI_i18n.t("status.liveSpy") &&
+              window.TOI_i18n.t("status.liveSpy").replace("{t}", now)) ||
+            `S&P 500 ETF (SPY) · updated ${now}. Crypto feeds temporarily unavailable.`;
           status.className = "update-status";
         } else {
           status.textContent =
@@ -4485,8 +4506,10 @@
         }
         if (status) {
           status.textContent = ok
-            ? "Address copied. Double-check it before sending Bitcoin."
-            : "Could not copy automatically — please select and copy the address manually.";
+            ? (window.TOI_i18n && window.TOI_i18n.t("donations.copied")) ||
+              "Address copied. Double-check it before sending Bitcoin."
+            : (window.TOI_i18n && window.TOI_i18n.t("donations.copyFail")) ||
+              "Could not copy automatically — please select and copy the address manually.";
           status.style.color = ok ? "var(--teal)" : "var(--red)";
         }
       });
