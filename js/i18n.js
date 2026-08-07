@@ -1,11 +1,28 @@
 /**
- * Auto language: Japanese for visitors in Japan (geo-IP) or ja browser language.
- * Manual override via ?lang=ja|en or the language toggle (saved in localStorage).
+ * Auto language for Tales of a Young Investor
+ * - ja: Japan IP or Japanese browser
+ * - ko: South Korea IP or Korean browser
+ * - es: Spanish-speaking Americas IP or Spanish browser
+ * - en: default
+ * Override: ?lang=en|ja|ko|es or language toggle (localStorage).
  */
 (function () {
   "use strict";
   var STORAGE_KEY = "toi_lang";
-  var JA = window.TOI_I18N_JA || null;
+  var SUPPORTED = { en: 1, ja: 1, ko: 1, es: 1 };
+
+  // Spanish-speaking countries in the Americas (not Spain)
+  var ES_AMERICAS = {
+    AR: 1, BO: 1, CL: 1, CO: 1, CR: 1, CU: 1, DO: 1, EC: 1, SV: 1,
+    GT: 1, HN: 1, MX: 1, NI: 1, PA: 1, PY: 1, PE: 1, PR: 1, UY: 1, VE: 1,
+  };
+
+  function dictFor(lang) {
+    if (lang === "ja") return window.TOI_I18N_JA || null;
+    if (lang === "ko") return window.TOI_I18N_KO || null;
+    if (lang === "es") return window.TOI_I18N_ES || null;
+    return null;
+  }
 
   function qs(sel, root) {
     return (root || document).querySelector(sel);
@@ -18,8 +35,9 @@
     try {
       var u = new URL(window.location.href);
       var l = (u.searchParams.get("lang") || "").toLowerCase();
-      if (l === "ja" || l === "jp") return "ja";
-      if (l === "en") return "en";
+      if (l === "jp") l = "ja";
+      if (l === "kr") l = "ko";
+      if (SUPPORTED[l]) return l;
     } catch (e) {}
     return null;
   }
@@ -27,7 +45,7 @@
   function getStoredLang() {
     try {
       var s = localStorage.getItem(STORAGE_KEY);
-      if (s === "ja" || s === "en") return s;
+      if (SUPPORTED[s]) return s;
     } catch (e) {}
     return null;
   }
@@ -38,26 +56,23 @@
     } catch (e) {}
   }
 
-  function browserPrefersJapanese() {
+  function browserLangHints() {
     var list = [];
-    if (navigator.languages && navigator.languages.length) {
-      list = navigator.languages;
-    } else if (navigator.language) {
-      list = [navigator.language];
-    }
+    if (navigator.languages && navigator.languages.length) list = navigator.languages;
+    else if (navigator.language) list = [navigator.language];
+    var out = { ja: false, ko: false, es: false };
     for (var i = 0; i < list.length; i++) {
       var l = String(list[i] || "").toLowerCase();
-      if (l === "ja" || l.indexOf("ja-") === 0) return true;
+      if (l === "ja" || l.indexOf("ja-") === 0) out.ja = true;
+      if (l === "ko" || l.indexOf("ko-") === 0) out.ko = true;
+      if (l === "es" || l.indexOf("es-") === 0) out.es = true;
     }
-    return false;
+    return out;
   }
 
-  /** Geo-IP: Japan → Japanese. Fail open to browser / English. */
-  function detectCountryJapan() {
-    var controllers = [];
+  function detectCountryCode() {
     function get(url, parse) {
       var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
-      if (ctrl) controllers.push(ctrl);
       var timer = setTimeout(function () {
         if (ctrl) ctrl.abort();
       }, 3500);
@@ -68,7 +83,7 @@
         signal: ctrl ? ctrl.signal : undefined,
       })
         .then(function (r) {
-          if (!r.ok) throw new Error("geo http");
+          if (!r.ok) throw new Error("geo");
           return r.json();
         })
         .then(function (j) {
@@ -81,10 +96,9 @@
         });
     }
 
-    // Multiple free HTTPS endpoints (CORS-friendly where possible)
     return Promise.race([
       get("https://get.geojs.io/v1/ip/country.json", function (j) {
-        return j && (j.country === "JP" || j.country === "jp") ? "JP" : j && j.country ? String(j.country).toUpperCase() : null;
+        return j && j.country ? String(j.country).toUpperCase() : null;
       }),
       get("https://ipapi.co/json/", function (j) {
         return j && j.country_code ? String(j.country_code).toUpperCase() : null;
@@ -99,116 +113,110 @@
           resolve(null);
         }, 3600);
       }),
-    ]).then(function (cc) {
-      return cc === "JP";
-    });
+    ]);
   }
 
   function setText(el, text) {
     if (!el || text == null) return;
     el.textContent = text;
   }
-
   function setHtml(el, html) {
     if (!el || html == null) return;
     el.innerHTML = html;
   }
 
-  function applyJapanese() {
-    if (!JA) return;
-    document.documentElement.lang = "ja";
-    document.documentElement.setAttribute("data-toi-lang", "ja");
+  function applyDict(D, lang) {
+    if (!D) return;
+    document.documentElement.lang = D.docLang || lang;
+    document.documentElement.setAttribute("data-toi-lang", lang);
 
-    if (JA.meta) {
-      if (JA.meta.title) document.title = JA.meta.title;
+    if (D.meta) {
+      if (D.meta.title) document.title = D.meta.title;
       var md = qs('meta[name="description"]');
-      if (md && JA.meta.description) md.setAttribute("content", JA.meta.description);
+      if (md && D.meta.description) md.setAttribute("content", D.meta.description);
     }
 
-    setText(qs(".brand-title"), JA.brandTitle);
-    setText(qs(".brand-tag"), JA.brandTag);
+    setText(qs(".brand-title"), D.brandTitle);
+    setText(qs(".brand-tag"), D.brandTag);
 
     var navMap = [
-      ["#beginning", JA.nav.beginning],
-      ["#lessons", JA.nav.lessons],
-      ["#exit", JA.nav.exit],
-      ["#crypto", JA.nav.crypto],
-      ["#chapter-5", JA.nav.traditional],
-      ["#chapter-6", JA.nav.takeaways],
-      ["#memory", JA.nav.memory],
-      ["#donations", JA.nav.donate],
+      ["#beginning", D.nav.beginning],
+      ["#lessons", D.nav.lessons],
+      ["#exit", D.nav.exit],
+      ["#crypto", D.nav.crypto],
+      ["#chapter-5", D.nav.traditional],
+      ["#chapter-6", D.nav.takeaways],
+      ["#memory", D.nav.memory],
+      ["#donations", D.nav.donate],
     ];
     navMap.forEach(function (pair) {
-      var a = qs('nav a[href="' + pair[0] + '"]');
-      setText(a, pair[1]);
+      setText(qs('nav a[href="' + pair[0] + '"]'), pair[1]);
     });
 
     qsa(".live-dot").forEach(function (el) {
-      el.setAttribute("title", JA.live);
+      el.setAttribute("title", D.live);
     });
     qsa(".chart-hint").forEach(function (el) {
-      setText(el, JA.chartHint);
+      setText(el, D.chartHint);
     });
-    setText(qs("#price-status"), JA.loadingPrices);
+    setText(qs("#price-status"), D.loadingPrices);
     var spySrc = qs("#spy-source");
-    if (spySrc && /Loading|読み込み/.test(spySrc.textContent || "")) {
-      setText(spySrc, JA.loading);
+    if (spySrc && /Loading|読み|불러|Cargando/.test(spySrc.textContent || "")) {
+      setText(spySrc, D.loading);
     }
 
-    setText(qs("#chart-modal-title"), JA.chart.title);
-    setText(qs("#chart-modal-sub"), JA.chart.sub);
-    var labels = qsa(".chart-stat .label");
-    if (labels[0]) setText(labels[0], JA.chart.start);
-    if (labels[1]) setText(labels[1], JA.chart.ath);
-    if (labels[2]) setText(labels[2], JA.chart.current);
-    if (labels[3]) setText(labels[3], JA.chart.change);
-    setText(qs("#chart-loading"), JA.chart.loading);
-    setText(qs("#chart-source-note"), JA.chart.source);
-    setText(qs("#chart-replay"), JA.chart.replay);
-    var closeBtn = qs(".chart-close");
-    if (closeBtn) closeBtn.setAttribute("aria-label", JA.chart.close);
+    if (D.chart) {
+      setText(qs("#chart-modal-title"), D.chart.title);
+      setText(qs("#chart-modal-sub"), D.chart.sub);
+      var labels = qsa(".chart-stat .label");
+      if (labels[0]) setText(labels[0], D.chart.start);
+      if (labels[1]) setText(labels[1], D.chart.ath);
+      if (labels[2]) setText(labels[2], D.chart.current);
+      if (labels[3]) setText(labels[3], D.chart.change);
+      setText(qs("#chart-loading"), D.chart.loading);
+      setText(qs("#chart-source-note"), D.chart.source);
+      setText(qs("#chart-replay"), D.chart.replay);
+      var closeBtn = qs(".chart-close");
+      if (closeBtn) closeBtn.setAttribute("aria-label", D.chart.close);
+    }
 
-    setText(qs(".hero-eyebrow"), JA.hero.eyebrow);
-    var heroTitle = qs(".hero h1 a");
-    setText(heroTitle, JA.brandTitle);
+    setText(qs(".hero-eyebrow"), D.hero.eyebrow);
+    setText(qs(".hero h1 a"), D.brandTitle);
     var deds = qsa(".hero .dedication");
-    if (deds[0]) setText(deds[0], JA.hero.dedication);
-    if (deds[1]) setText(deds[1], JA.hero.dedicationSub);
-    setText(qs(".hero .purpose"), JA.hero.purpose);
+    if (deds[0]) setText(deds[0], D.hero.dedication);
+    if (deds[1]) setText(deds[1], D.hero.dedicationSub);
+    setText(qs(".hero .purpose"), D.hero.purpose);
 
     var hubTitles = qsa(".info-hub .hub-title");
     var hubDescs = qsa(".info-hub .hub-desc");
     var hubCtas = qsa(".info-hub .hub-cta");
-    if (hubTitles[0]) setText(hubTitles[0], JA.hubs.cryptoTitle);
-    if (hubDescs[0]) setText(hubDescs[0], JA.hubs.cryptoDesc);
-    if (hubCtas[0]) setText(hubCtas[0], JA.hubs.cryptoCta);
-    if (hubTitles[1]) setText(hubTitles[1], JA.hubs.spxTitle);
-    if (hubDescs[1]) setText(hubDescs[1], JA.hubs.spxDesc);
-    if (hubCtas[1]) setText(hubCtas[1], JA.hubs.spxCta);
+    if (hubTitles[0]) setText(hubTitles[0], D.hubs.cryptoTitle);
+    if (hubDescs[0]) setText(hubDescs[0], D.hubs.cryptoDesc);
+    if (hubCtas[0]) setText(hubCtas[0], D.hubs.cryptoCta);
+    if (hubTitles[1]) setText(hubTitles[1], D.hubs.spxTitle);
+    if (hubDescs[1]) setText(hubDescs[1], D.hubs.spxDesc);
+    if (hubCtas[1]) setText(hubCtas[1], D.hubs.spxCta);
 
     var picTitles = qsa(".side-art-mobile .pic-label-title, .side-art .pic-label-title");
     var picSubs = qsa(".side-art-mobile .pic-label-sub, .side-art .pic-label-sub");
-    // desktop left/right + mobile: order crypto, wall, crypto, wall if both present
-    if (picTitles[0]) setText(picTitles[0], JA.side.cryptoTitle);
-    if (picSubs[0]) setText(picSubs[0], JA.side.cryptoSub);
-    if (picTitles[1]) setText(picTitles[1], JA.side.wallTitle);
-    if (picSubs[1]) setText(picSubs[1], JA.side.wallSub);
-    if (picTitles[2]) setText(picTitles[2], JA.side.cryptoTitle);
-    if (picSubs[2]) setText(picSubs[2], JA.side.cryptoSub);
-    if (picTitles[3]) setText(picTitles[3], JA.side.wallTitle);
-    if (picSubs[3]) setText(picSubs[3], JA.side.wallSub);
+    if (picTitles[0]) setText(picTitles[0], D.side.cryptoTitle);
+    if (picSubs[0]) setText(picSubs[0], D.side.cryptoSub);
+    if (picTitles[1]) setText(picTitles[1], D.side.wallTitle);
+    if (picSubs[1]) setText(picSubs[1], D.side.wallSub);
+    if (picTitles[2]) setText(picTitles[2], D.side.cryptoTitle);
+    if (picSubs[2]) setText(picSubs[2], D.side.cryptoSub);
+    if (picTitles[3]) setText(picTitles[3], D.side.wallTitle);
+    if (picSubs[3]) setText(picSubs[3], D.side.wallSub);
 
-    var C = JA.chapters;
+    var C = D.chapters;
     function fillChapter(id, num, title, paragraphs) {
       var art = qs("#" + id);
       if (!art) return;
-      var sn = qs(".section-number", art);
-      var h2 = qs("h2", art);
+      setText(qs(".section-number", art), num);
+      setText(qs("h2", art), title);
       var ps = qsa("p", art).filter(function (p) {
         return !p.classList.contains("section-number");
       });
-      setText(sn, num);
-      setText(h2, title);
       paragraphs.forEach(function (t, i) {
         if (ps[i]) setText(ps[i], t);
       });
@@ -221,102 +229,109 @@
     fillChapter("chapter-6", C.c6num, C.c6title, [C.c6p1]);
 
     var mem = qs("#memory");
-    if (mem) {
-      setText(qs("h2", mem), JA.memory.title);
-      setText(qs("p.love", mem), JA.memory.love);
+    if (mem && D.memory) {
+      setText(qs("h2", mem), D.memory.title);
+      setText(qs("p.love", mem), D.memory.love);
       var bq = qs("blockquote", mem);
       if (bq) {
         var mark = qs(".quote-mark", bq);
         bq.textContent = "";
         if (mark) {
           bq.appendChild(mark);
-          bq.appendChild(document.createTextNode(JA.memory.quote));
+          bq.appendChild(document.createTextNode(D.memory.quote));
         } else {
-          bq.textContent = JA.memory.quote;
+          bq.textContent = D.memory.quote;
         }
       }
     }
 
     var aud = qs("#audience");
-    if (aud) {
-      setText(qs("h2", aud), JA.audience.title);
+    if (aud && D.audience) {
+      setText(qs("h2", aud), D.audience.title);
       var ap = qs("p", aud);
-      if (ap) setHtml(ap, JA.audience.body);
+      if (ap) setHtml(ap, D.audience.body);
     }
 
     var don = qs("#donations");
-    if (don && JA.donations) {
-      setText(qs("h2", don), JA.donations.title);
-      setHtml(qs(".donations-lead", don), JA.donations.lead);
-      var lab = qs("label[for='btc-donation-address']", don);
-      setText(lab, JA.donations.label);
-      setText(qs("#btc-copy-btn"), JA.donations.copy);
+    if (don && D.donations) {
+      setText(qs("h2", don), D.donations.title);
+      setHtml(qs(".donations-lead", don), D.donations.lead);
+      setText(qs("label[for='btc-donation-address']", don), D.donations.label);
+      setText(qs("#btc-copy-btn"), D.donations.copy);
       var net = qs(".donations-wallet p[style]", don);
-      if (net) setText(net, JA.donations.network);
-      setHtml(qs(".donations-thanks", don), JA.donations.thanks);
+      if (net) setText(net, D.donations.network);
+      setHtml(qs(".donations-thanks", don), D.donations.thanks);
       var dps = qsa(".donations-disclaimer p", don);
-      if (dps[0]) setHtml(dps[0], JA.donations.d1);
-      if (dps[1]) setHtml(dps[1], JA.donations.d2);
-      if (dps[2]) setHtml(dps[2], JA.donations.d3);
+      if (dps[0]) setHtml(dps[0], D.donations.d1);
+      if (dps[1]) setHtml(dps[1], D.donations.d2);
+      if (dps[2]) setHtml(dps[2], D.donations.d3);
     }
 
     var disc = qs("#disclaimer");
-    if (disc) {
-      setText(qs("h2", disc), JA.disclaimer.title);
+    if (disc && D.disclaimer) {
+      setText(qs("h2", disc), D.disclaimer.title);
       var dpars = qsa("p", disc);
-      if (dpars[0]) setText(dpars[0], JA.disclaimer.p1);
-      if (dpars[1]) setText(dpars[1], JA.disclaimer.p2);
-      if (dpars[2]) setText(dpars[2], JA.disclaimer.p3);
-      setText(qs(".risk-note", disc), JA.disclaimer.risk);
+      if (dpars[0]) setText(dpars[0], D.disclaimer.p1);
+      if (dpars[1]) setText(dpars[1], D.disclaimer.p2);
+      if (dpars[2]) setText(dpars[2], D.disclaimer.p3);
+      setText(qs(".risk-note", disc), D.disclaimer.risk);
     }
 
     var footPs = qsa("footer p");
-    // 0 title, 1 edu, 2 memory, 3 support, 4 sitemap links
-    if (footPs[1]) setText(footPs[1], JA.footer.edu);
-    if (footPs[2]) setText(footPs[2], JA.footer.memory);
+    if (footPs[1]) setText(footPs[1], D.footer.edu);
+    if (footPs[2]) setText(footPs[2], D.footer.memory);
     if (footPs[3]) {
       var sa = qs("a", footPs[3]);
       if (sa) {
-        setText(sa, JA.footer.support);
+        setText(sa, D.footer.support);
         footPs[3].innerHTML = "";
         footPs[3].appendChild(sa);
-        footPs[3].appendChild(document.createTextNode(" " + JA.footer.eduOnly));
+        footPs[3].appendChild(document.createTextNode(" " + D.footer.eduOnly));
       }
     }
     var sm = qs('footer a[href="sitemap.html"]');
-    if (sm) setText(sm, JA.footer.sitemap);
+    if (sm) setText(sm, D.footer.sitemap);
 
-    setText(qs("#chat-fab"), JA.chat.fab);
-    setText(qs("#chat-panel-title"), JA.chat.title);
-    setText(qs(".chat-lead"), JA.chat.lead);
-    setText(qs(".chat-note"), JA.chat.note);
-    var tawkBtn = qs(".chat-action.tawk-btn");
-    if (tawkBtn) setText(tawkBtn, JA.chat.open);
-    var chatClose = qs("#chat-close");
-    if (chatClose) chatClose.setAttribute("aria-label", JA.chat.close);
+    if (D.chat) {
+      setText(qs("#chat-fab"), D.chat.fab);
+      setText(qs("#chat-panel-title"), D.chat.title);
+      setText(qs(".chat-lead"), D.chat.lead);
+      setText(qs(".chat-note"), D.chat.note);
+      var tawkBtn = qs(".chat-action.tawk-btn");
+      if (tawkBtn) setText(tawkBtn, D.chat.open);
+      var chatClose = qs("#chat-close");
+      if (chatClose) chatClose.setAttribute("aria-label", D.chat.close);
+    }
 
-    // Patch dynamic English strings that scripts may inject later
-    window.TOI_I18N_ACTIVE = "ja";
-    window.TOI_I18N_STRINGS = JA;
+    window.TOI_I18N_ACTIVE = lang;
+    window.TOI_I18N_STRINGS = D;
   }
 
   function ensureLangToggle(current) {
-    if (qs("#toi-lang-switch")) return;
+    if (qs("#toi-lang-switch")) {
+      qsa("#toi-lang-switch .toi-lang-btn").forEach(function (btn) {
+        btn.classList.toggle("active", btn.getAttribute("data-lang") === current);
+      });
+      return;
+    }
     var bar = document.createElement("div");
     bar.id = "toi-lang-switch";
     bar.setAttribute("role", "navigation");
     bar.setAttribute("aria-label", "Language");
     bar.innerHTML =
-      '<button type="button" data-lang="en" class="toi-lang-btn">English</button>' +
+      '<button type="button" data-lang="en" class="toi-lang-btn">EN</button>' +
       '<span class="toi-lang-sep" aria-hidden="true">|</span>' +
-      '<button type="button" data-lang="ja" class="toi-lang-btn">日本語</button>';
+      '<button type="button" data-lang="ja" class="toi-lang-btn">日本語</button>' +
+      '<span class="toi-lang-sep" aria-hidden="true">|</span>' +
+      '<button type="button" data-lang="ko" class="toi-lang-btn">한국어</button>' +
+      '<span class="toi-lang-sep" aria-hidden="true">|</span>' +
+      '<button type="button" data-lang="es" class="toi-lang-btn">ES</button>';
     document.body.appendChild(bar);
     qsa(".toi-lang-btn", bar).forEach(function (btn) {
       btn.classList.toggle("active", btn.getAttribute("data-lang") === current);
       btn.addEventListener("click", function () {
         var lang = btn.getAttribute("data-lang");
         setStoredLang(lang);
-        // Reload to restore English cleanly from HTML source
         var u = new URL(window.location.href);
         u.searchParams.set("lang", lang);
         window.location.href = u.toString();
@@ -329,10 +344,10 @@
     var s = document.createElement("style");
     s.id = "toi-lang-style";
     s.textContent =
-      "#toi-lang-switch{position:fixed;left:max(0.6rem,env(safe-area-inset-left));bottom:max(0.75rem,env(safe-area-inset-bottom));z-index:10045;" +
-      "display:flex;align-items:center;gap:0.35rem;padding:0.4rem 0.65rem;border-radius:999px;" +
-      "background:rgba(12,22,32,0.92);border:1px solid rgba(212,175,55,0.4);box-shadow:0 8px 24px rgba(0,0,0,0.4);font-size:0.8rem;}" +
-      "#toi-lang-switch .toi-lang-btn{background:none;border:none;color:#9aabba;font:inherit;font-weight:700;cursor:pointer;padding:0.2rem 0.35rem;}" +
+      "#toi-lang-switch{position:fixed;left:max(0.5rem,env(safe-area-inset-left));bottom:max(0.75rem,env(safe-area-inset-bottom));z-index:10045;" +
+      "display:flex;flex-wrap:wrap;align-items:center;gap:0.2rem;padding:0.35rem 0.55rem;border-radius:999px;max-width:calc(100vw - 1rem);" +
+      "background:rgba(12,22,32,0.94);border:1px solid rgba(212,175,55,0.4);box-shadow:0 8px 24px rgba(0,0,0,0.4);font-size:0.72rem;}" +
+      "#toi-lang-switch .toi-lang-btn{background:none;border:none;color:#9aabba;font:inherit;font-weight:700;cursor:pointer;padding:0.2rem 0.3rem;}" +
       "#toi-lang-switch .toi-lang-btn.active{color:#e8d48b;}" +
       "#toi-lang-switch .toi-lang-sep{color:#5a6a78;}" +
       "@media (max-width:1279px){#toi-lang-switch{bottom:max(4.2rem,calc(env(safe-area-inset-bottom) + 3.4rem));}}";
@@ -348,38 +363,39 @@
     var stored = getStoredLang();
     if (stored) return Promise.resolve(stored);
 
-    // Auto: Japanese IP (primary) or Japanese browser language → ja
-    return detectCountryJapan().then(function (isJp) {
-      if (isJp) return "ja";
-      if (browserPrefersJapanese()) return "ja";
+    var hints = browserLangHints();
+    return detectCountryCode().then(function (cc) {
+      if (cc === "JP") return "ja";
+      if (cc === "KR") return "ko";
+      if (cc && ES_AMERICAS[cc]) return "es";
+      if (hints.ja) return "ja";
+      if (hints.ko) return "ko";
+      if (hints.es) return "es";
       return "en";
     });
   }
 
   function boot() {
-    if (!JA) {
-      injectToggleStyles();
-      ensureLangToggle("en");
-      return;
-    }
     resolveLang().then(function (lang) {
       injectToggleStyles();
       ensureLangToggle(lang);
-      if (lang === "ja") {
-        applyJapanese();
+      var D = dictFor(lang);
+      if (D && lang !== "en") {
+        applyDict(D, lang);
       } else {
         document.documentElement.setAttribute("data-toi-lang", "en");
         window.TOI_I18N_ACTIVE = "en";
+        window.TOI_I18N_STRINGS = null;
       }
     });
   }
 
-  // Expose for copy-button status messages etc.
   window.TOI_i18n = {
     t: function (path) {
-      if (window.TOI_I18N_ACTIVE !== "ja" || !JA) return null;
+      var D = window.TOI_I18N_STRINGS;
+      if (!D || window.TOI_I18N_ACTIVE === "en") return null;
       var parts = path.split(".");
-      var cur = JA;
+      var cur = D;
       for (var i = 0; i < parts.length; i++) {
         if (!cur || cur[parts[i]] == null) return null;
         cur = cur[parts[i]];
