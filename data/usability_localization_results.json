@@ -1,0 +1,355 @@
+{
+  "generated": "2026-08-07T13:43:12",
+  "base": "https://talesofayounginvestor.com",
+  "method_notes": [
+    "No Playwright/Selenium in environment: device matrix is CSS/media-query + structural verification against live HTML, not physical device screenshots.",
+    "Owner should still spot-check one Android phone, one iPhone, one tablet after hard refresh.",
+    "Localization tests cover English-only product readiness, not translation completeness."
+  ],
+  "css_checks": {
+    "viewport_meta": true,
+    "viewport_fit_cover": true,
+    "header_not_full_sticky_mobile": true,
+    "sticky_nav_bar_only": true,
+    "prices_three_column_compact": true,
+    "chart_hint_hidden_mobile": true,
+    "chat_bottom_mobile": true,
+    "safe_area_insets": true,
+    "text_size_adjust": true,
+    "overflow_x_hidden": true,
+    "moderate_story_font": true,
+    "no_extreme_1_72_story": true,
+    "side_art_mobile_stack": true
+  },
+  "devices": [
+    {
+      "name": "Google Pixel 10 Pro XL (approx CSS)",
+      "w": 412,
+      "h": 915,
+      "os": "Android",
+      "cls": "phone",
+      "status": "PASS",
+      "notes": "CSS band \u22641279px: full header not sticky; Only brand+nav sticky; prices scroll away; Compact 3-column price cards; chart-hint hidden; Story body ~1.08\u20131.12rem (moderate); Live chat bottom-right"
+    },
+    {
+      "name": "Google Pixel class",
+      "w": 412,
+      "h": 915,
+      "os": "Android",
+      "cls": "phone",
+      "status": "PASS",
+      "notes": "CSS band \u22641279px: full header not sticky; Only brand+nav sticky; prices scroll away; Compact 3-column price cards; chart-hint hidden; Story body ~1.08\u20131.12rem (moderate); Live chat bottom-right"
+    },
+    {
+      "name": "iPhone 15/16 class",
+      "w": 393,
+      "h": 852,
+      "os": "iOS",
+      "cls": "phone",
+      "status": "PASS",
+      "notes": "CSS band \u22641279px: full header not sticky; Only brand+nav sticky; prices scroll away; Compact 3-column price cards; chart-hint hidden; Story body ~1.08\u20131.12rem (moderate); Live chat bottom-right"
+    },
+    {
+      "name": "iPhone SE class",
+      "w": 375,
+      "h": 667,
+      "os": "iOS",
+      "cls": "phone",
+      "status": "PASS",
+      "notes": "CSS band \u22641279px: full header not sticky; Only brand+nav sticky; prices scroll away; Compact 3-column price cards; chart-hint hidden; Story body ~1.08\u20131.12rem (moderate); Live chat bottom-right; Short height: user must scroll past prices (supported)"
+    },
+    {
+      "name": "Samsung Galaxy S class",
+      "w": 360,
+      "h": 800,
+      "os": "Android",
+      "cls": "phone",
+      "status": "PASS",
+      "notes": "CSS band \u22641279px: full header not sticky; Only brand+nav sticky; prices scroll away; Compact 3-column price cards; chart-hint hidden; Story body ~1.08\u20131.12rem (moderate); Live chat bottom-right"
+    },
+    {
+      "name": "Samsung Fold cover",
+      "w": 280,
+      "h": 653,
+      "os": "Android",
+      "cls": "phone-narrow",
+      "status": "PASS",
+      "notes": "CSS band \u22641279px: full header not sticky; Only brand+nav sticky; prices scroll away; Compact 3-column price cards; chart-hint hidden; Story body ~1.08\u20131.12rem (moderate); Live chat bottom-right; Narrow width: price values further compacted; Short height: user must scroll past prices (supported)"
+    },
+    {
+      "name": "Samsung Fold unfolded (approx)",
+      "w": 768,
+      "h": 1024,
+      "os": "Android",
+      "cls": "tablet",
+      "status": "PASS",
+      "notes": "CSS band \u22641279px: full header not sticky; Only brand+nav sticky; prices scroll away; Compact 3-column price cards; chart-hint hidden; Story body ~1.08\u20131.12rem (moderate); Live chat bottom-right; Tablet width: hubs can use 2 columns"
+    },
+    {
+      "name": "iPad mini class",
+      "w": 768,
+      "h": 1024,
+      "os": "iOS",
+      "cls": "tablet",
+      "status": "PASS",
+      "notes": "CSS band \u22641279px: full header not sticky; Only brand+nav sticky; prices scroll away; Compact 3-column price cards; chart-hint hidden; Story body ~1.08\u20131.12rem (moderate); Live chat bottom-right; Tablet width: hubs can use 2 columns"
+    },
+    {
+      "name": "iPad class portrait",
+      "w": 820,
+      "h": 1180,
+      "os": "iOS",
+      "cls": "tablet",
+      "status": "PASS",
+      "notes": "CSS band \u22641279px: full header not sticky; Only brand+nav sticky; prices scroll away; Compact 3-column price cards; chart-hint hidden; Story body ~1.08\u20131.12rem (moderate); Live chat bottom-right; Tablet width: hubs can use 2 columns"
+    },
+    {
+      "name": "Android 10in tablet class",
+      "w": 800,
+      "h": 1280,
+      "os": "Android",
+      "cls": "tablet",
+      "status": "PASS",
+      "notes": "CSS band \u22641279px: full header not sticky; Only brand+nav sticky; prices scroll away; Compact 3-column price cards; chart-hint hidden; Story body ~1.08\u20131.12rem (moderate); Live chat bottom-right; Tablet width: hubs can use 2 columns"
+    },
+    {
+      "name": "Laptop desktop control",
+      "w": 1440,
+      "h": 900,
+      "os": "Desktop",
+      "cls": "desktop",
+      "status": "PASS",
+      "notes": "Desktop band: sticky full header retained; Side art can show \u22651280px; Chat top-right on large desktops"
+    }
+  ],
+  "usability": [
+    {
+      "id": "U-01",
+      "name": "Viewport configured for device width",
+      "status": "PASS",
+      "detail": "meta viewport width=device-width present",
+      "technique": "Configuration / heuristic evaluation"
+    },
+    {
+      "id": "U-02",
+      "name": "User can leave price chrome (scroll)",
+      "status": "PASS",
+      "detail": "site-header relative + header-inner sticky under 1280px",
+      "technique": "Usability / mobile scroll path"
+    },
+    {
+      "id": "U-03",
+      "name": "Price cards do not fill screen as stack",
+      "status": "PASS",
+      "detail": "3-up compact prices; chart hints hidden on mobile",
+      "technique": "Layout / visual density"
+    },
+    {
+      "id": "U-04",
+      "name": "Story sections exist and linked",
+      "status": "PASS",
+      "detail": "nav section markers=9",
+      "technique": "Task success / navigation completeness"
+    },
+    {
+      "id": "U-05",
+      "name": "Primary content pages available",
+      "status": "PASS",
+      "detail": "HTTP OK 7/7",
+      "technique": "Smoke availability"
+    },
+    {
+      "id": "U-06",
+      "name": "Chat does not block reading on mobile",
+      "status": "PASS",
+      "detail": "Chat FAB bottom-right under 1280px",
+      "technique": "Obstruction / reachability"
+    },
+    {
+      "id": "U-07",
+      "name": "Notch/safe-area padding considered",
+      "status": "PASS",
+      "detail": "env(safe-area-inset-*) present",
+      "technique": "Device chrome compatibility"
+    },
+    {
+      "id": "U-08",
+      "name": "Horizontal overflow constrained",
+      "status": "PASS",
+      "detail": "body overflow-x:hidden",
+      "technique": "Scroll usability"
+    },
+    {
+      "id": "U-09",
+      "name": "Readable moderate type (not extreme)",
+      "status": "PASS",
+      "detail": "Story ~1.08\u20131.12rem; extreme 1.72rem phone body not present",
+      "technique": "Readability heuristic"
+    },
+    {
+      "id": "U-10",
+      "name": "Donation actions present",
+      "status": "PASS",
+      "detail": "Wallet address + copy control present",
+      "technique": "Task completion affordance"
+    },
+    {
+      "id": "U-11",
+      "name": "Live market actions present",
+      "status": "PASS",
+      "detail": "BTC/ETH/SPY interactive cards present",
+      "technique": "Feature discoverability"
+    },
+    {
+      "id": "U-12",
+      "name": "Focus styles exist for keyboard/switch users",
+      "status": "PASS",
+      "detail": "focus-visible rules found",
+      "technique": "Accessibility-related usability"
+    },
+    {
+      "id": "U-13",
+      "name": "Images have alt text coverage",
+      "status": "PASS",
+      "detail": "alt= count 7",
+      "technique": "Content perception"
+    },
+    {
+      "id": "U-14",
+      "name": "Text size adjust enabled for mobile browsers",
+      "status": "PASS",
+      "detail": "text-size-adjust rules present",
+      "technique": "Mobile browser typography"
+    }
+  ],
+  "localization": [
+    {
+      "id": "L-01",
+      "name": "HTML language declared (en)",
+      "status": "PASS",
+      "detail": "lang values: ['en']",
+      "technique": "Locale declaration audit"
+    },
+    {
+      "id": "L-02",
+      "name": "UTF-8 character encoding",
+      "status": "PASS",
+      "detail": "meta charset UTF-8",
+      "technique": "Encoding audit"
+    },
+    {
+      "id": "L-03",
+      "name": "Open Graph locale en_US",
+      "status": "PASS",
+      "detail": "og:locale en_US present",
+      "technique": "Metadata locale"
+    },
+    {
+      "id": "L-04",
+      "name": "Structured data language English",
+      "status": "PASS",
+      "detail": "JSON-LD inLanguage references en",
+      "technique": "Schema.org locale"
+    },
+    {
+      "id": "L-05",
+      "name": "Single-locale site (no hreflang set)",
+      "status": "PASS",
+      "detail": "No multi-language alternate map \u2014 intentional English-only",
+      "technique": "i18n strategy review"
+    },
+    {
+      "id": "L-06",
+      "name": "Document direction LTR (English)",
+      "status": "PASS",
+      "detail": "No RTL forced",
+      "technique": "BiDi / direction check"
+    },
+    {
+      "id": "L-07",
+      "name": "UI chrome language English",
+      "status": "PASS",
+      "detail": "Key labels English",
+      "technique": "UI string audit"
+    },
+    {
+      "id": "L-08",
+      "name": "Legal disclaimer language English",
+      "status": "PASS",
+      "detail": "Disclaimer English present",
+      "technique": "Compliance language check"
+    },
+    {
+      "id": "L-09",
+      "name": "Currency presentation USD-style ($)",
+      "status": "PASS",
+      "detail": "Market prices presented in $ / USD convention via feeds",
+      "technique": "Number/currency format review"
+    },
+    {
+      "id": "L-10",
+      "name": "No obvious mojibake in page source sample",
+      "status": "PASS",
+      "detail": "No common UTF-8 mis-decode markers in first 8KB",
+      "technique": "Encoding integrity sample"
+    },
+    {
+      "id": "L-11",
+      "name": "Worldwide audience messaging present",
+      "status": "PASS",
+      "detail": "Global retail audience copy found",
+      "technique": "Content localization intent"
+    },
+    {
+      "id": "L-12",
+      "name": "No second UI language mixed in chrome",
+      "status": "PASS",
+      "detail": "Site is English-only educational content; no secondary UI language pack",
+      "technique": "Consistency review"
+    }
+  ],
+  "http": [
+    {
+      "id": "HTTP-/",
+      "name": "GET /",
+      "status": "PASS",
+      "detail": "HTTP 200, 147294 bytes"
+    },
+    {
+      "id": "HTTP-/crypto-latest.html",
+      "name": "GET /crypto-latest.html",
+      "status": "PASS",
+      "detail": "HTTP 200, 19441 bytes"
+    },
+    {
+      "id": "HTTP-/sp500-latest.html",
+      "name": "GET /sp500-latest.html",
+      "status": "PASS",
+      "detail": "HTTP 200, 19591 bytes"
+    },
+    {
+      "id": "HTTP-/tales-whitepaper.html",
+      "name": "GET /tales-whitepaper.html",
+      "status": "PASS",
+      "detail": "HTTP 200, 16288 bytes"
+    },
+    {
+      "id": "HTTP-/crypto-whitepapers.html",
+      "name": "GET /crypto-whitepapers.html",
+      "status": "PASS",
+      "detail": "HTTP 200, 9461 bytes"
+    },
+    {
+      "id": "HTTP-/wall-street-sp500-history.html",
+      "name": "GET /wall-street-sp500-history.html",
+      "status": "PASS",
+      "detail": "HTTP 200, 10109 bytes"
+    },
+    {
+      "id": "HTTP-/sitemap.html",
+      "name": "GET /sitemap.html",
+      "status": "PASS",
+      "detail": "HTTP 200, 3565 bytes"
+    }
+  ]
+}
