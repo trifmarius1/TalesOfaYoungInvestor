@@ -36,7 +36,7 @@
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
   <!-- Baseline CSP for static page: no plugins, limited frames/connect, no form posts -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'none'; img-src 'self' data: blob: https://embed.tawk.to https://*.tawk.to; font-src 'self' https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://embed.tawk.to; script-src 'self' 'unsafe-inline' https://embed.tawk.to; connect-src 'self' https://api.binance.com https://api.coinbase.com https://api.exchange.coinbase.com https://query1.finance.yahoo.com https://query2.finance.yahoo.com https://r.jina.ai https://stooq.com https://*.tawk.to wss://*.tawk.to https://get.geojs.io https://ipapi.co https://ipwho.is; frame-src https://s.tradingview.com https://www.tradingview.com https://embed.tawk.to https://*.tawk.to; child-src https://s.tradingview.com https://embed.tawk.to; upgrade-insecure-requests" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'none'; img-src 'self' data: blob: https://embed.tawk.to https://*.tawk.to; font-src 'self' https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://embed.tawk.to; script-src 'self' 'unsafe-inline' https://embed.tawk.to; connect-src 'self' https://api.binance.com https://api.coinbase.com https://api.exchange.coinbase.com https://query1.finance.yahoo.com https://query2.finance.yahoo.com https://r.jina.ai https://*.tawk.to wss://*.tawk.to https://get.geojs.io https://ipapi.co https://ipwho.is; frame-src https://s.tradingview.com https://www.tradingview.com https://embed.tawk.to https://*.tawk.to; child-src https://s.tradingview.com https://embed.tawk.to; upgrade-insecure-requests" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Source+Sans+3:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
@@ -2912,7 +2912,6 @@
       "query1.finance.yahoo.com",
       "query2.finance.yahoo.com",
       "r.jina.ai",
-      "stooq.com",
     ]);
 
     function assertAllowedFetchUrl(url) {
@@ -3138,21 +3137,6 @@
       return { price, changePct };
     }
 
-    function parseStooqCSV(text) {
-      const lines = text.trim().split(/\r?\n/);
-      if (lines.length < 2) throw new Error("Stooq empty");
-      const parts = lines[1].split(",");
-      // Symbol,Date,Time,Open,High,Low,Close,Volume
-      const close = parseFloat(parts[6]);
-      const open = parseFloat(parts[3]);
-      if (Number.isNaN(close) || close <= 0) throw new Error("Stooq parse failed");
-      // Stooq may return N/A for closed markets in some fields
-      if (parts[6] === "N/D" || parts[6] === "N/A") throw new Error("Stooq N/A");
-      const changePct =
-        !Number.isNaN(open) && open !== 0 ? ((close - open) / open) * 100 : null;
-      return { price: close, changePct };
-    }
-
     async function fetchWithTimeout(url, ms) {
       const safeUrl = assertAllowedFetchUrl(url);
       const controller = new AbortController();
@@ -3177,13 +3161,12 @@
      * jina.ai is allowlisted and responses are schema-validated.
      */
     async function fetchViaProxy(targetUrl) {
-      // Only allow proxying known market endpoints
+      // Only allow proxying known Yahoo chart endpoints (Stooq CSV is dead / bot-walled)
       assertAllowedFetchUrl(targetUrl);
       const bare = targetUrl.replace(/^https?:\/\//, "");
       if (
         !bare.startsWith("query1.finance.yahoo.com/") &&
-        !bare.startsWith("query2.finance.yahoo.com/") &&
-        !bare.startsWith("stooq.com/")
+        !bare.startsWith("query2.finance.yahoo.com/")
       ) {
         throw new Error("Proxy target not allowed");
       }
@@ -3324,26 +3307,10 @@
       throw lastErr || new Error("jina failed");
     }
 
-    async function fetchStooqSpy() {
-      const stooqUrl = "https://stooq.com/q/l/?s=spy.us&f=sd2t2ohlcv&h&e=csv";
-      try {
-        const res = await fetchWithTimeout(stooqUrl, 8000);
-        if (res.ok) {
-          const text = await res.text();
-          if (!text.trim().startsWith("<!")) {
-            return { ...parseStooqCSV(text), source: "Stooq" };
-          }
-        }
-      } catch (_) { /* proxy next */ }
-      const res = await fetchViaProxy(stooqUrl);
-      const text = await res.text();
-      if (text.trim().startsWith("<!")) throw new Error("Stooq HTML challenge");
-      return { ...parseStooqCSV(text), source: "Stooq" };
-    }
-
     /**
      * S&P 500 ETF only: SPY.
-     * Race several sources in parallel so a price almost always returns.
+     * Race Yahoo endpoints (direct + jina) in parallel so a price almost always returns.
+     * Stooq CSV was removed: endpoint returns 404 / bot walls and is no longer reliable.
      */
     async function fetchSpyEtf() {
       const yahooUrls = [
@@ -3354,8 +3321,7 @@
       const attempts = [
         ...yahooUrls.map((u) => () => fetchYahooSpyDirect(u)),
         ...yahooUrls.map((u) => () => fetchYahooSpyViaJina(u)),
-        () => fetchStooqSpy(),
-        // Generic proxy path for Yahoo as extra backup
+        // Generic jina path for Yahoo as extra backup
         async () => {
           const res = await fetchViaProxy(yahooUrls[0]);
           const parsed = parseYahooQuote(await res.json());
@@ -3859,29 +3825,8 @@
       return { points: normalizePoints(points), source: "Binance" };
     }
 
-    /** Yahoo Finance full daily series (often needs proxy in the browser) */
-    async function fetchYahooHistory(symbol, period1) {
-      const allowedYahoo = {
-        "BTC-USD": true,
-        "ETH-USD": true,
-        SPY: true,
-        "^GSPC": true,
-      };
-      if (!allowedYahoo[symbol]) throw new Error("Unsupported Yahoo symbol");
-      const period2 = Math.floor(Date.now() / 1000);
-      if (!Number.isFinite(period1) || period1 < 0) throw new Error("Bad period");
-      const url =
-        `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}` +
-        `?period1=${period1}&period2=${period2}&interval=1d`;
-
-      let data;
-      try {
-        data = await fetchJsonDirect(url);
-      } catch (_) {
-        const res = await fetchViaProxy(url);
-        data = await res.json();
-      }
-
+    /** Parse Yahoo chart JSON into normalized {t,p} points */
+    function parseYahooHistoryData(data) {
       const result = data?.chart?.result?.[0];
       const ts = result?.timestamp;
       const closes = result?.indicators?.quote?.[0]?.close;
@@ -3898,40 +3843,45 @@
       return { points: normalizePoints(points), source: "Yahoo Finance" };
     }
 
-    /** Stooq daily history CSV (SPY ETF) — may need proxy */
-    async function fetchStooqHistory(symbol) {
-      // Fixed allowlist only — no free-form symbols
-      if (symbol !== "spy.us") throw new Error("Unsupported Stooq symbol");
-      const url = "https://stooq.com/q/d/l/?s=spy.us&i=d";
-      let text;
-      try {
-        const res = await fetchWithTimeout(url, 12000);
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        text = await res.text();
-        if (text.length > 5_000_000) throw new Error("Response too large");
-      } catch (_) {
-        const res = await fetchViaProxy(url);
-        text = await res.text();
-        if (text.length > 5_000_000) throw new Error("Response too large");
+    /** Yahoo Finance full daily series (query1/query2 + range fallbacks + jina) */
+    async function fetchYahooHistory(symbol, period1) {
+      const allowedYahoo = {
+        "BTC-USD": true,
+        "ETH-USD": true,
+        SPY: true,
+        "^GSPC": true,
+      };
+      if (!allowedYahoo[symbol]) throw new Error("Unsupported Yahoo symbol");
+      const period2 = Math.floor(Date.now() / 1000);
+      if (!Number.isFinite(period1) || period1 < 0) throw new Error("Bad period");
+      const enc = encodeURIComponent(symbol);
+      // Multiple shapes: full period window, multi-year range, weekly max
+      const urls = [
+        `https://query1.finance.yahoo.com/v8/finance/chart/${enc}?period1=${period1}&period2=${period2}&interval=1d`,
+        `https://query2.finance.yahoo.com/v8/finance/chart/${enc}?period1=${period1}&period2=${period2}&interval=1d`,
+        `https://query1.finance.yahoo.com/v8/finance/chart/${enc}?interval=1d&range=10y`,
+        `https://query2.finance.yahoo.com/v8/finance/chart/${enc}?interval=1d&range=10y`,
+        `https://query1.finance.yahoo.com/v8/finance/chart/${enc}?interval=1wk&range=max`,
+      ];
+
+      let lastErr;
+      for (const url of urls) {
+        try {
+          return parseYahooHistoryData(await fetchJsonDirect(url));
+        } catch (e) {
+          lastErr = e;
+        }
       }
-      if (!text || text.trim().startsWith("<!")) {
-        throw new Error("Stooq blocked or empty");
+      // jina mirror for Yahoo when browser CORS/rate-limit blocks direct chart calls
+      for (const url of urls.slice(0, 3)) {
+        try {
+          const res = await fetchViaProxy(url);
+          return parseYahooHistoryData(await res.json());
+        } catch (e) {
+          lastErr = e;
+        }
       }
-      const lines = text.trim().split(/\r?\n/);
-      if (lines.length < 3) throw new Error("Stooq history too short");
-      // Date,Open,High,Low,Close,Volume
-      const points = [];
-      for (let i = 1; i < lines.length; i++) {
-        const parts = lines[i].split(",");
-        if (parts.length < 5) continue;
-        const dateStr = parts[0];
-        const close = parseFloat(parts[4]);
-        const t = Date.parse(dateStr);
-        if (!Number.isFinite(t) || !Number.isFinite(close) || close <= 0) continue;
-        points.push({ t, p: close });
-      }
-      if (points.length < 2) throw new Error("Stooq parse failed");
-      return { points: normalizePoints(points), source: "Stooq" };
+      throw lastErr || new Error("Yahoo history failed");
     }
 
     async function fetchFullHistory(assetKey) {
@@ -3942,7 +3892,7 @@
 
       const errors = [];
 
-      // ——— S&P 500 ETF (SPY): Yahoo / Stooq (not crypto exchanges) ———
+      // ——— S&P 500 ETF (SPY): Yahoo primary + ^GSPC index fallback ———
       if (meta.kind === "etf") {
         try {
           const result = await fetchYahooHistory(meta.yahoo, meta.yahooPeriod1);
@@ -3950,14 +3900,6 @@
           return result;
         } catch (e) {
           errors.push("Yahoo SPY: " + (e.message || e));
-        }
-
-        try {
-          const result = await fetchStooqHistory("spy.us");
-          historyCache[assetKey] = result;
-          return result;
-        } catch (e) {
-          errors.push("Stooq SPY: " + (e.message || e));
         }
 
         // Index level as last resort (still S&P 500, not individual stocks)
@@ -3977,7 +3919,7 @@
 
         console.warn("SPY history fetch failed:", errors);
         throw new Error(
-          "Could not load S&P 500 ETF history from Yahoo or Stooq. Check your network and try again."
+          "Could not load S&P 500 ETF history from Yahoo Finance. Check your network and try again."
         );
       }
 

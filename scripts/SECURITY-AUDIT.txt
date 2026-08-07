@@ -17,7 +17,7 @@ WHAT WAS CHECKED
 [x] JSON.parse uses safe reviver (blocks __proto__ / prototype pollution keys)
 [x] localStorage SPY quotes validated before use
 [x] window.open restricted to allowlisted URLs
-[x] fetch restricted to allowlisted hosts (Binance, Coinbase, Yahoo, jina, Stooq, Tawk)
+[x] fetch restricted to allowlisted hosts (Binance, Coinbase, Yahoo, jina, Tawk; Stooq removed — dead CSV/bot-wall)
 [x] Market symbols fixed (BTCUSDT, ETHUSDT, SPY, etc.) — not user-controlled
 [x] Weekly digests: schema validation, https-only headlines, host allowlist
 [x] Content-Security-Policy on main pages
