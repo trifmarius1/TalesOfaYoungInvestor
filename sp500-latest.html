@@ -209,12 +209,19 @@
     footer a { color: var(--teal); }
     html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     img, iframe { max-width: 100%; }
-    @media (max-width: 768px) {
-      body { padding: 1rem max(0.85rem, env(safe-area-inset-left)) 2.5rem max(0.85rem, env(safe-area-inset-right)); }
-      .price { font-size: 1.65rem; }
-      article.section { padding: 1rem 0.95rem 1.1rem; }
-      article.section p, article.section li { font-size: 1.02rem; line-height: 1.72; }
+    @media (max-width: 1024px) {
+      body { font-size: 18px; padding: 1.1rem max(0.9rem, env(safe-area-inset-left)) 2.5rem max(0.9rem, env(safe-area-inset-right)); }
+      h1 { font-size: clamp(1.9rem, 5vw, 2.4rem) !important; }
+      .lead { font-size: 1.12rem; line-height: 1.7; }
+      .price { font-size: 1.85rem; }
+      article.section { padding: 1.15rem 1.05rem 1.25rem; }
+      article.section h3 { font-size: 1.55rem; }
+      article.section p, article.section li { font-size: 1.2rem; line-height: 1.8; }
       .chart-box { min-height: 260px; height: min(42vh, 360px); }
+    }
+    @media (max-width: 768px) {
+      body { font-size: 19px; }
+      article.section p, article.section li { font-size: 1.26rem; line-height: 1.85; }
     }
   </style>
 </head>
