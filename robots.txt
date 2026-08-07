@@ -1,13 +1,23 @@
 # Tales of a Young Investor — crawl rules
+# Public educational site: https://talesofayounginvestor.com
+
 User-agent: *
 Allow: /
+
+# Keep tooling / internal docs out of search results (files may still exist on host)
 Disallow: /scripts/
+Disallow: /data/backups/
+Disallow: /private/
+Disallow: /start-site.bat
+Disallow: /.htaccess
+Disallow: /_headers
+Disallow: /CNAME
+Disallow: /Bitcoin_Adress_Wallet.JPG
+Disallow: /Security_Testing_Report.html
 Disallow: /Tales_of_a_Young_Investor.docx
 Disallow: /*.docx$
-Disallow: /.htaccess
-Disallow: /private/
-Disallow: /Security_Testing_Report.html
-Disallow: /scripts/
+Disallow: /*.ps1$
+Disallow: /*.py$
+Disallow: /*.bat$
 
-# Preferred sitemap (update domain if you use a different .com)
 Sitemap: https://talesofayounginvestor.com/sitemap.xml

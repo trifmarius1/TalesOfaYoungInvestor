@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Tales of a Young Investor">
+  <rect width="64" height="64" rx="14" fill="#0a0f14"/>
+  <rect x="3" y="3" width="58" height="58" rx="12" fill="none" stroke="#d4af37" stroke-width="2.5"/>
+  <text x="32" y="42" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="28" font-weight="700" fill="#e8d48b">T</text>
+  <circle cx="46" cy="18" r="4" fill="#2dd4a8"/>
+</svg>
