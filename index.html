@@ -1372,6 +1372,152 @@
       text-align: center;
     }
 
+    /* Bitcoin donations */
+    .donations {
+      border-color: rgba(212, 175, 55, 0.35);
+    }
+
+    .donations::before {
+      background: linear-gradient(180deg, var(--gold), rgba(212, 175, 55, 0.2));
+    }
+
+    .donations h2 {
+      color: var(--gold-soft);
+      font-size: 1.45rem;
+    }
+
+    .donations-lead {
+      color: var(--text-soft);
+      margin-bottom: 1rem;
+    }
+
+    .donations-box {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 1.25rem 1.5rem;
+      align-items: center;
+      margin: 1.25rem 0;
+      padding: 1.15rem 1.25rem;
+      border-radius: 12px;
+      background: rgba(8, 14, 20, 0.65);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+    }
+
+    .donations-qr {
+      width: 168px;
+      height: 168px;
+      object-fit: contain;
+      border-radius: 10px;
+      background: #fff;
+      padding: 8px;
+      border: 1px solid rgba(212, 175, 55, 0.25);
+    }
+
+    .donations-wallet label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.45rem;
+    }
+
+    .donations-address-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      align-items: stretch;
+    }
+
+    .donations-address {
+      flex: 1 1 14rem;
+      font-family: ui-monospace, "Cascadia Code", "Segoe UI Mono", Consolas, monospace;
+      font-size: 0.82rem;
+      line-height: 1.45;
+      word-break: break-all;
+      color: var(--text);
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(64, 140, 120, 0.3);
+      border-radius: 8px;
+      padding: 0.7rem 0.8rem;
+    }
+
+    .donations-copy {
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      background: linear-gradient(180deg, rgba(212, 175, 55, 0.22), rgba(212, 175, 55, 0.08));
+      color: var(--gold-soft);
+      border-radius: 8px;
+      padding: 0.65rem 0.95rem;
+      font: inherit;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .donations-copy:hover {
+      border-color: var(--gold);
+      background: linear-gradient(180deg, rgba(212, 175, 55, 0.32), rgba(212, 175, 55, 0.12));
+    }
+
+    .donations-copy:focus-visible {
+      outline: 2px solid var(--teal);
+      outline-offset: 2px;
+    }
+
+    .donations-copy-status {
+      min-height: 1.2em;
+      margin-top: 0.45rem;
+      font-size: 0.82rem;
+      color: var(--teal);
+    }
+
+    .donations-thanks {
+      margin: 0.85rem 0 0.5rem;
+      padding: 0.85rem 1rem;
+      border-radius: 8px;
+      background: rgba(45, 212, 168, 0.08);
+      border: 1px solid rgba(45, 212, 168, 0.22);
+      color: var(--text-soft);
+      font-size: 0.95rem;
+    }
+
+    .donations-thanks strong {
+      color: var(--teal);
+    }
+
+    .donations-disclaimer {
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .donations-disclaimer p + p {
+      margin-top: 0.55rem;
+    }
+
+    .donations-disclaimer .warn {
+      color: var(--gold-soft);
+      font-weight: 600;
+    }
+
+    @media (max-width: 640px) {
+      .donations-box {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+      }
+
+      .donations-wallet {
+        width: 100%;
+      }
+
+      .donations-address-row {
+        justify-content: center;
+      }
+    }
+
     /* Footer */
     footer {
       border-top: 1px solid var(--border);
@@ -1404,12 +1550,13 @@
       color: var(--red);
     }
 
-    /* Live contact / chat — bottom-left so main content stays readable */
+    /* Live contact / chat — fixed top-right corner of the viewport */
     .chat-fab {
       position: fixed;
-      left: 1.1rem;
-      right: auto;
-      bottom: 1.25rem;
+      right: 1.1rem;
+      left: auto;
+      top: 1.1rem;
+      bottom: auto;
       z-index: 10050;
       border: 2px solid #fff3c4;
       border-radius: 999px;
@@ -1461,14 +1608,18 @@
       }
     }
 
-    /* On wide screens, sit just right of the left side picture so it stays visible */
     @media (min-width: 1280px) {
       .chat-fab {
-        left: max(1.1rem, calc(min(300px, 22vw) + 1.35rem));
-        bottom: 1.35rem;
+        right: 1.25rem;
+        left: auto;
+        top: 1.25rem;
+        bottom: auto;
       }
       .chat-panel {
-        left: max(1.1rem, calc(min(300px, 22vw) + 1.35rem));
+        right: 1.25rem;
+        left: auto;
+        top: 4.75rem;
+        bottom: auto;
       }
       /* Side art already uses top: header-offset; keep full image via object-fit: contain */
       .side-art {
@@ -1486,9 +1637,10 @@
 
     .chat-panel {
       position: fixed;
-      left: 1.1rem;
-      right: auto;
-      bottom: 4.75rem;
+      right: 1.1rem;
+      left: auto;
+      top: 4.5rem;
+      bottom: auto;
       transform: none;
       z-index: 10051;
       width: min(360px, calc(100vw - 1.5rem));
@@ -1502,6 +1654,14 @@
 
     .chat-panel.open {
       display: block;
+    }
+
+    /* Tawk.to bubble: keep under Live chat (top-right). Host-page containers only. */
+    #tawkchat-container,
+    .tawk-min-container,
+    iframe[title*="chat widget" i],
+    iframe[title*="tawk" i] {
+      z-index: 10040 !important;
     }
 
     .chat-panel h2 {
@@ -1671,6 +1831,7 @@
         <a href="#chapter-5" data-nav-section>Traditional Finance</a>
         <a href="#chapter-6" data-nav-section>Takeaways</a>
         <a href="#memory" data-nav-section>In Memory</a>
+        <a href="#donations" data-nav-section>Donate</a>
       </nav>
     </div>
     <div class="price-ticker" id="top">
@@ -1976,6 +2137,62 @@
       <p><span class="label">Target Audience:</span> This narrative is not intended for institutional or highly educated financial professionals; it is written for the average retail investor.</p>
     </article>
 
+    <article class="section donations" id="donations">
+      <h2>Support the site — Bitcoin donations</h2>
+      <p class="donations-lead">
+        We accept voluntary donations in <strong>Bitcoin (BTC)</strong> only. Donations help keep
+        <em>Tales of a Young Investor</em> online and available for free educational use.
+        They are used solely for the benefit and continuity of this site — nothing more.
+      </p>
+
+      <div class="donations-box">
+        <img
+          class="donations-qr"
+          src="images/bitcoin-donation-qr.png"
+          width="168"
+          height="168"
+          alt="QR code for Bitcoin donation address 1AmTVdmFK4uB2zy6KfcJRRrRxeNpt2PDpA"
+        />
+        <div class="donations-wallet">
+          <label for="btc-donation-address">Bitcoin wallet address</label>
+          <div class="donations-address-row">
+            <code class="donations-address" id="btc-donation-address">1AmTVdmFK4uB2zy6KfcJRRrRxeNpt2PDpA</code>
+            <button type="button" class="donations-copy" id="btc-copy-btn" data-address="1AmTVdmFK4uB2zy6KfcJRRrRxeNpt2PDpA">
+              Copy address
+            </button>
+          </div>
+          <p class="donations-copy-status" id="btc-copy-status" aria-live="polite"></p>
+          <p style="margin-top:0.35rem;font-size:0.82rem;color:var(--text-muted);">
+            Network: Bitcoin (BTC) · Scan the QR code or paste the address into your wallet.
+          </p>
+        </div>
+      </div>
+
+      <p class="donations-thanks">
+        <strong>What you receive in return:</strong> a big <strong>Thank You!</strong> —
+        and nothing more than that. No products, no services, no tokens, no investment returns,
+        no special access, and no other benefits of any kind.
+      </p>
+
+      <div class="donations-disclaimer">
+        <p>
+          Donations are entirely voluntary. Funds support hosting, maintenance, and keeping this
+          educational site running. There are <strong>no gains, profits, or financial products</strong>
+          offered in exchange for a donation.
+        </p>
+        <p class="warn">
+          Bitcoin address disclaimer: send only Bitcoin (BTC) to the address shown above.
+          Double-check the address before sending. Blockchain transfers are irreversible.
+          We are not responsible for losses from wrong network, wrong address, phishing copies of this page,
+          or third-party wallet errors. Never share seed phrases or private keys with anyone.
+        </p>
+        <p>
+          This donation option is not a solicitation of investment, not a fundraise for securities,
+          and not financial advice. Educational content on this site remains free either way.
+        </p>
+      </div>
+    </article>
+
     <article class="section disclaimer" id="disclaimer">
       <h2>Financial Disclaimer</h2>
       <p>This story shares only my personal experiences and opinions. It is not financial, investment, tax, or legal advice of any kind.</p>
@@ -1991,6 +2208,7 @@
     </p>
     <p>Financial education for the average retail investor worldwide.</p>
     <p>In loving memory of my late and dear father.</p>
+    <p><a href="#donations" style="color:var(--gold-soft);">Support with Bitcoin</a> · educational use only</p>
   </footer>
 
   <!-- Live contact / chat (configure js/contact-config.js) — no WhatsApp -->
@@ -2063,6 +2281,23 @@
         if (!window.__toiTawkLoading) {
           window.__toiTawkLoading = true;
           window.Tawk_API = window.Tawk_API || {};
+          // Place Tawk bubble top-right, just under our fixed "Live chat" button
+          // (must be set before the embed script loads)
+          window.Tawk_API.customStyle = {
+            zIndex: 10040,
+            visibility: {
+              desktop: {
+                position: "tr",
+                xOffset: 18,
+                yOffset: 78
+              },
+              mobile: {
+                position: "tr",
+                xOffset: 12,
+                yOffset: 74
+              }
+            }
+          };
           window.Tawk_LoadStart = new Date();
           var s1 = document.createElement("script");
           s1.async = true;
@@ -3768,6 +4003,46 @@
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") closeChartModal();
     });
+
+    // Bitcoin donation address copy
+    (function initBtcDonationCopy() {
+      const btn = document.getElementById("btc-copy-btn");
+      const status = document.getElementById("btc-copy-status");
+      if (!btn) return;
+      const address = btn.getAttribute("data-address") || "1AmTVdmFK4uB2zy6KfcJRRrRxeNpt2PDpA";
+      btn.addEventListener("click", async () => {
+        let ok = false;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(address);
+            ok = true;
+          }
+        } catch (_) {
+          ok = false;
+        }
+        if (!ok) {
+          try {
+            const ta = document.createElement("textarea");
+            ta.value = address;
+            ta.setAttribute("readonly", "");
+            ta.style.position = "fixed";
+            ta.style.left = "-9999px";
+            document.body.appendChild(ta);
+            ta.select();
+            ok = document.execCommand("copy");
+            document.body.removeChild(ta);
+          } catch (_) {
+            ok = false;
+          }
+        }
+        if (status) {
+          status.textContent = ok
+            ? "Address copied. Double-check it before sending Bitcoin."
+            : "Could not copy automatically — please select and copy the address manually.";
+          status.style.color = ok ? "var(--teal)" : "var(--red)";
+        }
+      });
+    })();
   </script>
 </body>
 </html>
