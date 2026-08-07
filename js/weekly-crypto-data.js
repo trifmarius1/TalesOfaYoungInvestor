@@ -3,56 +3,56 @@ window.TOI_WEEKLY_CRYPTO = {
   "version": 1,
   "topic": "crypto",
   "weekOf": "2026-08-03",
-  "updatedAt": "2026-08-06T18:39:05Z",
+  "updatedAt": "2026-08-07T12:23:34Z",
   "title": "Weekly Bitcoin & Ethereum digest",
-  "summary": "Automated weekly digest for week of 2026-08-03. Reference prices at script run: Bitcoin $64,456 (-0.48% 24h, Binance), Ethereum $1,907 (-0.64% 24h, Binance). BTC was slightly lower; ETH was slightly lower. Headlines from: CoinDesk, CoinTelegraph, Yahoo Crypto, Decrypt, Bitcoin Magazine. Prefer live site price boxes for the absolute latest print.",
+  "summary": "Automated weekly digest for week of 2026-08-03. Reference prices at script run: Bitcoin $65,105 (+0.87% 24h, Binance), Ethereum $1,929 (+1.24% 24h, Binance). BTC was slightly higher; ETH was slightly higher. Headlines from: CoinDesk, CoinTelegraph, Yahoo Crypto, Decrypt, Bitcoin Magazine. Prefer live site price boxes for the absolute latest print.",
   "technical": [
-    "Bitcoin (PoW / digital settlement narrative) $64,456; 24h range $64,172–$65,025 (Binance).",
-    "Ethereum (PoS / smart contracts) $1,907; 24h range $1,892–$1,925 (Binance).",
-    "ETH/BTC ratio ≈ 0.029586 at capture — relative ETH vs BTC snapshot.",
+    "Bitcoin (PoW / digital settlement narrative) $65,105; 24h range $64,166–$65,281 (Binance).",
+    "Ethereum (PoS / smart contracts) $1,929; 24h range $1,892–$1,938 (Binance).",
+    "ETH/BTC ratio ≈ 0.029632 at capture — relative ETH vs BTC snapshot.",
     "Network fees, L2 usage, and ETF-flow stories appear when covered by the headline feeds."
   ],
   "financial": [
-    "24h turnover snapshot: BTC quote vol ≈ $692,081,421, ETH ≈ $354,794,934 (exchange-specific, not global).",
+    "24h turnover snapshot: BTC quote vol ≈ $672,936,517, ETH ≈ $384,102,010 (exchange-specific, not global).",
     "Crypto prices often react to macro (rates, USD, risk appetite) and large-cap ETF / flow news.",
     "Educational only — cryptocurrencies are volatile; this is not a buy/sell recommendation."
   ],
   "headlines": [
     {
-      "title": "Crypto for Advisors: Europe's crypto rules, U.S. Preview",
+      "title": "After a Clarity Act funeral, the crypto world would keep turning",
       "source": "CoinDesk",
-      "url": "https://www.coindesk.com/coindesk-indices/2026/08/06/crypto-for-advisors-europe-s-crypto-rules-u-s-preview",
-      "date": "2026-08-06"
+      "url": "https://www.coindesk.com/news-analysis/2026/08/06/after-a-clarity-act-funeral-the-crypto-world-would-keep-turning",
+      "date": "2026-08-07"
     },
     {
-      "title": "Bitcoin’s low volatility doesn’t necessarily mean low risk",
+      "title": "Why Bitcoin's BIP-110 refuses to die despite near-zero miner support",
       "source": "CoinDesk",
-      "url": "https://www.coindesk.com/daybook-us/2026/08/06/bitcoin-s-low-volatility-doesn-t-necessarily-mean-low-risk",
-      "date": "2026-08-06"
+      "url": "https://www.coindesk.com/tech/2026/08/06/why-bitcoin-s-bip-110-refuses-to-die-despite-near-zero-miner-support",
+      "date": "2026-08-07"
     },
     {
-      "title": "Why Sandisk and Western Digital crashed 10% and what it means for bitcoin",
+      "title": "Bitcoin’s volatility has nearly disappeared. The risk hasn’t.",
       "source": "CoinDesk",
-      "url": "https://www.coindesk.com/markets/2026/08/06/why-sandisk-and-western-digital-crashed-10-and-what-it-means-for-bitcoin",
-      "date": "2026-08-06"
+      "url": "https://www.coindesk.com/daybook-us/2026/08/07/bitcoin-s-volatility-has-nearly-disappeared-the-risk-hasn-t",
+      "date": "2026-08-07"
     },
     {
-      "title": "Bitcoin, ether benefit as traders seek safety of largest tokens",
+      "title": "Bitcoin hovers below $65,000 as Middle East tensions escalate further",
       "source": "CoinDesk",
-      "url": "https://www.coindesk.com/markets/2026/08/06/bitcoin-ether-benefit-as-traders-seek-safety-of-largest-tokens",
-      "date": "2026-08-06"
+      "url": "https://www.coindesk.com/markets/2026/08/07/cmt",
+      "date": "2026-08-07"
     },
     {
-      "title": "Live updates: BTC holding just above $64,000 ahead of Friday's key jobs data",
+      "title": "Coldcard fallout shows up onchain as 210,000 bitcoin leaves old wallets",
       "source": "CoinDesk",
-      "url": "https://www.coindesk.com/tech/2026/08/06/live-updates-bitcoin-nears-usd65-000-as-oil-inflation-hopes-keep-macro-bid-alive",
-      "date": "2026-08-06"
+      "url": "https://www.coindesk.com/markets/2026/08/07/coldcard-fallout-shows-up-onchain-as-210-000-bitcoin-leaves-old-wallets",
+      "date": "2026-08-07"
     },
     {
-      "title": "Bitcoin developers flag 85 critical bugs in an \"extremely bad\" situation",
+      "title": "Crypto market maker Wintermute lands SEC approval to trade equities and ETF blocks",
       "source": "CoinDesk",
-      "url": "https://www.coindesk.com/tech/2026/08/06/bitcoin-developers-flag-85-critical-bugs-in-an-extremely-bad-situation",
-      "date": "2026-08-06"
+      "url": "https://www.coindesk.com/business/2026/08/07/wintermute-gains-u-s-broker-dealer-status-in-wall-street-push",
+      "date": "2026-08-07"
     }
   ],
   "disclaimer": "Educational weekly summary generated automatically from public market APIs and RSS feeds (with backup sources). Not financial advice. Snapshot at script run time."

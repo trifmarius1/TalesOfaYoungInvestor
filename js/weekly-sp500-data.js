@@ -3,54 +3,54 @@ window.TOI_WEEKLY_SP500 = {
   "version": 1,
   "topic": "sp500",
   "weekOf": "2026-08-03",
-  "updatedAt": "2026-08-06T18:39:05Z",
+  "updatedAt": "2026-08-07T12:23:34Z",
   "title": "Weekly S&P 500 digest",
-  "summary": "Automated weekly digest for week of 2026-08-03. SPY (S&P 500 ETF proxy) $768.86 (day change ≈ +3.66%, Yahoo (query1)). SPY tracks the S&P 500 large-cap U.S. equity index for many retail investors. Headlines from: Yahoo Markets, CNBC Top News, CNBC Finance, MarketWatch Top, MarketWatch Markets, Investing.com Stocks. Use the live SPY quote/chart on the site for the latest level.",
+  "summary": "Automated weekly digest for week of 2026-08-03. SPY (S&P 500 ETF proxy) $768.56 (day change ≈ +3.62%, Yahoo (query1)). SPY tracks the S&P 500 large-cap U.S. equity index for many retail investors. Headlines from: Yahoo Markets, CNBC Top News, CNBC Finance, MarketWatch Top, MarketWatch Markets, Investing.com Stocks. Use the live SPY quote/chart on the site for the latest level.",
   "technical": [
-    "SPY last print $768.86 via Yahoo (query1) — liquid ETF linked to the S&P 500.",
+    "SPY last print $768.56 via Yahoo (query1) — liquid ETF linked to the S&P 500.",
     "Technicals often watched: trend vs major averages, breadth, sector leadership, volatility.",
     "Cap-weighted index: mega-cap names can dominate short-term S&P 500 / SPY moves."
   ],
   "financial": [
-    "Session snapshot day move for SPY ≈ +3.66% vs prior close at capture.",
+    "Session snapshot day move for SPY ≈ +3.62% vs prior close at capture.",
     "Drivers in headlines often include earnings, rates, inflation, and geopolitical risk.",
     "Educational only — equities can fall as well as rise; not personalized advice."
   ],
   "headlines": [
     {
-      "title": "Blackstone Stock: Analyst Estimates & Ratings",
+      "title": "BAM (BAM) Q2 2026 Earnings Call Transcript",
       "source": "Yahoo Markets",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/blackstone-stock-analyst-estimates-ratings-085026086.html",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/bam-bam-q2-2026-earnings-002719826.html",
       "date": ""
     },
     {
-      "title": "Do Wall Street Analysts Like Oracle Stock?",
+      "title": "A10 Networks, Inc. Q2 2026 Earnings Call Summary",
       "source": "Yahoo Markets",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/wall-street-analysts-oracle-stock-085348097.html",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/a10-networks-inc-q2-2026-014357622.html",
       "date": ""
     },
     {
-      "title": "3 Reasons Chewy Stock Fits Peter Lynch's Blueprint for a 10-Bagger Stock",
+      "title": "Kyndryl Holdings, Inc. Q1 2027 Earnings Call Summary",
       "source": "Yahoo Markets",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/3-reasons-chewy-stock-fits-083500115.html",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/kyndryl-holdings-inc-q1-2027-014529608.html",
       "date": ""
     },
     {
-      "title": "Corning Stock Outlook: Is Wall Street Bullish or Bearish?",
+      "title": "Sarepta Therapeutics, Inc. Q2 2026 Earnings Call Summary",
       "source": "Yahoo Markets",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/corning-stock-outlook-wall-street-085632910.html",
+      "url": "https://finance.yahoo.com/healthcare/articles/sarepta-therapeutics-inc-q2-2026-014538379.html",
       "date": ""
     },
     {
-      "title": "Are Wall Street Analysts Predicting Moderna Stock Will Climb or Sink?",
+      "title": "KORU Medical Systems, Inc. Q2 2026 Earnings Call Summary",
       "source": "Yahoo Markets",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/wall-street-analysts-predicting-moderna-085917150.html",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/koru-medical-systems-inc-q2-015701160.html",
       "date": ""
     },
     {
-      "title": "Do Wall Street Analysts Like Intercontinental Exchange Stock?",
+      "title": "BorgWarner Inc. Q2 2026 Earnings Call Summary",
       "source": "Yahoo Markets",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/wall-street-analysts-intercontinental-exchange-090442588.html",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/borgwarner-inc-q2-2026-earnings-015736128.html",
       "date": ""
     }
   ],

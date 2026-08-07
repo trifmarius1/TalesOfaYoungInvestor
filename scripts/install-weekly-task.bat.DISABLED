@@ -1,8 +1,0 @@
-@echo off
-REM ============================================================
-REM PERMANENTLY DISABLED — do NOT install any weekly scheduled task.
-REM Owner requested full stop of the 7-day loop.
-REM ============================================================
-echo [DISABLED] Weekly Task Scheduler install is permanently blocked.
-echo No task will be created.
-exit /b 1
