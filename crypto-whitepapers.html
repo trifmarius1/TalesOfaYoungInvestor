@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="description" content="Links to the official Bitcoin and Ethereum white papers — educational references from Tales of a Young Investor." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://talesofayounginvestor.com/crypto-whitepapers.html" />
@@ -166,6 +166,14 @@
       color: var(--muted);
     }
     footer a { color: var(--teal); }
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    img { max-width: 100%; height: auto; }
+    @media (max-width: 768px) {
+      body { padding: 1rem max(0.85rem, env(safe-area-inset-left)) 2.5rem max(0.85rem, env(safe-area-inset-right)); }
+      .cards { grid-template-columns: 1fr !important; }
+      .card { padding: 1rem; }
+      p, li { font-size: 1.02rem; line-height: 1.7; }
+    }
   </style>
 </head>
 <body>

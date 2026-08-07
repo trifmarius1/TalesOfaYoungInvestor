@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Tales of a Young Investor | Financial Education, Crypto Basics &amp; S&amp;P 500 for Retail Investors</title>
   <meta name="description" content="Free financial education for the average retail investor: personal Bitcoin and Ethereum lessons, long-term S&amp;P 500 investing ideas, live prices, white papers, and plain-language market explainers. Educational content — not personalized financial advice." />
   <meta name="keywords" content="financial education, retail investor, crypto investing, Bitcoin, Ethereum, S&amp;P 500, long-term investing, investment basics, cryptocurrency education, what is Bitcoin, index funds education" />
@@ -1802,6 +1802,435 @@
       margin-bottom: 0.75rem;
       line-height: 1.45;
     }
+
+    /* ========== RESPONSIVE: phones & tablets ==========
+       Desktop / laptop layout (wide screens) stays as designed above.
+       Breakpoints target phones, foldables, iPads, Android tablets. */
+    html {
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
+    img,
+    video,
+    canvas,
+    svg {
+      max-width: 100%;
+    }
+
+    /* Tablets and below (≤1024px): denser chrome, readable story, no layout change on desktop */
+    @media (max-width: 1024px) {
+      .header-inner {
+        padding: 0.65rem max(0.85rem, env(safe-area-inset-right)) 0.55rem max(0.85rem, env(safe-area-inset-left));
+        gap: 0.45rem 0.85rem;
+        align-items: flex-start;
+      }
+
+      .brand-title {
+        font-size: 1.12rem;
+        line-height: 1.25;
+        max-width: min(16rem, 70vw);
+      }
+
+      .brand-tag {
+        font-size: 0.65rem;
+        letter-spacing: 0.06em;
+      }
+
+      nav {
+        width: 100%;
+        gap: 0.3rem 0.65rem;
+        padding-bottom: 0.15rem;
+      }
+
+      nav a {
+        font-size: 0.8rem;
+        padding: 0.28rem 0.15rem;
+        min-height: 2rem;
+        display: inline-flex;
+        align-items: center;
+      }
+
+      .price-ticker {
+        padding: 0 max(0.85rem, env(safe-area-inset-left)) 0.65rem max(0.85rem, env(safe-area-inset-right));
+      }
+
+      .price-row {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.5rem;
+      }
+
+      .price-card {
+        padding: 0.65rem 0.7rem;
+        min-width: 0;
+      }
+
+      .price-card .asset {
+        font-size: 0.72rem;
+      }
+
+      .price-card .value {
+        font-size: 1.15rem;
+        word-break: break-word;
+      }
+
+      .price-card .change,
+      .price-meta {
+        font-size: 0.72rem;
+      }
+
+      .live-logos {
+        gap: 1rem;
+        padding: 0.2rem 0.85rem 0.65rem;
+      }
+
+      .live-logo-mark {
+        width: 44px;
+        height: 44px;
+      }
+
+      .live-logo-mark svg {
+        width: 24px;
+        height: 24px;
+      }
+
+      .hero {
+        padding: 1.75rem max(1rem, env(safe-area-inset-left)) 1.25rem max(1rem, env(safe-area-inset-right));
+      }
+
+      .hero h1 {
+        font-size: clamp(1.85rem, 7.5vw, 2.75rem);
+        line-height: 1.18;
+      }
+
+      .hero .dedication {
+        font-size: 1.15rem;
+      }
+
+      .hero .dedication-sub {
+        font-size: 1rem;
+        margin-bottom: 1.1rem;
+      }
+
+      .hero .purpose {
+        font-size: 0.98rem;
+        line-height: 1.65;
+      }
+
+      .info-hubs {
+        padding: 0 max(1rem, env(safe-area-inset-left));
+        margin-bottom: 1.35rem;
+        gap: 0.85rem;
+      }
+
+      main {
+        padding: 0 max(1rem, env(safe-area-inset-left)) 5.5rem max(1rem, env(safe-area-inset-right));
+      }
+
+      .section {
+        padding: 1.25rem 1.1rem 1.35rem 1.2rem;
+        margin-bottom: 1rem;
+        border-radius: 12px;
+      }
+
+      .section h2 {
+        font-size: 1.4rem;
+        margin-bottom: 0.75rem;
+      }
+
+      .section p {
+        font-size: 1.02rem;
+        line-height: 1.72;
+        margin-bottom: 0.9rem;
+      }
+
+      .section::before {
+        top: 1rem;
+        bottom: 1rem;
+      }
+
+      .memorial {
+        padding: 1.5rem 1.1rem;
+      }
+
+      .memorial blockquote {
+        font-size: 1.05rem;
+        padding: 0 0.25rem;
+      }
+
+      /* Live chat: bottom-right on touch devices so it never covers the title/nav */
+      .chat-fab {
+        top: auto !important;
+        bottom: max(1rem, env(safe-area-inset-bottom)) !important;
+        right: max(0.85rem, env(safe-area-inset-right)) !important;
+        left: auto !important;
+        padding: 0.72rem 1.05rem;
+        font-size: 0.88rem;
+        max-width: calc(100vw - 1.5rem);
+      }
+
+      .chat-panel {
+        top: auto !important;
+        bottom: max(4.6rem, calc(env(safe-area-inset-bottom) + 3.75rem)) !important;
+        right: max(0.65rem, env(safe-area-inset-right)) !important;
+        left: max(0.65rem, env(safe-area-inset-left)) !important;
+        width: auto !important;
+        max-width: none;
+        max-height: min(68vh, 520px);
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .chart-modal {
+        padding: 0.5rem;
+        align-items: stretch;
+      }
+
+      .chart-modal-panel {
+        width: 100%;
+        max-height: min(94vh, 100%);
+        border-radius: 12px;
+      }
+
+      .chart-modal-header {
+        padding: 0.9rem 0.9rem 0.6rem;
+        flex-wrap: wrap;
+      }
+
+      .chart-modal-header h2 {
+        font-size: 1.25rem;
+      }
+
+      .chart-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding: 0.65rem 0.85rem;
+      }
+
+      footer {
+        padding: 1.5rem max(1rem, env(safe-area-inset-left)) max(2rem, env(safe-area-inset-bottom));
+      }
+
+      .donations-address {
+        font-size: 0.78rem;
+        line-height: 1.5;
+      }
+
+      .donations-qr {
+        width: 148px;
+        height: 148px;
+      }
+    }
+
+    /* Phones & narrow tablets (≤768px): single-column reading focus */
+    @media (max-width: 768px) {
+      .section,
+      #top {
+        scroll-margin-top: var(--header-offset, 220px);
+      }
+
+      .price-row {
+        grid-template-columns: 1fr;
+      }
+
+      .price-card {
+        padding: 0.75rem 0.9rem;
+      }
+
+      .price-card .value {
+        font-size: 1.4rem;
+      }
+
+      .side-art-mobile {
+        grid-template-columns: 1fr !important;
+        gap: 0.85rem;
+        padding: 0 max(1rem, env(safe-area-inset-left));
+        max-width: none;
+        width: 100%;
+        margin-left: 0;
+        margin-right: 0;
+      }
+
+      .side-art-mobile img {
+        max-height: 280px;
+        object-fit: cover;
+        object-position: center top;
+      }
+
+      .info-hubs {
+        grid-template-columns: 1fr;
+      }
+
+      .section {
+        padding: 1.15rem 0.95rem 1.25rem 1.05rem;
+      }
+
+      .section h2 {
+        font-size: 1.32rem;
+        line-height: 1.28;
+      }
+
+      .section p {
+        font-size: 1.05rem;
+        line-height: 1.75;
+      }
+
+      .section-number {
+        font-size: 0.7rem;
+      }
+
+      .header-inner {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      nav {
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        gap: 0.15rem 0.75rem;
+        padding-bottom: 0.35rem;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: thin;
+      }
+
+      nav a {
+        white-space: nowrap;
+        flex: 0 0 auto;
+      }
+
+      .hero-eyebrow {
+        font-size: 0.7rem;
+        padding: 0.3rem 0.75rem;
+      }
+
+      .divider {
+        margin: 1.35rem auto;
+      }
+
+      .update-status {
+        padding: 0 1rem 0.4rem;
+        font-size: 0.7rem;
+      }
+
+      /* Comfortable thumb reach for primary CTA */
+      .chat-fab {
+        min-height: 44px;
+        min-width: 44px;
+      }
+
+      .donations-copy {
+        min-height: 44px;
+        width: 100%;
+      }
+
+      .donations-address-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+
+    /* Compact phones (≤430px): Pixel / iPhone / Galaxy standard width */
+    @media (max-width: 430px) {
+      .brand-title {
+        font-size: 1.05rem;
+        max-width: none;
+      }
+
+      .hero {
+        padding-top: 1.35rem;
+      }
+
+      .hero h1 {
+        font-size: clamp(1.7rem, 8.2vw, 2.15rem);
+      }
+
+      .hero .dedication {
+        font-size: 1.05rem;
+      }
+
+      .hero .purpose {
+        font-size: 0.95rem;
+      }
+
+      .section p {
+        font-size: 1.02rem;
+        line-height: 1.78;
+      }
+
+      .live-logos {
+        gap: 0.75rem;
+      }
+
+      .live-logo-mark {
+        width: 40px;
+        height: 40px;
+      }
+
+      .price-card .value {
+        font-size: 1.3rem;
+      }
+
+      .chat-fab {
+        font-size: 0.82rem;
+        padding: 0.65rem 0.9rem;
+      }
+
+      .donations-qr {
+        width: 132px;
+        height: 132px;
+      }
+
+      .chart-stats {
+        grid-template-columns: 1fr 1fr;
+        gap: 0.45rem;
+      }
+    }
+
+    /* Foldables / very short viewports: keep sticky chrome from eating the screen */
+    @media (max-height: 520px) and (max-width: 1024px) {
+      .live-logos {
+        display: none;
+      }
+
+      .price-row {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .price-card .value {
+        font-size: 1rem;
+      }
+
+      .hero {
+        padding-top: 1rem;
+        padding-bottom: 0.75rem;
+      }
+    }
+
+    /* Large tablets in landscape still get readable columns but no desktop side-art clutter */
+    @media (min-width: 769px) and (max-width: 1024px) {
+      .price-row {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .side-art-mobile {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .info-hubs {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .section p {
+        font-size: 1.06rem;
+        line-height: 1.74;
+      }
+    }
+
+    /* Prefer more comfortable reading when user requests larger text */
+    @media (max-width: 1024px) and (prefers-reduced-motion: reduce) {
+      .chat-fab {
+        animation: none;
+      }
+    }
   </style>
 </head>
 <body>
@@ -2339,6 +2768,7 @@
           window.Tawk_API = window.Tawk_API || {};
           // Place Tawk bubble top-right, just under our fixed "Live chat" button
           // (must be set before the embed script loads)
+          // Desktop: top-right under Live chat. Mobile/tablet: bottom-right above Live chat FAB.
           window.Tawk_API.customStyle = {
             zIndex: 10040,
             visibility: {
@@ -2348,9 +2778,9 @@
                 yOffset: 78
               },
               mobile: {
-                position: "tr",
-                xOffset: 12,
-                yOffset: 74
+                position: "br",
+                xOffset: 14,
+                yOffset: 78
               }
             }
           };

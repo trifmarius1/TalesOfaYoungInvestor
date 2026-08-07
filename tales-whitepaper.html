@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="description" content="Full transcript — Tales of a Young Investor white paper for the average retail investor." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://talesofayounginvestor.com/tales-whitepaper.html" />
@@ -223,6 +223,18 @@
       body { background: #fff; padding: 0; }
       .toolbar { display: none; }
       .paper { box-shadow: none; max-width: none; }
+    }
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    @media (max-width: 768px) {
+      body { padding: 0.85rem max(0.65rem, env(safe-area-inset-left)) 2rem max(0.65rem, env(safe-area-inset-right)); }
+      .paper {
+        padding: 1.25rem 1rem 1.75rem;
+        border-radius: 8px;
+      }
+      .paper-header h1 { font-size: clamp(1.65rem, 7vw, 2.1rem); }
+      .paper p, .paper li { font-size: 1.02rem; line-height: 1.75; }
+      .toolbar { gap: 0.5rem; }
+      .toolbar .meta { font-size: 0.72rem; line-height: 1.4; }
     }
   </style>
 </head>
