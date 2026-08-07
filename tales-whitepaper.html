@@ -229,18 +229,20 @@
       body { font-size: 19px; padding: 0.9rem max(0.75rem, env(safe-area-inset-left)) 2rem max(0.75rem, env(safe-area-inset-right)); }
       .paper { padding: 1.5rem 1.15rem 2rem; border-radius: 8px; }
       .paper-header h1 { font-size: clamp(2rem, 6.5vw, 2.45rem); }
-      .paper p, .paper li { font-size: 1.28rem; line-height: 1.85; }
+      .paper p, .paper li { font-size: 1.32rem; line-height: 1.85; }
       .paper h2 { font-size: 1.55rem; }
     }
     @media (max-width: 768px) {
-      body { font-size: 21px; }
-      .paper p, .paper li { font-size: 1.42rem !important; line-height: 1.92 !important; }
-      .paper h2 { font-size: 1.7rem; }
+      html { font-size: 22px !important; }
+      body { font-size: 1.05rem !important; }
+      .paper p, .paper li { font-size: 1.65rem !important; line-height: 1.95 !important; }
+      .paper h2 { font-size: 1.75rem !important; }
       .toolbar { gap: 0.5rem; }
-      .toolbar .meta { font-size: 0.9rem; line-height: 1.4; }
+      .toolbar .meta { font-size: 1rem; line-height: 1.4; }
     }
-    @media (max-width: 480px) {
-      .paper p, .paper li { font-size: 1.48rem !important; line-height: 1.95 !important; }
+    @media (max-width: 520px) {
+      html { font-size: 23px !important; }
+      .paper p, .paper li { font-size: 1.72rem !important; line-height: 1.98 !important; }
     }
   </style>
 </head>

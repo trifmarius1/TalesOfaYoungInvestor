@@ -210,21 +210,24 @@
     @media (max-width: 1024px) {
       body { font-size: 19px; padding: 1.1rem max(0.9rem, env(safe-area-inset-left)) 2.5rem max(0.9rem, env(safe-area-inset-right)); }
       h1 { font-size: clamp(2rem, 5.5vw, 2.5rem) !important; }
-      .lead { font-size: 1.2rem; line-height: 1.72; }
+      .lead { font-size: 1.25rem; line-height: 1.72; }
       .price { font-size: 2rem; }
       article.section { padding: 1.2rem 1.1rem 1.3rem; }
       article.section h3 { font-size: 1.65rem; }
-      article.section p, article.section li { font-size: 1.28rem; line-height: 1.85; }
+      article.section p, article.section li { font-size: 1.32rem; line-height: 1.85; }
       .chart-box { min-height: 260px; height: min(42vh, 360px); }
     }
     @media (max-width: 768px) {
-      body { font-size: 21px; }
-      article.section p, article.section li { font-size: 1.42rem !important; line-height: 1.9 !important; }
-      article.section h3 { font-size: 1.75rem; }
+      html { font-size: 22px !important; }
+      body { font-size: 1.05rem !important; }
+      article.section p, article.section li { font-size: 1.65rem !important; line-height: 1.95 !important; }
+      article.section h3 { font-size: 1.75rem !important; }
+      .lead { font-size: 1.4rem !important; }
       .stat-row { grid-template-columns: 1fr; }
     }
-    @media (max-width: 480px) {
-      article.section p, article.section li { font-size: 1.48rem !important; line-height: 1.92 !important; }
+    @media (max-width: 520px) {
+      html { font-size: 23px !important; }
+      article.section p, article.section li { font-size: 1.72rem !important; line-height: 1.98 !important; }
     }
   </style>
 </head>
