@@ -1,28 +1,22 @@
 /**
- * Auto language for Tales of a Young Investor
- * - ja: Japan IP or Japanese browser
- * - ko: South Korea IP or Korean browser
- * - es: Spanish-speaking Americas IP or Spanish browser
- * - en: default
- * Override: ?lang=en|ja|ko|es or language toggle (localStorage).
+ * Multi-language engine for Tales of a Young Investor
+ * ja = Japan IP / browser ja
+ * ko = South Korea IP / browser ko
+ * es = Spanish-speaking Americas IP / browser es
+ * en = default
+ *
+ * Force language: ?lang=en|ja|ko|es  (always wins over localStorage)
+ * Toggle: EN | 日本語 | 한국어 | ES
  */
 (function () {
   "use strict";
   var STORAGE_KEY = "toi_lang";
-  var SUPPORTED = { en: 1, ja: 1, ko: 1, es: 1 };
+  var SUPPORTED = { en: true, ja: true, ko: true, es: true };
 
-  // Spanish-speaking countries in the Americas (not Spain)
   var ES_AMERICAS = {
     AR: 1, BO: 1, CL: 1, CO: 1, CR: 1, CU: 1, DO: 1, EC: 1, SV: 1,
     GT: 1, HN: 1, MX: 1, NI: 1, PA: 1, PY: 1, PE: 1, PR: 1, UY: 1, VE: 1,
   };
-
-  function dictFor(lang) {
-    if (lang === "ja") return window.TOI_I18N_JA || null;
-    if (lang === "ko") return window.TOI_I18N_KO || null;
-    if (lang === "es") return window.TOI_I18N_ES || null;
-    return null;
-  }
 
   function qs(sel, root) {
     return (root || document).querySelector(sel);
@@ -31,35 +25,52 @@
     return Array.prototype.slice.call((root || document).querySelectorAll(sel));
   }
 
+  function dictFor(lang) {
+    // Strict: never fall back to another language's dictionary
+    if (lang === "ja") return window.TOI_I18N_JA || null;
+    if (lang === "ko") return window.TOI_I18N_KO || null;
+    if (lang === "es") return window.TOI_I18N_ES || null;
+    return null;
+  }
+
+  function normalizeLang(raw) {
+    var l = String(raw || "").toLowerCase().trim();
+    if (l === "jp" || l === "jpn") return "ja";
+    if (l === "kr" || l === "kor") return "ko";
+    if (l === "spa" || l === "esp") return "es";
+    if (SUPPORTED[l]) return l;
+    return null;
+  }
+
   function getParamLang() {
     try {
       var u = new URL(window.location.href);
-      var l = (u.searchParams.get("lang") || "").toLowerCase();
-      if (l === "jp") l = "ja";
-      if (l === "kr") l = "ko";
-      if (SUPPORTED[l]) return l;
-    } catch (e) {}
-    return null;
+      return normalizeLang(u.searchParams.get("lang"));
+    } catch (e) {
+      return null;
+    }
   }
 
   function getStoredLang() {
     try {
-      var s = localStorage.getItem(STORAGE_KEY);
-      if (SUPPORTED[s]) return s;
-    } catch (e) {}
-    return null;
+      return normalizeLang(localStorage.getItem(STORAGE_KEY));
+    } catch (e) {
+      return null;
+    }
   }
 
   function setStoredLang(lang) {
     try {
-      localStorage.setItem(STORAGE_KEY, lang);
+      if (SUPPORTED[lang]) localStorage.setItem(STORAGE_KEY, lang);
     } catch (e) {}
   }
 
   function browserLangHints() {
     var list = [];
-    if (navigator.languages && navigator.languages.length) list = navigator.languages;
-    else if (navigator.language) list = [navigator.language];
+    try {
+      if (navigator.languages && navigator.languages.length) list = navigator.languages.slice();
+      else if (navigator.language) list = [navigator.language];
+    } catch (e) {}
     var out = { ja: false, ko: false, es: false };
     for (var i = 0; i < list.length; i++) {
       var l = String(list[i] || "").toLowerCase();
@@ -73,13 +84,15 @@
   function detectCountryCode() {
     function get(url, parse) {
       var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+      var done = false;
       var timer = setTimeout(function () {
-        if (ctrl) ctrl.abort();
-      }, 3500);
+        if (ctrl && !done) ctrl.abort();
+      }, 4000);
       return fetch(url, {
         method: "GET",
         credentials: "omit",
         mode: "cors",
+        cache: "no-store",
         signal: ctrl ? ctrl.signal : undefined,
       })
         .then(function (r) {
@@ -87,33 +100,35 @@
           return r.json();
         })
         .then(function (j) {
+          done = true;
           clearTimeout(timer);
-          return parse(j);
+          var cc = parse(j);
+          return cc ? String(cc).toUpperCase() : null;
         })
         .catch(function () {
+          done = true;
           clearTimeout(timer);
           return null;
         });
     }
 
-    return Promise.race([
+    // Prefer first *successful non-null* country (not first settled null)
+    return Promise.all([
       get("https://get.geojs.io/v1/ip/country.json", function (j) {
-        return j && j.country ? String(j.country).toUpperCase() : null;
+        return j && j.country ? j.country : null;
       }),
       get("https://ipapi.co/json/", function (j) {
-        return j && j.country_code ? String(j.country_code).toUpperCase() : null;
+        return j && j.country_code ? j.country_code : null;
       }),
       get("https://ipwho.is/", function (j) {
-        return j && j.success !== false && j.country_code
-          ? String(j.country_code).toUpperCase()
-          : null;
+        return j && j.success !== false && j.country_code ? j.country_code : null;
       }),
-      new Promise(function (resolve) {
-        setTimeout(function () {
-          resolve(null);
-        }, 3600);
-      }),
-    ]);
+    ]).then(function (codes) {
+      for (var i = 0; i < codes.length; i++) {
+        if (codes[i]) return codes[i];
+      }
+      return null;
+    });
   }
 
   function setText(el, text) {
@@ -126,7 +141,17 @@
   }
 
   function applyDict(D, lang) {
-    if (!D) return;
+    if (!D || !lang || lang === "en") return false;
+
+    // Safety: refuse wrong pack (prevents Japanese showing for ko/es)
+    var brand = D.brandTitle || "";
+    if (lang === "ko" && !/[\uAC00-\uD7A3]/.test(brand)) return false;
+    if (lang === "ja" && !/[\u3040-\u30ff\u4e00-\u9faf]/.test(brand)) return false;
+    if (lang === "es" && !/[áéíóúñÁÉÍÓÚÑ]/.test(brand) && brand.indexOf("Relatos") === -1) {
+      // Spanish brand uses "Relatos" without special chars required
+      if (brand.indexOf("Relatos") === -1 && brand.indexOf("inversor") === -1) return false;
+    }
+
     document.documentElement.lang = D.docLang || lang;
     document.documentElement.setAttribute("data-toi-lang", lang);
 
@@ -139,7 +164,7 @@
     setText(qs(".brand-title"), D.brandTitle);
     setText(qs(".brand-tag"), D.brandTag);
 
-    var navMap = [
+    [
       ["#beginning", D.nav.beginning],
       ["#lessons", D.nav.lessons],
       ["#exit", D.nav.exit],
@@ -148,8 +173,7 @@
       ["#chapter-6", D.nav.takeaways],
       ["#memory", D.nav.memory],
       ["#donations", D.nav.donate],
-    ];
-    navMap.forEach(function (pair) {
+    ].forEach(function (pair) {
       setText(qs('nav a[href="' + pair[0] + '"]'), pair[1]);
     });
 
@@ -161,9 +185,7 @@
     });
     setText(qs("#price-status"), D.loadingPrices);
     var spySrc = qs("#spy-source");
-    if (spySrc && /Loading|読み|불러|Cargando/.test(spySrc.textContent || "")) {
-      setText(spySrc, D.loading);
-    }
+    if (spySrc) setText(spySrc, D.loading);
 
     if (D.chart) {
       setText(qs("#chart-modal-title"), D.chart.title);
@@ -199,14 +221,16 @@
 
     var picTitles = qsa(".side-art-mobile .pic-label-title, .side-art .pic-label-title");
     var picSubs = qsa(".side-art-mobile .pic-label-sub, .side-art .pic-label-sub");
-    if (picTitles[0]) setText(picTitles[0], D.side.cryptoTitle);
-    if (picSubs[0]) setText(picSubs[0], D.side.cryptoSub);
-    if (picTitles[1]) setText(picTitles[1], D.side.wallTitle);
-    if (picSubs[1]) setText(picSubs[1], D.side.wallSub);
-    if (picTitles[2]) setText(picTitles[2], D.side.cryptoTitle);
-    if (picSubs[2]) setText(picSubs[2], D.side.cryptoSub);
-    if (picTitles[3]) setText(picTitles[3], D.side.wallTitle);
-    if (picSubs[3]) setText(picSubs[3], D.side.wallSub);
+    var pairs = [
+      [D.side.cryptoTitle, D.side.cryptoSub],
+      [D.side.wallTitle, D.side.wallSub],
+      [D.side.cryptoTitle, D.side.cryptoSub],
+      [D.side.wallTitle, D.side.wallSub],
+    ];
+    for (var pi = 0; pi < pairs.length; pi++) {
+      if (picTitles[pi]) setText(picTitles[pi], pairs[pi][0]);
+      if (picSubs[pi]) setText(picSubs[pi], pairs[pi][1]);
+    }
 
     var C = D.chapters;
     function fillChapter(id, num, title, paragraphs) {
@@ -217,9 +241,9 @@
       var ps = qsa("p", art).filter(function (p) {
         return !p.classList.contains("section-number");
       });
-      paragraphs.forEach(function (t, i) {
-        if (ps[i]) setText(ps[i], t);
-      });
+      for (var i = 0; i < paragraphs.length; i++) {
+        if (ps[i]) setText(ps[i], paragraphs[i]);
+      }
     }
     fillChapter("beginning", C.c1num, C.c1title, [C.c1p1, C.c1p2]);
     fillChapter("lessons", C.c2num, C.c2title, [C.c2p1, C.c2p2, C.c2p3]);
@@ -305,38 +329,7 @@
 
     window.TOI_I18N_ACTIVE = lang;
     window.TOI_I18N_STRINGS = D;
-  }
-
-  function ensureLangToggle(current) {
-    if (qs("#toi-lang-switch")) {
-      qsa("#toi-lang-switch .toi-lang-btn").forEach(function (btn) {
-        btn.classList.toggle("active", btn.getAttribute("data-lang") === current);
-      });
-      return;
-    }
-    var bar = document.createElement("div");
-    bar.id = "toi-lang-switch";
-    bar.setAttribute("role", "navigation");
-    bar.setAttribute("aria-label", "Language");
-    bar.innerHTML =
-      '<button type="button" data-lang="en" class="toi-lang-btn">EN</button>' +
-      '<span class="toi-lang-sep" aria-hidden="true">|</span>' +
-      '<button type="button" data-lang="ja" class="toi-lang-btn">日本語</button>' +
-      '<span class="toi-lang-sep" aria-hidden="true">|</span>' +
-      '<button type="button" data-lang="ko" class="toi-lang-btn">한국어</button>' +
-      '<span class="toi-lang-sep" aria-hidden="true">|</span>' +
-      '<button type="button" data-lang="es" class="toi-lang-btn">ES</button>';
-    document.body.appendChild(bar);
-    qsa(".toi-lang-btn", bar).forEach(function (btn) {
-      btn.classList.toggle("active", btn.getAttribute("data-lang") === current);
-      btn.addEventListener("click", function () {
-        var lang = btn.getAttribute("data-lang");
-        setStoredLang(lang);
-        var u = new URL(window.location.href);
-        u.searchParams.set("lang", lang);
-        window.location.href = u.toString();
-      });
-    });
+    return true;
   }
 
   function injectToggleStyles() {
@@ -354,12 +347,55 @@
     document.head.appendChild(s);
   }
 
+  function goLang(lang) {
+    lang = normalizeLang(lang) || "en";
+    setStoredLang(lang);
+    try {
+      var u = new URL(window.location.href);
+      u.searchParams.set("lang", lang);
+      // cache-bust HTML lightly
+      u.searchParams.set("v", "lang4");
+      window.location.replace(u.toString());
+    } catch (e) {
+      window.location.href = "?lang=" + lang + "&v=lang4";
+    }
+  }
+
+  function ensureLangToggle(current) {
+    var bar = qs("#toi-lang-switch");
+    if (bar) bar.parentNode.removeChild(bar);
+    bar = document.createElement("div");
+    bar.id = "toi-lang-switch";
+    bar.setAttribute("role", "navigation");
+    bar.setAttribute("aria-label", "Language");
+    // ASCII-only markup to avoid any encoding parse issues in older caches
+    bar.innerHTML =
+      '<button type="button" data-lang="en" class="toi-lang-btn">EN</button>' +
+      '<span class="toi-lang-sep" aria-hidden="true">|</span>' +
+      '<button type="button" data-lang="ja" class="toi-lang-btn">JA</button>' +
+      '<span class="toi-lang-sep" aria-hidden="true">|</span>' +
+      '<button type="button" data-lang="ko" class="toi-lang-btn">KO</button>' +
+      '<span class="toi-lang-sep" aria-hidden="true">|</span>' +
+      '<button type="button" data-lang="es" class="toi-lang-btn">ES</button>';
+    document.body.appendChild(bar);
+    qsa(".toi-lang-btn", bar).forEach(function (btn) {
+      var l = btn.getAttribute("data-lang");
+      btn.classList.toggle("active", l === current);
+      btn.addEventListener("click", function (ev) {
+        ev.preventDefault();
+        goLang(l);
+      });
+    });
+  }
+
   function resolveLang() {
+    // 1) URL always wins (fixes stuck localStorage "ja")
     var param = getParamLang();
     if (param) {
       setStoredLang(param);
       return Promise.resolve(param);
     }
+
     var stored = getStoredLang();
     if (stored) return Promise.resolve(stored);
 
@@ -379,10 +415,26 @@
     resolveLang().then(function (lang) {
       injectToggleStyles();
       ensureLangToggle(lang);
+
+      if (lang === "en") {
+        document.documentElement.lang = "en";
+        document.documentElement.setAttribute("data-toi-lang", "en");
+        window.TOI_I18N_ACTIVE = "en";
+        window.TOI_I18N_STRINGS = null;
+        return;
+      }
+
       var D = dictFor(lang);
-      if (D && lang !== "en") {
-        applyDict(D, lang);
-      } else {
+      if (!D) {
+        // Pack missing → stay English, do NOT fall back to Japanese
+        document.documentElement.setAttribute("data-toi-lang", "en");
+        window.TOI_I18N_ACTIVE = "en";
+        window.TOI_I18N_STRINGS = null;
+        return;
+      }
+
+      var ok = applyDict(D, lang);
+      if (!ok) {
         document.documentElement.setAttribute("data-toi-lang", "en");
         window.TOI_I18N_ACTIVE = "en";
         window.TOI_I18N_STRINGS = null;
@@ -394,7 +446,7 @@
     t: function (path) {
       var D = window.TOI_I18N_STRINGS;
       if (!D || window.TOI_I18N_ACTIVE === "en") return null;
-      var parts = path.split(".");
+      var parts = String(path).split(".");
       var cur = D;
       for (var i = 0; i < parts.length; i++) {
         if (!cur || cur[parts[i]] == null) return null;
@@ -405,6 +457,7 @@
     getLang: function () {
       return window.TOI_I18N_ACTIVE || "en";
     },
+    setLang: goLang,
   };
 
   if (document.readyState === "loading") {
