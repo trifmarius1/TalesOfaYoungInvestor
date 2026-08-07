@@ -11,7 +11,17 @@
 (function () {
   "use strict";
   var STORAGE_KEY = "toi_lang";
+  var STORAGE_VER_KEY = "toi_lang_ver";
+  var STORAGE_VER = "6"; // bump clears stale prefs that forced Japanese for everyone
   var SUPPORTED = { en: true, ja: true, ko: true, es: true };
+
+  // One-time clear of old language prefs (e.g. stuck "ja" from earlier tests)
+  try {
+    if (localStorage.getItem(STORAGE_VER_KEY) !== STORAGE_VER) {
+      localStorage.removeItem(STORAGE_KEY);
+      localStorage.setItem(STORAGE_VER_KEY, STORAGE_VER);
+    }
+  } catch (e) {}
 
   var ES_AMERICAS = {
     AR: 1, BO: 1, CL: 1, CO: 1, CR: 1, CU: 1, DO: 1, EC: 1, SV: 1,
@@ -353,11 +363,11 @@
     try {
       var u = new URL(window.location.href);
       u.searchParams.set("lang", lang);
-      // cache-bust HTML lightly
-      u.searchParams.set("v", "lang4");
+      // force fresh load of English HTML (or translated packs)
+      u.searchParams.set("v", "lang6");
       window.location.replace(u.toString());
     } catch (e) {
-      window.location.href = "?lang=" + lang + "&v=lang4";
+      window.location.href = "?lang=" + encodeURIComponent(lang) + "&v=lang6";
     }
   }
 
@@ -389,21 +399,24 @@
   }
 
   function resolveLang() {
-    // 1) URL always wins (fixes stuck localStorage "ja")
+    // 1) Explicit URL always wins (?lang=en restores original English HTML)
     var param = getParamLang();
     if (param) {
       setStoredLang(param);
       return Promise.resolve(param);
     }
 
+    // 2) User toggle preference (only after STORAGE_VER reset; not ancient stuck "ja")
     var stored = getStoredLang();
     if (stored) return Promise.resolve(stored);
 
+    // 3) Geo-IP, then browser language — default English
     var hints = browserLangHints();
     return detectCountryCode().then(function (cc) {
       if (cc === "JP") return "ja";
       if (cc === "KR") return "ko";
       if (cc && ES_AMERICAS[cc]) return "es";
+      // Browser language only if no country match (expat / preference)
       if (hints.ja) return "ja";
       if (hints.ko) return "ko";
       if (hints.es) return "es";
@@ -411,34 +424,33 @@
     });
   }
 
+  function showEnglish() {
+    // English is the original HTML source — never replace it with another pack
+    document.documentElement.lang = "en";
+    document.documentElement.setAttribute("data-toi-lang", "en");
+    window.TOI_I18N_ACTIVE = "en";
+    window.TOI_I18N_STRINGS = null;
+  }
+
   function boot() {
     resolveLang().then(function (lang) {
       injectToggleStyles();
-      ensureLangToggle(lang);
+      ensureLangToggle(lang || "en");
 
-      if (lang === "en") {
-        document.documentElement.lang = "en";
-        document.documentElement.setAttribute("data-toi-lang", "en");
-        window.TOI_I18N_ACTIVE = "en";
-        window.TOI_I18N_STRINGS = null;
+      // English: keep page exactly as authored in HTML (original English story)
+      if (!lang || lang === "en") {
+        showEnglish();
         return;
       }
 
       var D = dictFor(lang);
       if (!D) {
-        // Pack missing → stay English, do NOT fall back to Japanese
-        document.documentElement.setAttribute("data-toi-lang", "en");
-        window.TOI_I18N_ACTIVE = "en";
-        window.TOI_I18N_STRINGS = null;
+        showEnglish();
         return;
       }
 
       var ok = applyDict(D, lang);
-      if (!ok) {
-        document.documentElement.setAttribute("data-toi-lang", "en");
-        window.TOI_I18N_ACTIVE = "en";
-        window.TOI_I18N_STRINGS = null;
-      }
+      if (!ok) showEnglish();
     });
   }
 

@@ -14,7 +14,7 @@ for f in files:
     t = p.read_text(encoding="utf-8")
     t2 = re.sub(
         r"(js/i18n(?:-ja|-ko|-es|-page)?\.js)(?:\?v=[^\"']*)?",
-        r"\1?v=5",
+        r"\1?v=6",
         t,
     )
     p.write_text(t2, encoding="utf-8")
