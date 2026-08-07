@@ -1,10 +1,25 @@
-# Tales of a Young Investor — crawl rules
-# Public educational site: https://talesofayounginvestor.com
+# Tales of a Young Investor — https://talesofayounginvestor.com
+# Crawl & indexing welcome for public educational pages
 
 User-agent: *
 Allow: /
 
-# Keep tooling / internal docs out of search results (files may still exist on host)
+User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Slurp
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+# Internal tooling / non-content (still may be reachable by direct URL)
 Disallow: /scripts/
 Disallow: /data/backups/
 Disallow: /private/
@@ -20,4 +35,5 @@ Disallow: /*.ps1$
 Disallow: /*.py$
 Disallow: /*.bat$
 
+# XML + HTML sitemaps
 Sitemap: https://talesofayounginvestor.com/sitemap.xml

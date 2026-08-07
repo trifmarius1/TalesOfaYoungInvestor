@@ -7,8 +7,11 @@
   <meta name="description" content="Free financial education for the average retail investor: personal Bitcoin and Ethereum lessons, long-term S&amp;P 500 investing ideas, live prices, white papers, and plain-language market explainers. Educational content — not personalized financial advice." />
   <meta name="keywords" content="financial education, retail investor, crypto investing, Bitcoin, Ethereum, S&amp;P 500, long-term investing, investment basics, cryptocurrency education, what is Bitcoin, index funds education" />
   <meta name="author" content="Tales of a Young Investor" />
-  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="bingbot" content="index, follow" />
   <link rel="canonical" href="https://talesofayounginvestor.com/" />
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="https://talesofayounginvestor.com/sitemap.xml" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/favicon.svg" />
   <meta name="theme-color" content="#0a0f14" />
@@ -19,6 +22,7 @@
   <meta property="og:description" content="Personal lessons on Bitcoin, Ethereum, and long-term S&amp;P 500 investing for average retail investors worldwide. Education only — not financial advice." />
   <meta property="og:url" content="https://talesofayounginvestor.com/" />
   <meta property="og:image" content="https://talesofayounginvestor.com/images/latest-crypto-hub.jpg" />
+  <meta property="og:image:alt" content="Tales of a Young Investor — crypto and financial education" />
   <meta property="og:locale" content="en_US" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Tales of a Young Investor | Financial Education" />
@@ -37,20 +41,40 @@
     "@graph": [
       {
         "@type": "WebSite",
+        "@id": "https://talesofayounginvestor.com/#website",
         "name": "Tales of a Young Investor",
-        "alternateName": "TalesOfaYoungInvestor",
+        "alternateName": ["TalesOfaYoungInvestor", "Tales of a Young Investor education"],
         "url": "https://talesofayounginvestor.com/",
-        "description": "Financial education for average retail investors: Bitcoin, Ethereum, and long-term S&P 500 investing lessons.",
-        "inLanguage": "en"
+        "description": "Free financial education for average retail investors: personal Bitcoin and Ethereum lessons, long-term S&P 500 investing ideas, live prices, and plain-language explainers. Educational content only — not personalized financial advice.",
+        "inLanguage": "en",
+        "publisher": { "@id": "https://talesofayounginvestor.com/#publisher" }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://talesofayounginvestor.com/#publisher",
+        "name": "Tales of a Young Investor",
+        "url": "https://talesofayounginvestor.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://talesofayounginvestor.com/favicon.svg"
+        }
       },
       {
         "@type": "WebPage",
-        "name": "Tales of a Young Investor",
+        "@id": "https://talesofayounginvestor.com/#webpage",
+        "name": "Tales of a Young Investor | Financial Education, Crypto Basics & S&P 500 for Retail Investors",
         "url": "https://talesofayounginvestor.com/",
-        "isPartOf": { "@type": "WebSite", "url": "https://talesofayounginvestor.com/" },
+        "isPartOf": { "@id": "https://talesofayounginvestor.com/#website" },
+        "primaryImageOfPage": {
+          "@type": "ImageObject",
+          "url": "https://talesofayounginvestor.com/images/latest-crypto-hub.jpg"
+        },
+        "description": "Personal lessons on Bitcoin, Ethereum, and long-term S&P 500 investing for average retail investors worldwide.",
+        "inLanguage": "en",
         "about": [
           { "@type": "Thing", "name": "Financial education" },
-          { "@type": "Thing", "name": "Cryptocurrency" },
+          { "@type": "Thing", "name": "Bitcoin" },
+          { "@type": "Thing", "name": "Ethereum" },
           { "@type": "Thing", "name": "S&P 500" },
           { "@type": "Thing", "name": "Retail investing" }
         ],
@@ -58,7 +82,29 @@
           "@type": "Audience",
           "audienceType": "Average retail investors"
         },
-        "disclaimer": "Educational content only. Not financial, investment, tax, or legal advice."
+        "keywords": "financial education, retail investor, Bitcoin, Ethereum, S&P 500, long-term investing"
+      },
+      {
+        "@type": "CreativeWork",
+        "@id": "https://talesofayounginvestor.com/#story",
+        "name": "Tales of a Young Investor",
+        "url": "https://talesofayounginvestor.com/tales-whitepaper.html",
+        "learningResourceType": "Personal narrative / educational essay",
+        "educationalLevel": "Beginner retail investor",
+        "isAccessibleForFree": true,
+        "inLanguage": "en",
+        "about": "Personal experiences with cryptocurrency and traditional markets for educational purposes only"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://talesofayounginvestor.com/"
+          }
+        ]
       }
     ]
   }
@@ -2212,6 +2258,13 @@
     <p>Financial education for the average retail investor worldwide.</p>
     <p>In loving memory of my late and dear father.</p>
     <p><a href="#donations" style="color:var(--gold-soft);">Support with Bitcoin</a> · educational use only</p>
+    <p>
+      <a href="sitemap.html" style="color:var(--gold-soft);">Site map</a>
+      ·
+      <a href="sitemap.xml" style="color:var(--text-muted);">XML sitemap</a>
+      ·
+      <a href="robots.txt" style="color:var(--text-muted);">robots.txt</a>
+    </p>
   </footer>
 
   <!-- Live contact / chat (configure js/contact-config.js) — no WhatsApp -->

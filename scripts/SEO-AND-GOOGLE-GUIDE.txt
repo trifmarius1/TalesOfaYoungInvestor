@@ -1,78 +1,57 @@
-SEO & GOOGLE VISIBILITY GUIDE
+SEO & SEARCH VISIBILITY GUIDE
 Tales of a Young Investor → https://talesofayounginvestor.com
 ============================================================
 
-CAN WE GUARANTEE 2nd OR 3rd PLACE ON GOOGLE?
---------------------------------------------
-NO. Nobody can honestly guarantee positions 2–3 for phrases like:
+CAN WE GUARANTEE FIRST PAGE ON GOOGLE / BING / YAHOO?
+-----------------------------------------------------
+NO. Nobody can honestly force positions 1–10 for competitive phrases like:
   - "financial advice"
   - "what to invest"
-  - "financial investment"
   - "crypto"
-Those terms are dominated by banks, Investopedia, major media, and huge sites
-with years of authority and enormous budgets.
+  - "bitcoin"
 
-What we CAN do:
-  - Make the site technically ready for Google (on-page SEO)
-  - Target more realistic phrases over months/years
-  - Grow slowly with good content and a real .com + HTTPS
+Those are dominated by huge sites with years of authority.
 
-WHEN TO DO SEO WORK
--------------------
-1) You can prepare SEO on the site ANYTIME (already started in code).
-2) Google ranking for YOUR brand and long-tail topics works best AFTER:
-   - You own talesofayounginvestor.com
-   - The site is online with HTTPS (GitHub Pages or similar)
-   - You add the property in Google Search Console
+What we CAN (and did) do technically:
+  - HTTPS live domain
+  - robots.txt allowing Google, Bing, Yahoo (Slurp)
+  - sitemap.xml + HTML sitemap
+  - titles, descriptions, canonicals, Open Graph
+  - rich JSON-LD structured data
+  - IndexNow notifications for Bing-family engines
+  - Brand-ready content so "tales of a young investor" can rank
 
-Recommended order:
-  A. Buy domain talesofayounginvestor.com
-  B. Publish site (GitHub Pages + custom domain)
-  C. Google Search Console + sitemap
-  D. Keep publishing useful educational pages weekly/monthly
-  E. Optional: share links from social profiles (not spam)
+Yahoo Search largely uses Bing's index → Bing Webmaster matters for Yahoo.
 
-REALISTIC KEYWORDS TO AIM FOR (examples)
+
+ALREADY LIVE ON THE SITE
+------------------------
+See also: scripts/SEARCH-ENGINE-SETUP.txt
+Run after updates: powershell -File scripts/notify-search-engines.ps1
+
+
+YOU MUST DO (free — requires your login)
 ----------------------------------------
-Easier / more realistic than "crypto" alone:
-  - "tales of a young investor"
-  - "bitcoin ethereum lessons retail investor"
-  - "S&P 500 long term retail investor education"
-  - "young investor bitcoin story"
-  - "crypto education average investor"
+1) Google Search Console
+   https://search.google.com/search-console
+   Property: https://talesofayounginvestor.com
+   Submit sitemap: https://talesofayounginvestor.com/sitemap.xml
+   Request indexing for the homepage
 
-Hard / unrealistic for a new personal site:
-  - "financial advice" (also regulated-sounding — be careful legally)
-  - "what to invest in"
-  - "best crypto investment"
-  - "crypto" (single word)
+2) Bing Webmaster Tools (helps Bing + Yahoo)
+   https://www.bing.com/webmasters
+   Add site + submit same sitemap
 
-LEGAL NOTE
-----------
-Ranking for "financial advice" while giving personal tips can attract
-regulatory attention in some countries. Keep clear disclaimers:
-educational / personal experience / not advice. Do not present as a
-licensed advisor unless you are one.
 
-WHAT WAS ADDED TO THE SITE FOR SEO
-----------------------------------
-- Better <title> and meta description on the home page
-- Open Graph / Twitter cards (for sharing previews)
-- canonical URL pointing to https://talesofayounginvestor.com/
-- JSON-LD structured data (WebSite / WebPage)
-- sitemap.xml listing main pages
-- robots.txt with Sitemap line
+CHECK INDEXING LATER (days–weeks)
+---------------------------------
+Google: site:talesofayounginvestor.com
+Bing:   site:talesofayounginvestor.com
 
-AFTER DOMAIN IS LIVE — DO THIS IN GOOGLE
-----------------------------------------
-1. Go to https://search.google.com/search-console
-2. Add property: https://talesofayounginvestor.com
-3. Verify ownership (DNS TXT record at your registrar is best)
-4. Submit sitemap: https://talesofayounginvestor.com/sitemap.xml
-5. Request indexing for the homepage
-6. Wait weeks to months; rankings are not instant
 
-HOSTING REMINDER
-----------------
-SEO needs a public URL. Localhost (127.0.0.1) is NOT indexed by Google.
-GitHub Pages + your .com is the path we planned.
+REALISTIC KEYWORDS
+------------------
+- tales of a young investor
+- talesofayounginvestor
+- bitcoin ethereum lessons retail investor
+- S&P 500 long term retail investor education

@@ -1,0 +1,70 @@
+SEARCH ENGINE SETUP — Tales of a Young Investor
+https://talesofayounginvestor.com
+================================================
+
+HONEST LIMIT (read this)
+------------------------
+Technical SEO can make the site *eligible* to be crawled and indexed.
+NOBODY can force "page 1 on Google" for competitive words like "crypto"
+or "financial advice". Rankings take time and depend on Google/Bing.
+
+What usually works first (days–weeks):
+  - brand searches: "tales of a young investor"
+  - exact site name / domain
+
+Competitive money keywords can take months or never rank high on a new site.
+
+
+ALREADY DONE ON THE SITE (technical)
+------------------------------------
+[x] Public HTTPS domain
+[x] robots.txt allows Googlebot, Bingbot, Slurp (Yahoo)
+[x] sitemap.xml + HTML sitemap.html
+[x] Canonical URLs, titles, descriptions, Open Graph
+[x] JSON-LD structured data (WebSite / WebPage / CreativeWork)
+[x] IndexNow key for Bing / Yandex style engines
+[x] Script: scripts/notify-search-engines.ps1
+
+
+YOU MUST DO ONCE (free accounts — only you can log in)
+------------------------------------------------------
+
+A) Google Search Console  (required for Google)
+1. Open https://search.google.com/search-console
+2. Add property → URL prefix → https://talesofayounginvestor.com
+3. Verify ownership:
+   - Recommended: DNS TXT record in Cloudflare DNS, OR
+   - HTML file upload, OR meta tag (send me the meta tag content if you want it inserted)
+4. After verified: Sitemaps → add:
+      https://talesofayounginvestor.com/sitemap.xml
+5. URL Inspection → enter https://talesofayounginvestor.com/ → Request indexing
+6. Optional: request indexing for crypto-latest.html and sp500-latest.html
+
+B) Bing Webmaster Tools  (covers Bing + much of Yahoo search)
+1. Open https://www.bing.com/webmasters
+2. Add site https://talesofayounginvestor.com
+3. Verify (DNS or file)
+4. Submit sitemap: https://talesofayounginvestor.com/sitemap.xml
+5. IndexNow is already prepared on the site; run notify script after big updates:
+      powershell -File D:\YoungInvestor\scripts\notify-search-engines.ps1
+
+
+AFTER DEPLOYS
+-------------
+git push origin master
+powershell -File scripts/notify-search-engines.ps1
+
+
+HOW TO CHECK IF YOU'RE VISIBLE
+------------------------------
+Google:  site:talesofayounginvestor.com
+Bing:    site:talesofayounginvestor.com
+Can take a few days after Search Console / Bing verification.
+
+
+REALISTIC TARGET QUERIES
+------------------------
+- tales of a young investor
+- talesofayounginvestor
+- bitcoin ethereum lessons retail investor
+- S&P 500 long term retail investor education
