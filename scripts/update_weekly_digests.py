@@ -38,6 +38,16 @@ from typing import Any, Callable
 
 ROOT = Path(__file__).resolve().parent.parent
 UA = "TalesOfaYoungInvestorDigest/1.1 (+https://talesofayounginvestor.com; educational)"
+
+# Permanent kill-switch (owner request: no weekly automation)
+_DISABLE_FLAG = Path(__file__).resolve().parent / "WEEKLY_LOOP_DISABLED.flag"
+if _DISABLE_FLAG.is_file():
+    print(
+        "[DISABLED] Weekly digest loop is permanently OFF "
+        f"({_DISABLE_FLAG.name}). Exiting without changes."
+    )
+    raise SystemExit(0)
+
 TIMEOUT = 22
 BACKUP_DIR = ROOT / "data" / "backups"
 
