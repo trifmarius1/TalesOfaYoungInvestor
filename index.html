@@ -1969,10 +1969,10 @@
         line-height: 1.28;
       }
 
-      /* Chapter story body — larger for comfortable reading without zoom */
+      /* Chapter story body — large base for tablets/phones (phones get even larger below) */
       .section p {
-        font-size: 1.22rem;
-        line-height: 1.82;
+        font-size: 1.32rem;
+        line-height: 1.85;
         margin-bottom: 1rem;
       }
 
@@ -2106,10 +2106,10 @@
       }
     }
 
-    /* Phones & narrow tablets (≤768px): single-column reading focus + larger story type */
+    /* Phones & narrow tablets (≤768px): LARGE readable type (Pixel / iPhone / Galaxy) */
     @media (max-width: 768px) {
       body {
-        font-size: 19px;
+        font-size: 21px;
       }
 
       .section,
@@ -2122,15 +2122,20 @@
       }
 
       .price-card {
-        padding: 0.85rem 1rem;
+        padding: 0.9rem 1.05rem;
       }
 
       .price-card .value {
-        font-size: 1.55rem;
+        font-size: 1.7rem;
       }
 
       .price-card .asset {
-        font-size: 0.9rem;
+        font-size: 1rem;
+      }
+
+      .price-card .change,
+      .price-meta {
+        font-size: 0.95rem;
       }
 
       .side-art-mobile {
@@ -2150,33 +2155,44 @@
       }
 
       .side-art-mobile .pic-label-title {
-        font-size: 1.05rem !important;
+        font-size: 1.15rem !important;
       }
 
       .side-art-mobile .pic-label-sub {
-        font-size: 0.9rem !important;
+        font-size: 1rem !important;
       }
 
       .info-hubs {
         grid-template-columns: 1fr;
       }
 
+      .info-hub .hub-copy h2 {
+        font-size: 1.35rem !important;
+      }
+
+      .info-hub .hub-copy p {
+        font-size: 1.1rem !important;
+        line-height: 1.6;
+      }
+
       .section {
-        padding: 1.25rem 1.05rem 1.35rem 1.15rem;
+        padding: 1.35rem 1.1rem 1.5rem 1.2rem;
       }
 
       .section h2 {
-        font-size: 1.75rem;
+        font-size: 1.95rem;
         line-height: 1.28;
       }
 
+      /* Main story — large enough to read without zooming */
       .section p {
-        font-size: 1.28rem;
-        line-height: 1.85;
+        font-size: 1.45rem !important;
+        line-height: 1.9 !important;
+        margin-bottom: 1.15rem;
       }
 
       .section-number {
-        font-size: 0.88rem;
+        font-size: 0.95rem;
       }
 
       .header-inner {
@@ -2184,11 +2200,15 @@
         align-items: stretch;
       }
 
+      .brand-title {
+        font-size: 1.25rem;
+      }
+
       nav {
         overflow-x: auto;
         flex-wrap: nowrap;
-        gap: 0.2rem 0.85rem;
-        padding-bottom: 0.35rem;
+        gap: 0.25rem 0.9rem;
+        padding-bottom: 0.4rem;
         -webkit-overflow-scrolling: touch;
         scrollbar-width: thin;
       }
@@ -2196,29 +2216,30 @@
       nav a {
         white-space: nowrap;
         flex: 0 0 auto;
-        font-size: 1rem;
+        font-size: 1.08rem;
       }
 
       .hero-eyebrow {
-        font-size: 0.8rem;
-        padding: 0.35rem 0.8rem;
+        font-size: 0.88rem;
+        padding: 0.4rem 0.9rem;
       }
 
       .hero h1 {
-        font-size: clamp(2.1rem, 8vw, 2.55rem);
+        font-size: clamp(2.25rem, 8.5vw, 2.75rem);
       }
 
       .hero .dedication {
-        font-size: 1.35rem;
+        font-size: 1.5rem;
+        line-height: 1.45;
       }
 
       .hero .dedication-sub {
-        font-size: 1.18rem;
+        font-size: 1.3rem;
       }
 
       .hero .purpose {
-        font-size: 1.15rem;
-        line-height: 1.72;
+        font-size: 1.28rem;
+        line-height: 1.75;
       }
 
       .divider {
@@ -2227,7 +2248,7 @@
 
       .update-status {
         padding: 0 1rem 0.4rem;
-        font-size: 0.82rem;
+        font-size: 0.95rem;
       }
 
       .chat-fab,
@@ -2236,12 +2257,13 @@
         min-width: 48px;
         bottom: max(1.15rem, env(safe-area-inset-bottom)) !important;
         top: auto !important;
+        font-size: 1rem;
       }
 
       .donations-copy {
         min-height: 48px;
         width: 100%;
-        font-size: 1rem;
+        font-size: 1.1rem;
       }
 
       .donations-address-row {
@@ -2249,27 +2271,59 @@
         align-items: stretch;
       }
 
+      .donations-address {
+        font-size: 1rem !important;
+      }
+
+      .donations h2,
+      .disclaimer h2,
+      .meta-block h2 {
+        font-size: 1.75rem !important;
+      }
+
       .donations-lead,
       .donations-thanks,
       .donations-disclaimer,
-      .disclaimer p {
-        font-size: 1.18rem !important;
-        line-height: 1.8;
+      .disclaimer p,
+      .meta-block p {
+        font-size: 1.32rem !important;
+        line-height: 1.85 !important;
+      }
+
+      .memorial h2 {
+        font-size: 1.8rem;
+      }
+
+      .memorial .love {
+        font-size: 1.35rem;
       }
 
       .memorial blockquote {
-        font-size: 1.32rem;
+        font-size: 1.45rem;
+        line-height: 1.7;
+      }
+
+      .risk-note {
+        font-size: 1.2rem !important;
+      }
+
+      footer {
+        font-size: 1.1rem;
+      }
+
+      footer .footer-title {
+        font-size: 1.4rem;
       }
     }
 
-    /* Compact phones (≤430px): Pixel / iPhone / Galaxy — keep type large for reading */
-    @media (max-width: 430px) {
+    /* Pixel / compact phones (≤480px): still larger story text */
+    @media (max-width: 480px) {
       body {
-        font-size: 18.5px;
+        font-size: 20px;
       }
 
       .brand-title {
-        font-size: 1.12rem;
+        font-size: 1.18rem;
         max-width: none;
       }
 
@@ -2278,24 +2332,29 @@
       }
 
       .hero h1 {
-        font-size: clamp(1.95rem, 8.5vw, 2.25rem);
+        font-size: clamp(2.1rem, 9vw, 2.4rem);
       }
 
       .hero .dedication {
+        font-size: 1.4rem;
+      }
+
+      .hero .dedication-sub {
         font-size: 1.25rem;
       }
 
       .hero .purpose {
-        font-size: 1.12rem;
+        font-size: 1.25rem;
+        line-height: 1.78;
       }
 
       .section h2 {
-        font-size: 1.6rem;
+        font-size: 1.85rem;
       }
 
       .section p {
-        font-size: 1.26rem;
-        line-height: 1.88;
+        font-size: 1.5rem !important;
+        line-height: 1.92 !important;
       }
 
       .live-logos {
@@ -2303,25 +2362,46 @@
       }
 
       .live-logo-mark {
-        width: 44px;
-        height: 44px;
+        width: 46px;
+        height: 46px;
       }
 
       .price-card .value {
-        font-size: 1.45rem;
+        font-size: 1.6rem;
+      }
+
+      .price-card .asset {
+        font-size: 1.02rem;
+      }
+
+      nav a {
+        font-size: 1.05rem;
       }
 
       .chat-fab,
       #chat-fab {
-        font-size: 0.92rem;
-        padding: 0.72rem 1rem;
+        font-size: 0.98rem;
+        padding: 0.75rem 1.05rem;
         top: auto !important;
         bottom: max(1.1rem, env(safe-area-inset-bottom)) !important;
       }
 
+      .donations-lead,
+      .donations-thanks,
+      .donations-disclaimer,
+      .disclaimer p,
+      .meta-block p {
+        font-size: 1.38rem !important;
+        line-height: 1.88 !important;
+      }
+
+      .memorial blockquote {
+        font-size: 1.5rem;
+      }
+
       .donations-qr {
-        width: 140px;
-        height: 140px;
+        width: 148px;
+        height: 148px;
       }
 
       .chart-stats {

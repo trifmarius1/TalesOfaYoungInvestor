@@ -226,17 +226,21 @@
     }
     html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     @media (max-width: 1024px) {
-      body { font-size: 18px; padding: 0.9rem max(0.75rem, env(safe-area-inset-left)) 2rem max(0.75rem, env(safe-area-inset-right)); }
+      body { font-size: 19px; padding: 0.9rem max(0.75rem, env(safe-area-inset-left)) 2rem max(0.75rem, env(safe-area-inset-right)); }
       .paper { padding: 1.5rem 1.15rem 2rem; border-radius: 8px; }
-      .paper-header h1 { font-size: clamp(1.85rem, 6vw, 2.35rem); }
-      .paper p, .paper li { font-size: 1.18rem; line-height: 1.82; }
-      .paper h2 { font-size: 1.45rem; }
+      .paper-header h1 { font-size: clamp(2rem, 6.5vw, 2.45rem); }
+      .paper p, .paper li { font-size: 1.28rem; line-height: 1.85; }
+      .paper h2 { font-size: 1.55rem; }
     }
     @media (max-width: 768px) {
-      body { font-size: 19px; }
-      .paper p, .paper li { font-size: 1.24rem; line-height: 1.88; }
+      body { font-size: 21px; }
+      .paper p, .paper li { font-size: 1.42rem !important; line-height: 1.92 !important; }
+      .paper h2 { font-size: 1.7rem; }
       .toolbar { gap: 0.5rem; }
-      .toolbar .meta { font-size: 0.8rem; line-height: 1.4; }
+      .toolbar .meta { font-size: 0.9rem; line-height: 1.4; }
+    }
+    @media (max-width: 480px) {
+      .paper p, .paper li { font-size: 1.48rem !important; line-height: 1.95 !important; }
     }
   </style>
 </head>
