@@ -1803,186 +1803,203 @@
       line-height: 1.45;
     }
 
+
     /* ========== RESPONSIVE: phones & tablets ==========
-       Desktop / laptop layout (wide screens) stays as designed above.
-       Breakpoints target phones, foldables, iPads, Android tablets. */
+       Desktop/laptop (>=1280px side-art layout) unchanged above.
+       Mobile goals: scroll freely past prices, read story without zoom. */
     html {
       -webkit-text-size-adjust: 100%;
       text-size-adjust: 100%;
     }
 
-    img,
-    video,
-    canvas,
-    svg {
+    img, video, canvas, svg {
       max-width: 100%;
     }
 
     /*
-     * Phones & tablets (below large desktop / side-art width).
-     * Chat stays BOTTOM-RIGHT so it never covers live prices (incl. S&P 500).
-     * Desktop ≥1280px keeps top-right chat as before.
+     * Phones + tablets: DO NOT stick the full header.
+     * Sticky brand+nav only; logos/prices scroll away so story is reachable.
      */
     @media (max-width: 1279px) {
-      body {
-        font-size: 18px;
+      .site-header {
+        position: relative;
+        top: auto;
+        z-index: 50;
       }
 
       .header-inner {
-        padding: 0.65rem max(0.85rem, env(safe-area-inset-right)) 0.55rem max(0.85rem, env(safe-area-inset-left));
-        gap: 0.45rem 0.85rem;
+        position: sticky;
+        top: 0;
+        z-index: 120;
+        background: rgba(8, 14, 20, 0.96);
+        backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--border);
+        padding: 0.55rem max(0.85rem, env(safe-area-inset-right)) 0.5rem max(0.85rem, env(safe-area-inset-left));
+        gap: 0.4rem 0.75rem;
         align-items: flex-start;
       }
 
       .brand-title {
-        font-size: 1.2rem;
+        font-size: 1.05rem;
         line-height: 1.25;
         max-width: min(18rem, 78vw);
       }
 
       .brand-tag {
-        font-size: 0.72rem;
-        letter-spacing: 0.06em;
+        font-size: 0.65rem;
+        letter-spacing: 0.05em;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
       }
 
       nav {
         width: 100%;
-        gap: 0.35rem 0.75rem;
-        padding-bottom: 0.15rem;
+        gap: 0.2rem 0.65rem;
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 0.2rem;
+        scrollbar-width: thin;
       }
 
       nav a {
-        font-size: 0.95rem;
-        padding: 0.32rem 0.2rem;
-        min-height: 2.15rem;
+        font-size: 0.88rem;
+        white-space: nowrap;
+        flex: 0 0 auto;
+        padding: 0.25rem 0.1rem;
+        min-height: 2rem;
         display: inline-flex;
         align-items: center;
       }
 
+      /* Compact logos + prices — 3-up, not full-screen stack */
+      .live-logos {
+        gap: 0.75rem;
+        padding: 0.45rem 0.75rem 0.35rem;
+      }
+
+      .live-logo-mark {
+        width: 36px;
+        height: 36px;
+      }
+
+      .live-logo-mark svg {
+        width: 20px;
+        height: 20px;
+      }
+
+      .live-logo-label {
+        font-size: 0.72rem !important;
+      }
+
       .price-ticker {
-        /* Extra right padding so SPY card never sits under a floating control */
-        padding: 0 max(1.25rem, env(safe-area-inset-right)) 0.65rem max(0.85rem, env(safe-area-inset-left));
+        padding: 0 max(0.75rem, env(safe-area-inset-right)) 0.65rem max(0.75rem, env(safe-area-inset-left));
       }
 
       .price-row {
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 0.55rem;
+        gap: 0.4rem;
       }
 
       .price-card {
-        padding: 0.75rem 0.8rem;
+        padding: 0.5rem 0.45rem;
         min-width: 0;
       }
 
       .price-card .asset {
-        font-size: 0.82rem;
+        font-size: 0.62rem;
+        gap: 0.25rem;
+      }
+
+      .price-card .asset-logo-inline {
+        width: 1rem;
+        height: 1rem;
       }
 
       .price-card .value {
-        font-size: 1.28rem;
+        font-size: 0.95rem;
         word-break: break-word;
+        line-height: 1.2;
       }
 
       .price-card .change,
       .price-meta {
-        font-size: 0.8rem;
+        font-size: 0.65rem;
       }
 
-      .live-logos {
-        gap: 1rem;
-        padding: 0.2rem 0.85rem 0.65rem;
-      }
-
-      .live-logo-mark {
-        width: 48px;
-        height: 48px;
-      }
-
-      .live-logo-mark svg {
-        width: 26px;
-        height: 26px;
-      }
-
-      .live-logo span {
-        font-size: 0.85rem !important;
+      /* Hide long chart hint so cards stay short */
+      .chart-hint {
+        display: none !important;
       }
 
       .hero {
-        padding: 1.75rem max(1rem, env(safe-area-inset-left)) 1.35rem max(1rem, env(safe-area-inset-right));
+        padding: 1.35rem max(1rem, env(safe-area-inset-left)) 1.1rem max(1rem, env(safe-area-inset-right));
       }
 
       .hero h1 {
-        font-size: clamp(2.05rem, 7.8vw, 2.9rem);
+        font-size: clamp(1.75rem, 7vw, 2.35rem);
         line-height: 1.18;
       }
 
+      .hero-eyebrow {
+        font-size: 0.72rem;
+        padding: 0.3rem 0.7rem;
+      }
+
       .hero .dedication {
-        font-size: 1.35rem;
+        font-size: 1.1rem;
       }
 
       .hero .dedication-sub {
-        font-size: 1.15rem;
-        margin-bottom: 1.15rem;
+        font-size: 1rem;
+        margin-bottom: 1rem;
       }
 
       .hero .purpose {
-        font-size: 1.12rem;
-        line-height: 1.7;
-      }
-
-      .hero-eyebrow {
-        font-size: 0.82rem;
+        font-size: 1rem;
+        line-height: 1.65;
       }
 
       .info-hubs {
         padding: 0 max(1rem, env(safe-area-inset-left));
-        margin-bottom: 1.35rem;
-        gap: 0.85rem;
-      }
-
-      .info-hub .hub-copy h2 {
-        font-size: 1.2rem !important;
-      }
-
-      .info-hub .hub-copy p {
-        font-size: 1rem !important;
-        line-height: 1.55;
+        margin-bottom: 1.15rem;
+        gap: 0.75rem;
+        grid-template-columns: 1fr;
       }
 
       main {
-        padding: 0 max(1rem, env(safe-area-inset-left)) 6rem max(1rem, env(safe-area-inset-right));
+        padding: 0 max(1rem, env(safe-area-inset-left)) 5.5rem max(1rem, env(safe-area-inset-right));
       }
 
       .section {
-        padding: 1.35rem 1.15rem 1.45rem 1.25rem;
-        margin-bottom: 1.1rem;
+        padding: 1.15rem 1rem 1.25rem 1.1rem;
+        margin-bottom: 1rem;
         border-radius: 12px;
       }
 
       .section-number {
-        font-size: 0.85rem;
+        font-size: 0.75rem;
       }
 
       .section h2 {
-        font-size: 1.7rem;
-        margin-bottom: 0.85rem;
+        font-size: 1.4rem;
+        margin-bottom: 0.7rem;
         line-height: 1.28;
       }
 
-      /* Chapter story body — large base for tablets/phones (phones get even larger below) */
+      /* Comfortable story size — readable without zoom, not huge */
       .section p {
-        font-size: 1.32rem;
-        line-height: 1.85;
-        margin-bottom: 1rem;
+        font-size: 1.08rem !important;
+        line-height: 1.72 !important;
+        margin-bottom: 0.9rem;
       }
 
-      .section::before {
-        top: 1rem;
-        bottom: 1rem;
-      }
-
-      .meta-block h2 {
-        font-size: 1.55rem;
+      .meta-block h2,
+      .disclaimer h2,
+      .donations h2 {
+        font-size: 1.35rem !important;
       }
 
       .meta-block p,
@@ -1990,67 +2007,79 @@
       .donations-lead,
       .donations-thanks,
       .donations-disclaimer {
-        font-size: 1.12rem !important;
-        line-height: 1.75;
+        font-size: 1.02rem !important;
+        line-height: 1.7 !important;
       }
 
       .memorial {
-        padding: 1.6rem 1.15rem;
+        padding: 1.35rem 1rem;
       }
 
       .memorial h2 {
-        font-size: 1.65rem;
+        font-size: 1.35rem;
       }
 
       .memorial .love {
-        font-size: 1.2rem;
+        font-size: 1.05rem;
       }
 
       .memorial blockquote {
-        font-size: 1.25rem;
-        line-height: 1.65;
-        padding: 0 0.25rem;
+        font-size: 1.1rem;
+        line-height: 1.6;
       }
 
-      /*
-       * Live chat: ALWAYS bottom-right under 1280px.
-       * Prevents overlap with S&P 500 (and other) live price cards in the sticky header.
-       */
+      .risk-note {
+        font-size: 1rem !important;
+      }
+
+      .side-art-mobile {
+        grid-template-columns: 1fr !important;
+        gap: 0.75rem;
+        padding: 0 max(1rem, env(safe-area-inset-left));
+        max-width: none;
+        width: 100%;
+      }
+
+      .side-art-mobile img {
+        max-height: 220px;
+        object-fit: cover;
+        object-position: center top;
+      }
+
+      /* Live chat bottom-right — never covers header prices */
       .chat-fab,
       button.chat-fab,
       #chat-fab {
         top: auto !important;
-        bottom: max(1.1rem, env(safe-area-inset-bottom)) !important;
-        right: max(0.9rem, env(safe-area-inset-right)) !important;
+        bottom: max(1rem, env(safe-area-inset-bottom)) !important;
+        right: max(0.85rem, env(safe-area-inset-right)) !important;
         left: auto !important;
-        padding: 0.78rem 1.1rem;
-        font-size: 0.95rem;
-        max-width: calc(100vw - 1.5rem);
+        padding: 0.7rem 1rem;
+        font-size: 0.9rem;
         z-index: 10050;
+        max-width: calc(100vw - 1.5rem);
       }
 
       .chat-panel,
       #chat-panel {
         top: auto !important;
-        bottom: max(4.85rem, calc(env(safe-area-inset-bottom) + 4rem)) !important;
-        right: max(0.65rem, env(safe-area-inset-right)) !important;
-        left: max(0.65rem, env(safe-area-inset-left)) !important;
+        bottom: max(4.6rem, calc(env(safe-area-inset-bottom) + 3.8rem)) !important;
+        right: max(0.6rem, env(safe-area-inset-right)) !important;
+        left: max(0.6rem, env(safe-area-inset-left)) !important;
         width: auto !important;
-        max-width: none;
-        max-height: min(68vh, 520px);
+        max-height: min(60vh, 480px);
         overflow-y: auto;
         -webkit-overflow-scrolling: touch;
       }
 
-      /* Keep third-party chat bubble lower-right as well (host page containers) */
       #tawkchat-container,
       .tawk-min-container {
         top: auto !important;
-        bottom: 5.5rem !important;
+        bottom: 5.25rem !important;
       }
 
       .chart-modal {
-        padding: 0.5rem;
+        padding: 0.4rem;
         align-items: stretch;
       }
 
@@ -2060,226 +2089,24 @@
         border-radius: 12px;
       }
 
-      .chart-modal-header {
-        padding: 0.9rem 0.9rem 0.6rem;
-        flex-wrap: wrap;
-      }
-
       .chart-modal-header h2 {
-        font-size: 1.35rem;
+        font-size: 1.2rem;
       }
 
       .chart-stats {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        padding: 0.65rem 0.85rem;
+        padding: 0.55rem 0.75rem;
       }
 
       footer {
-        padding: 1.5rem max(1rem, env(safe-area-inset-left)) max(2.25rem, env(safe-area-inset-bottom));
-        font-size: 1rem;
+        padding: 1.35rem max(1rem, env(safe-area-inset-left)) max(2rem, env(safe-area-inset-bottom));
+        font-size: 0.95rem;
       }
 
-      footer .footer-title {
-        font-size: 1.3rem;
-      }
-
-      .donations-address {
-        font-size: 0.9rem;
-        line-height: 1.55;
-      }
-
-      .donations-qr {
-        width: 156px;
-        height: 156px;
-      }
-
-      .donations h2 {
-        font-size: 1.6rem;
-      }
-
-      .disclaimer h2 {
-        font-size: 1.5rem;
-      }
-
-      .risk-note {
-        font-size: 1.05rem !important;
-      }
-    }
-
-    /*
-     * Phones (Pixel 10 / Pro XL, iPhone, Galaxy): EXTRA-LARGE reading type.
-     * Raising root html size so rem-based text scales up hard.
-     * Desktop ≥769px is not affected by this block.
-     */
-    @media (max-width: 768px) {
-      html {
-        font-size: 22px !important;
-      }
-
-      body {
-        font-size: 1.05rem !important;
-        line-height: 1.75;
-      }
-
-      .section,
-      #top {
-        scroll-margin-top: var(--header-offset, 220px);
-      }
-
-      .price-row {
+      .donations-box {
         grid-template-columns: 1fr;
-      }
-
-      .price-card {
-        padding: 0.95rem 1.1rem;
-      }
-
-      .price-card .value {
-        font-size: 1.65rem !important;
-      }
-
-      .price-card .asset {
-        font-size: 1.05rem !important;
-      }
-
-      .price-card .change,
-      .price-meta {
-        font-size: 1rem !important;
-      }
-
-      .side-art-mobile {
-        grid-template-columns: 1fr !important;
-        gap: 0.9rem;
-        padding: 0 max(1rem, env(safe-area-inset-left));
-        max-width: none;
-        width: 100%;
-        margin-left: 0;
-        margin-right: 0;
-      }
-
-      .side-art-mobile img {
-        max-height: 280px;
-        object-fit: cover;
-        object-position: center top;
-      }
-
-      .side-art-mobile .pic-label-title {
-        font-size: 1.2rem !important;
-      }
-
-      .side-art-mobile .pic-label-sub {
-        font-size: 1.05rem !important;
-      }
-
-      .info-hubs {
-        grid-template-columns: 1fr;
-      }
-
-      .info-hub .hub-copy h2 {
-        font-size: 1.45rem !important;
-      }
-
-      .info-hub .hub-copy p {
-        font-size: 1.2rem !important;
-        line-height: 1.65 !important;
-      }
-
-      .section {
-        padding: 1.4rem 1.15rem 1.55rem 1.25rem;
-      }
-
-      .section h2 {
-        font-size: 1.85rem !important;
-        line-height: 1.3 !important;
-      }
-
-      .section-number {
-        font-size: 1rem !important;
-      }
-
-      /* Chapter story — primary reading surface (~36px on Pixel) */
-      main .section p,
-      .section p,
-      article.section p {
-        font-size: 1.65rem !important;
-        line-height: 1.95 !important;
-        margin-bottom: 1.2rem !important;
-        letter-spacing: 0.01em;
-      }
-
-      .header-inner {
-        flex-direction: column;
-        align-items: stretch;
-      }
-
-      .brand-title {
-        font-size: 1.2rem !important;
-      }
-
-      .brand-tag {
-        font-size: 0.8rem !important;
-      }
-
-      nav {
-        overflow-x: auto;
-        flex-wrap: nowrap;
-        gap: 0.3rem 0.95rem;
-        padding-bottom: 0.45rem;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: thin;
-      }
-
-      nav a {
-        white-space: nowrap;
-        flex: 0 0 auto;
-        font-size: 1.1rem !important;
-      }
-
-      .hero-eyebrow {
-        font-size: 0.95rem !important;
-        padding: 0.45rem 0.95rem;
-      }
-
-      .hero h1 {
-        font-size: clamp(2.2rem, 9vw, 2.7rem) !important;
-      }
-
-      .hero .dedication {
-        font-size: 1.55rem !important;
-        line-height: 1.5 !important;
-      }
-
-      .hero .dedication-sub {
-        font-size: 1.4rem !important;
-      }
-
-      .hero .purpose {
-        font-size: 1.4rem !important;
-        line-height: 1.8 !important;
-      }
-
-      .divider {
-        margin: 1.4rem auto;
-      }
-
-      .update-status {
-        padding: 0 1rem 0.45rem;
-        font-size: 1rem !important;
-      }
-
-      .chat-fab,
-      #chat-fab {
-        min-height: 50px;
-        min-width: 50px;
-        bottom: max(1.15rem, env(safe-area-inset-bottom)) !important;
-        top: auto !important;
-        font-size: 1.05rem !important;
-      }
-
-      .donations-copy {
-        min-height: 50px;
-        width: 100%;
-        font-size: 1.15rem !important;
+        justify-items: center;
+        text-align: center;
       }
 
       .donations-address-row {
@@ -2287,208 +2114,77 @@
         align-items: stretch;
       }
 
-      .donations-address {
-        font-size: 1.05rem !important;
-      }
-
-      .donations h2,
-      .disclaimer h2,
-      .meta-block h2,
-      .memorial h2 {
-        font-size: 1.75rem !important;
-      }
-
-      .donations-lead,
-      .donations-thanks,
-      .donations-disclaimer,
-      .donations-disclaimer p,
-      .disclaimer p,
-      .meta-block p,
-      .memorial .love {
-        font-size: 1.5rem !important;
-        line-height: 1.9 !important;
-      }
-
-      .memorial blockquote {
-        font-size: 1.55rem !important;
-        line-height: 1.75 !important;
-      }
-
-      .risk-note {
-        font-size: 1.3rem !important;
-      }
-
-      footer {
-        font-size: 1.15rem !important;
-      }
-
-      footer .footer-title {
-        font-size: 1.45rem !important;
-      }
-
-      .chat-panel,
-      .chat-panel p,
-      .chat-lead,
-      .chat-note {
-        font-size: 1.15rem !important;
-        line-height: 1.65 !important;
-      }
-    }
-
-    /* Pixel 10 / Pro XL class widths — largest story text */
-    @media (max-width: 520px) {
-      html {
-        font-size: 23px !important;
-      }
-
-      body {
-        font-size: 1.08rem !important;
-      }
-
-      .brand-title {
-        font-size: 1.15rem !important;
-        max-width: none;
-      }
-
-      .hero {
-        padding-top: 1.3rem;
-      }
-
-      .hero h1 {
-        font-size: clamp(2.15rem, 9.5vw, 2.55rem) !important;
-      }
-
-      .hero .dedication {
-        font-size: 1.6rem !important;
-      }
-
-      .hero .dedication-sub {
-        font-size: 1.45rem !important;
-      }
-
-      .hero .purpose {
-        font-size: 1.45rem !important;
-        line-height: 1.82 !important;
-      }
-
-      .section h2 {
-        font-size: 1.9rem !important;
-      }
-
-      /* ~38–40px effective story size on typical Pixel CSS width */
-      main .section p,
-      .section p,
-      article.section p {
-        font-size: 1.72rem !important;
-        line-height: 1.98 !important;
-      }
-
-      .live-logos {
-        gap: 0.8rem;
-      }
-
-      .live-logo-mark {
-        width: 48px;
-        height: 48px;
-      }
-
-      .price-card .value {
-        font-size: 1.7rem !important;
-      }
-
-      .price-card .asset {
-        font-size: 1.08rem !important;
-      }
-
-      nav a {
-        font-size: 1.12rem !important;
-      }
-
-      .chat-fab,
-      #chat-fab {
-        font-size: 1.05rem !important;
-        padding: 0.8rem 1.1rem;
-        top: auto !important;
-        bottom: max(1.1rem, env(safe-area-inset-bottom)) !important;
-      }
-
-      .donations-lead,
-      .donations-thanks,
-      .donations-disclaimer,
-      .donations-disclaimer p,
-      .disclaimer p,
-      .meta-block p {
-        font-size: 1.55rem !important;
-        line-height: 1.92 !important;
-      }
-
-      .memorial blockquote {
-        font-size: 1.6rem !important;
+      .donations-copy {
+        min-height: 44px;
+        width: 100%;
       }
 
       .donations-qr {
-        width: 150px;
-        height: 150px;
+        width: 140px;
+        height: 140px;
       }
 
-      .chart-stats {
-        grid-template-columns: 1fr 1fr;
-        gap: 0.5rem;
+      .donations-address {
+        font-size: 0.82rem;
+        word-break: break-all;
+      }
+
+      .section,
+      #top {
+        scroll-margin-top: 5.5rem;
       }
     }
 
-    /* Foldables / very short viewports: keep sticky chrome from eating the screen */
-    @media (max-height: 520px) and (max-width: 1024px) {
-      .live-logos {
-        display: none;
-      }
-
+    /* Very narrow phones: keep prices compact 3-up */
+    @media (max-width: 430px) {
       .price-row {
         grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.35rem;
       }
 
       .price-card .value {
-        font-size: 1rem;
+        font-size: 0.88rem;
       }
 
-      .hero {
-        padding-top: 1rem;
-        padding-bottom: 0.75rem;
+      .price-card .asset-name {
+        font-size: 0.58rem;
+      }
+
+      .live-logos {
+        gap: 0.55rem;
+      }
+
+      .section p {
+        font-size: 1.1rem !important;
+        line-height: 1.74 !important;
+      }
+
+      .section h2 {
+        font-size: 1.35rem;
+      }
+
+      .hero h1 {
+        font-size: clamp(1.65rem, 8vw, 2rem);
       }
     }
 
-    /* Large tablets in landscape: readable columns + large story type, no side-art chrome */
-    @media (min-width: 769px) and (max-width: 1279px) {
-      .price-row {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-
-      .side-art-mobile {
-        grid-template-columns: 1fr 1fr;
-      }
-
+    /* Tablets landscape: two-column hubs ok, prices stay 3-up */
+    @media (min-width: 700px) and (max-width: 1279px) {
       .info-hubs {
         grid-template-columns: 1fr 1fr;
       }
 
+      .side-art-mobile {
+        grid-template-columns: 1fr 1fr !important;
+      }
+
       .section p {
-        font-size: 1.24rem;
-        line-height: 1.82;
-      }
-
-      .section h2 {
-        font-size: 1.75rem;
-      }
-
-      .chat-fab,
-      #chat-fab {
-        top: auto !important;
-        bottom: max(1.1rem, env(safe-area-inset-bottom)) !important;
+        font-size: 1.12rem !important;
+        line-height: 1.75 !important;
       }
     }
 
-    /* Prefer more comfortable reading when user requests larger text */
-    @media (max-width: 1024px) and (prefers-reduced-motion: reduce) {
+    @media (max-width: 1279px) and (prefers-reduced-motion: reduce) {
       .chat-fab {
         animation: none;
       }
@@ -3899,10 +3595,14 @@
     /* ——— Nav scroll: land on the real section, not under the sticky header ——— */
     (function setupNavScroll() {
       const header = document.querySelector(".site-header");
+      const headerInner = document.querySelector(".header-inner");
 
       function headerOffset() {
-        // Extra 12px gap so the chapter title is fully visible below the bar
-        return (header ? header.getBoundingClientRect().height : 280) + 12;
+        // On phones/tablets only brand+nav stick; prices scroll away.
+        // Use the sticky bar height so chapter titles are not hidden.
+        const mobile = window.matchMedia("(max-width: 1279px)").matches;
+        const bar = mobile && headerInner ? headerInner : header;
+        return (bar ? bar.getBoundingClientRect().height : 120) + 12;
       }
 
       function applyHeaderOffsetVar() {
