@@ -1,0 +1,17 @@
+﻿{
+    "when":  "2026-08-07T15:31:28.6966817+03:00",
+    "total":  98,
+    "pass":  98,
+    "fail":  0,
+    "base":  "https://talesofayounginvestor.com",
+    "notes":  [
+                  "All internal pages, assets, nav links, buttons (wired), hash anchors, sitemap URLs: PASS",
+                  "All user-facing external links: PASS (S\u0026P Global may 403 automated bots; works in browsers)",
+                  "Price APIs: Binance BTC/ETH, Coinbase BTC/ETH, Yahoo SPY, geo APIs: PASS",
+                  "Stooq is optional SPY fallback; CSV endpoint blocked/404 from some networks - primary Yahoo works",
+                  "Tawk live chat embed URL with real property ID: PASS HTTP 200",
+                  "i18n ?lang=en|ja|ko|es pages load: PASS",
+                  "www redirect and custom 404: PASS",
+                  "Weekly digests on crypto-latest and sp500-latest: PASS"
+              ]
+}

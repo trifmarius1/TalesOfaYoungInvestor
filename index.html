@@ -36,7 +36,58 @@
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
   <!-- Baseline CSP for static page: no plugins, limited frames/connect, no form posts -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'none'; img-src 'self' data: blob: https://embed.tawk.to https://*.tawk.to; font-src 'self' https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://embed.tawk.to; script-src 'self' 'unsafe-inline' https://embed.tawk.to; connect-src 'self' https://api.binance.com https://api.coinbase.com https://api.exchange.coinbase.com https://query1.finance.yahoo.com https://query2.finance.yahoo.com https://r.jina.ai https://*.tawk.to wss://*.tawk.to https://get.geojs.io https://ipapi.co https://ipwho.is; frame-src https://s.tradingview.com https://www.tradingview.com https://embed.tawk.to https://*.tawk.to; child-src https://s.tradingview.com https://embed.tawk.to; upgrade-insecure-requests" />
+  <!-- CSP: allow Tawk fonts/images/styles so chat icons (send, close) render — not blank squares -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self' https://*.tawk.to; img-src 'self' data: blob: https://*.tawk.to https://cdn.jsdelivr.net https://tawk.link https://s3.amazonaws.com https://*.amazonaws.com; font-src 'self' https://fonts.gstatic.com https://*.tawk.to; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://*.tawk.to https://cdn.jsdelivr.net; script-src 'self' 'unsafe-inline' https://*.tawk.to https://cdn.jsdelivr.net; connect-src 'self' https://api.binance.com https://api.coinbase.com https://api.exchange.coinbase.com https://query1.finance.yahoo.com https://query2.finance.yahoo.com https://r.jina.ai https://*.tawk.to wss://*.tawk.to https://get.geojs.io https://ipapi.co https://ipwho.is; frame-src https://s.tradingview.com https://www.tradingview.com https://*.tawk.to; child-src https://s.tradingview.com https://*.tawk.to; media-src 'self' blob: https://*.tawk.to; upgrade-insecure-requests" />
+  <!-- Kill Tawk "We are Here" bubble flash before any script runs; only body.toi-tawk-open shows chat -->
+  <style id="toi-tawk-no-bubble">
+    /* Always suppress the floating minimized "We are Here" bubble (not the full chat window) */
+    .tawk-min-container,
+    #tawkchat-minified-wrapper,
+    #tawkchat-minified-box,
+    #tawkchat-status-text-container,
+    .tawk-button-circle,
+    div[class*="tawk-min"] {
+      display: none !important;
+      visibility: hidden !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+      width: 0 !important;
+      height: 0 !important;
+      max-width: 0 !important;
+      max-height: 0 !important;
+      overflow: hidden !important;
+      clip: rect(0, 0, 0, 0) !important;
+      position: absolute !important;
+      left: -9999px !important;
+    }
+    /* Entire Tawk UI invisible until visitor clicks Open live chat (body.toi-tawk-open) */
+    body:not(.toi-tawk-open) #tawkchat-container,
+    body:not(.toi-tawk-open) iframe[src*="tawk.to"],
+    body:not(.toi-tawk-open) iframe[src*="embed.tawk"],
+    body:not(.toi-tawk-open) iframe[title*="chat widget" i],
+    body:not(.toi-tawk-open) iframe[title*="tawk" i] {
+      display: none !important;
+      visibility: hidden !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+    body.toi-tawk-open #tawkchat-container {
+      display: block !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+      pointer-events: auto !important;
+      z-index: 10040 !important;
+    }
+    /* Even while chat is open, never show the small floating bubble */
+    body.toi-tawk-open .tawk-min-container,
+    body.toi-tawk-open #tawkchat-minified-wrapper,
+    body.toi-tawk-open #tawkchat-minified-box,
+    body.toi-tawk-open #tawkchat-status-text-container {
+      display: none !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+    }
+  </style>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Source+Sans+3:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
@@ -1710,13 +1761,7 @@
       display: block;
     }
 
-    /* Tawk.to bubble: keep under Live chat (top-right). Host-page containers only. */
-    #tawkchat-container,
-    .tawk-min-container,
-    iframe[title*="chat widget" i],
-    iframe[title*="tawk" i] {
-      z-index: 10040 !important;
-    }
+    /* Tawk bubble hide rules live in <head id="toi-tawk-no-bubble"> so they apply first */
 
     .chat-panel h2 {
       font-family: "Cormorant Garamond", Georgia, serif;
@@ -2077,8 +2122,8 @@
         -webkit-overflow-scrolling: touch;
       }
 
-      #tawkchat-container,
-      .tawk-min-container {
+      /* Position only; bubble stay hidden via desktop rules + hideWidget() */
+      #tawkchat-container {
         top: auto !important;
         bottom: 5.25rem !important;
       }
@@ -2674,7 +2719,6 @@
     <p class="chat-note">
       Setup: create a free account at tawk.to, then put your Property ID and Widget ID in
       <code>js/contact-config.js</code>. Optional email only. No WhatsApp.
-      Personal contact — not financial advice.
     </p>
   </div>
 
@@ -2720,26 +2764,86 @@
         tb.className = "chat-action tawk-btn";
         tb.textContent =
           (window.TOI_i18n && window.TOI_i18n.t("chat.open")) || "Open live chat";
-        tb.addEventListener("click", function () {
-          if (window.Tawk_API && typeof window.Tawk_API.maximize === "function") {
-            window.Tawk_API.maximize();
-            closePanel();
-          } else {
-            alert(
-              (window.TOI_i18n && window.TOI_i18n.t("chat.loading")) ||
-                "Live chat is loading… try again in a second."
-            );
-          }
-        });
-        actions.appendChild(tb);
-        hasAny = true;
 
-        if (!window.__toiTawkLoading) {
-          window.__toiTawkLoading = true;
+        function setTawkVisible(open) {
+          try {
+            document.body.classList.toggle("toi-tawk-open", !!open);
+          } catch (e) {}
+        }
+
+        function hideTawkBubble() {
+          setTawkVisible(false);
+          try {
+            if (window.Tawk_API && typeof window.Tawk_API.hideWidget === "function") {
+              window.Tawk_API.hideWidget();
+            }
+            if (window.Tawk_API && typeof window.Tawk_API.minimize === "function") {
+              // Ensure bubble path is not left open after visitor closes chat
+              if (
+                typeof window.Tawk_API.isChatMaximized === "function" &&
+                window.Tawk_API.isChatMaximized()
+              ) {
+                window.Tawk_API.minimize();
+              }
+            }
+          } catch (e) {}
+        }
+
+        function maximizeTawkChat() {
+          setTawkVisible(true);
+          try {
+            if (typeof window.Tawk_API.showWidget === "function") {
+              window.Tawk_API.showWidget();
+            }
+            if (typeof window.Tawk_API.maximize === "function") {
+              window.Tawk_API.maximize();
+            }
+          } catch (e) {}
+          closePanel();
+        }
+
+        function ensureTawkLoaded(thenOpen) {
+          // Do NOT load Tawk on page view — that is what causes "We are Here" flash.
+          // Load only when visitor clicks Open live chat.
           window.Tawk_API = window.Tawk_API || {};
-          // Place Tawk bubble top-right, just under our fixed "Live chat" button
-          // (must be set before the embed script loads)
-          // Desktop: top-right under Live chat. Mobile/tablet: bottom-right above Live chat FAB.
+
+          if (window.__toiTawkReady && typeof window.Tawk_API.maximize === "function") {
+            if (thenOpen) maximizeTawkChat();
+            return;
+          }
+
+          if (thenOpen) window.__toiTawkWantOpen = true;
+
+          if (window.__toiTawkLoading) return;
+          window.__toiTawkLoading = true;
+
+          window.Tawk_API.onLoad = function () {
+            window.__toiTawkReady = true;
+            // Always hide bubble first (covers load race); open only if user asked
+            try {
+              if (typeof window.Tawk_API.hideWidget === "function") {
+                window.Tawk_API.hideWidget();
+              }
+            } catch (e) {}
+            if (window.__toiTawkWantOpen) {
+              window.__toiTawkWantOpen = false;
+              maximizeTawkChat();
+            } else {
+              hideTawkBubble();
+            }
+          };
+          window.Tawk_API.onChatMaximized = function () {
+            setTawkVisible(true);
+          };
+          window.Tawk_API.onChatMinimized = function () {
+            hideTawkBubble();
+          };
+          window.Tawk_API.onChatHidden = function () {
+            hideTawkBubble();
+          };
+          window.Tawk_API.onChatEnded = function () {
+            hideTawkBubble();
+          };
           window.Tawk_API.customStyle = {
             zIndex: 10040,
             visibility: {
@@ -2763,6 +2867,40 @@
           s1.setAttribute("crossorigin", "*");
           document.body.appendChild(s1);
         }
+
+        tb.addEventListener("click", function () {
+          if (window.__toiTawkReady && window.Tawk_API && typeof window.Tawk_API.maximize === "function") {
+            maximizeTawkChat();
+            return;
+          }
+          tb.disabled = true;
+          var prevLabel = tb.textContent;
+          tb.textContent =
+            (window.TOI_i18n && window.TOI_i18n.t("chat.loading")) ||
+            "Live chat is loading…";
+          ensureTawkLoaded(true);
+          // Re-enable after load path runs (or timeout fallback)
+          var tries = 0;
+          var waitId = setInterval(function () {
+            tries += 1;
+            if (window.__toiTawkReady) {
+              clearInterval(waitId);
+              tb.disabled = false;
+              tb.textContent = prevLabel;
+            } else if (tries > 40) {
+              clearInterval(waitId);
+              tb.disabled = false;
+              tb.textContent = prevLabel;
+              alert(
+                (window.TOI_i18n && window.TOI_i18n.t("chat.loading")) ||
+                  "Live chat is loading… try again in a second."
+              );
+            }
+          }, 250);
+        });
+        actions.appendChild(tb);
+        hasAny = true;
+        // Intentionally no auto-load of embed.tawk.to here — prevents bubble on first paint / refresh
       }
 
       var email = String(cfg.email || "").trim();

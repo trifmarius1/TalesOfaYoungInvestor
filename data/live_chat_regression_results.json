@@ -1,0 +1,985 @@
+{
+  "started": "2026-08-11T08:26:19.821750+00:00",
+  "finished": "2026-08-11T08:26:21.321769+00:00",
+  "elapsed_sec": 1.5,
+  "base": "http://127.0.0.1:8080",
+  "pass": 162,
+  "fail": 0,
+  "warn": 0,
+  "total": 162,
+  "ok": true,
+  "results": [
+    {
+      "name": "Local server reachable",
+      "status": "PASS",
+      "detail": "HTTP 200 on http://127.0.0.1:8080",
+      "category": "infra"
+    },
+    {
+      "name": "HTTP /",
+      "status": "PASS",
+      "detail": "status=200 bytes=156927",
+      "category": "pages"
+    },
+    {
+      "name": "HTTP /index.html",
+      "status": "PASS",
+      "detail": "status=200 bytes=156927",
+      "category": "pages"
+    },
+    {
+      "name": "HTTP /crypto-latest.html",
+      "status": "PASS",
+      "detail": "status=200 bytes=20247",
+      "category": "pages"
+    },
+    {
+      "name": "HTTP /sp500-latest.html",
+      "status": "PASS",
+      "detail": "status=200 bytes=20544",
+      "category": "pages"
+    },
+    {
+      "name": "HTTP /crypto-whitepapers.html",
+      "status": "PASS",
+      "detail": "status=200 bytes=10043",
+      "category": "pages"
+    },
+    {
+      "name": "HTTP /tales-whitepaper.html",
+      "status": "PASS",
+      "detail": "status=200 bytes=16960",
+      "category": "pages"
+    },
+    {
+      "name": "HTTP /wall-street-sp500-history.html",
+      "status": "PASS",
+      "detail": "status=200 bytes=10679",
+      "category": "pages"
+    },
+    {
+      "name": "HTTP /sitemap.html",
+      "status": "PASS",
+      "detail": "status=200 bytes=3575",
+      "category": "pages"
+    },
+    {
+      "name": "HTTP /404.html",
+      "status": "PASS",
+      "detail": "status=200 bytes=3483",
+      "category": "pages"
+    },
+    {
+      "name": "HTTP /robots.txt",
+      "status": "PASS",
+      "detail": "status=200 bytes=799",
+      "category": "pages"
+    },
+    {
+      "name": "HTTP /sitemap.xml",
+      "status": "PASS",
+      "detail": "status=200 bytes=1396",
+      "category": "pages"
+    },
+    {
+      "name": "HTTP /favicon.svg",
+      "status": "PASS",
+      "detail": "status=200 bytes=478",
+      "category": "pages"
+    },
+    {
+      "name": "HTTP /CNAME",
+      "status": "PASS",
+      "detail": "status=200 bytes=25",
+      "category": "pages"
+    },
+    {
+      "name": "HTTP /js/contact-config.js",
+      "status": "PASS",
+      "detail": "status=200 bytes=608",
+      "category": "assets"
+    },
+    {
+      "name": "HTTP /js/i18n.js",
+      "status": "PASS",
+      "detail": "status=200 bytes=16885",
+      "category": "assets"
+    },
+    {
+      "name": "HTTP /js/i18n-ja.js",
+      "status": "PASS",
+      "detail": "status=200 bytes=13722",
+      "category": "assets"
+    },
+    {
+      "name": "HTTP /js/i18n-ko.js",
+      "status": "PASS",
+      "detail": "status=200 bytes=11966",
+      "category": "assets"
+    },
+    {
+      "name": "HTTP /js/i18n-es.js",
+      "status": "PASS",
+      "detail": "status=200 bytes=12036",
+      "category": "assets"
+    },
+    {
+      "name": "HTTP /js/i18n-page.js",
+      "status": "PASS",
+      "detail": "status=200 bytes=3399",
+      "category": "assets"
+    },
+    {
+      "name": "HTTP /js/weekly-digest.js",
+      "status": "PASS",
+      "detail": "status=200 bytes=7966",
+      "category": "assets"
+    },
+    {
+      "name": "HTTP /js/weekly-crypto-data.js",
+      "status": "PASS",
+      "detail": "status=200 bytes=3380",
+      "category": "assets"
+    },
+    {
+      "name": "HTTP /js/weekly-sp500-data.js",
+      "status": "PASS",
+      "detail": "status=200 bytes=3029",
+      "category": "assets"
+    },
+    {
+      "name": "HTTP /data/weekly-crypto.json",
+      "status": "PASS",
+      "detail": "status=200 bytes=3270",
+      "category": "assets"
+    },
+    {
+      "name": "HTTP /data/weekly-sp500.json",
+      "status": "PASS",
+      "detail": "status=200 bytes=2920",
+      "category": "assets"
+    },
+    {
+      "name": "HTTP /images/bitcoin-ethereum-brothers.jpg",
+      "status": "PASS",
+      "detail": "status=200 bytes=234891",
+      "category": "assets"
+    },
+    {
+      "name": "HTTP /images/wall-street-sp500.jpg",
+      "status": "PASS",
+      "detail": "status=200 bytes=405675",
+      "category": "assets"
+    },
+    {
+      "name": "HTTP /images/latest-crypto-hub.jpg",
+      "status": "PASS",
+      "detail": "status=200 bytes=226859",
+      "category": "assets"
+    },
+    {
+      "name": "HTTP /images/latest-sp500-hub.jpg",
+      "status": "PASS",
+      "detail": "status=200 bytes=294862",
+      "category": "assets"
+    },
+    {
+      "name": "HTTP /images/bitcoin-donation-qr.png",
+      "status": "PASS",
+      "detail": "status=200 bytes=565",
+      "category": "assets"
+    },
+    {
+      "name": "DOM id #chat-fab",
+      "status": "PASS",
+      "detail": "present in index.html",
+      "category": "index"
+    },
+    {
+      "name": "DOM id #chat-panel",
+      "status": "PASS",
+      "detail": "present in index.html",
+      "category": "index"
+    },
+    {
+      "name": "DOM id #chat-close",
+      "status": "PASS",
+      "detail": "present in index.html",
+      "category": "index"
+    },
+    {
+      "name": "DOM id #chat-actions",
+      "status": "PASS",
+      "detail": "present in index.html",
+      "category": "index"
+    },
+    {
+      "name": "DOM id #chat-setup-warn",
+      "status": "PASS",
+      "detail": "present in index.html",
+      "category": "index"
+    },
+    {
+      "name": "DOM id #btc-price",
+      "status": "PASS",
+      "detail": "present in index.html",
+      "category": "index"
+    },
+    {
+      "name": "DOM id #eth-price",
+      "status": "PASS",
+      "detail": "present in index.html",
+      "category": "index"
+    },
+    {
+      "name": "DOM id #spy-price",
+      "status": "PASS",
+      "detail": "present in index.html",
+      "category": "index"
+    },
+    {
+      "name": "DOM id #btc-card",
+      "status": "PASS",
+      "detail": "present in index.html",
+      "category": "index"
+    },
+    {
+      "name": "DOM id #eth-card",
+      "status": "PASS",
+      "detail": "present in index.html",
+      "category": "index"
+    },
+    {
+      "name": "DOM id #spy-card",
+      "status": "PASS",
+      "detail": "present in index.html",
+      "category": "index"
+    },
+    {
+      "name": "DOM id #chart-modal",
+      "status": "PASS",
+      "detail": "present in index.html",
+      "category": "index"
+    },
+    {
+      "name": "DOM id #historyChart",
+      "status": "PASS",
+      "detail": "present in index.html",
+      "category": "index"
+    },
+    {
+      "name": "DOM id #chart-replay",
+      "status": "PASS",
+      "detail": "present in index.html",
+      "category": "index"
+    },
+    {
+      "name": "DOM id #btc-copy-btn",
+      "status": "PASS",
+      "detail": "present in index.html",
+      "category": "index"
+    },
+    {
+      "name": "DOM id #price-status",
+      "status": "PASS",
+      "detail": "present in index.html",
+      "category": "index"
+    },
+    {
+      "name": "Required snippet: setupContactChat",
+      "status": "PASS",
+      "detail": "found",
+      "category": "index"
+    },
+    {
+      "name": "Required snippet: TOI_CONTACT",
+      "status": "PASS",
+      "detail": "found",
+      "category": "index"
+    },
+    {
+      "name": "Required snippet: safeJsonParse",
+      "status": "PASS",
+      "detail": "found",
+      "category": "index"
+    },
+    {
+      "name": "Required snippet: ALLOWED_OPEN_URLS",
+      "status": "PASS",
+      "detail": "found",
+      "category": "index"
+    },
+    {
+      "name": "Required snippet: fetchWithTimeout",
+      "status": "PASS",
+      "detail": "found",
+      "category": "index"
+    },
+    {
+      "name": "Required snippet: TradingView",
+      "status": "PASS",
+      "detail": "found",
+      "category": "index"
+    },
+    {
+      "name": "Required snippet: api.binance.com",
+      "status": "PASS",
+      "detail": "found",
+      "category": "index"
+    },
+    {
+      "name": "Required snippet: api.coinbase.com",
+      "status": "PASS",
+      "detail": "found",
+      "category": "index"
+    },
+    {
+      "name": "Required snippet: query1.finance.yahoo.com",
+      "status": "PASS",
+      "detail": "found",
+      "category": "index"
+    },
+    {
+      "name": "Required snippet: Bitcoin",
+      "status": "PASS",
+      "detail": "found",
+      "category": "index"
+    },
+    {
+      "name": "Required snippet: Ethereum",
+      "status": "PASS",
+      "detail": "found",
+      "category": "index"
+    },
+    {
+      "name": "Required snippet: Live chat",
+      "status": "PASS",
+      "detail": "found",
+      "category": "index"
+    },
+    {
+      "name": "Required snippet: Open live chat",
+      "status": "PASS",
+      "detail": "found",
+      "category": "index"
+    },
+    {
+      "name": "Required snippet: toi-tawk-no-bubble",
+      "status": "PASS",
+      "detail": "found",
+      "category": "index"
+    },
+    {
+      "name": "Required snippet: toi-tawk-open",
+      "status": "PASS",
+      "detail": "found",
+      "category": "index"
+    },
+    {
+      "name": "Required snippet: ensureTawkLoaded",
+      "status": "PASS",
+      "detail": "found",
+      "category": "index"
+    },
+    {
+      "name": "Required snippet: maximizeTawkChat",
+      "status": "PASS",
+      "detail": "found",
+      "category": "index"
+    },
+    {
+      "name": "Required snippet: hideTawkBubble",
+      "status": "PASS",
+      "detail": "found",
+      "category": "index"
+    },
+    {
+      "name": "Forbidden leftover: chat-composer",
+      "status": "PASS",
+      "detail": "absent",
+      "category": "chat"
+    },
+    {
+      "name": "Forbidden leftover: chat-send-btn",
+      "status": "PASS",
+      "detail": "absent",
+      "category": "chat"
+    },
+    {
+      "name": "Forbidden leftover: chat-message-input",
+      "status": "PASS",
+      "detail": "absent",
+      "category": "chat"
+    },
+    {
+      "name": "Forbidden leftover: tawk-chat-close",
+      "status": "PASS",
+      "detail": "absent",
+      "category": "chat"
+    },
+    {
+      "name": "Forbidden leftover: paper-plane",
+      "status": "PASS",
+      "detail": "absent",
+      "category": "chat"
+    },
+    {
+      "name": "Forbidden leftover: chat-send-hint",
+      "status": "PASS",
+      "detail": "absent",
+      "category": "chat"
+    },
+    {
+      "name": "No hardcoded Tawk embed script tag",
+      "status": "PASS",
+      "detail": "only dynamic s1.src assignment",
+      "category": "chat"
+    },
+    {
+      "name": "UI control: nav element",
+      "status": "PASS",
+      "detail": "present",
+      "category": "features"
+    },
+    {
+      "name": "UI control: chart close control",
+      "status": "PASS",
+      "detail": "present",
+      "category": "features"
+    },
+    {
+      "name": "UI control: price cards",
+      "status": "PASS",
+      "detail": "present",
+      "category": "features"
+    },
+    {
+      "name": "UI control: side art links",
+      "status": "PASS",
+      "detail": "present",
+      "category": "features"
+    },
+    {
+      "name": "Tawk load path exists",
+      "status": "PASS",
+      "detail": "ensureTawkLoaded + embed URL",
+      "category": "chat"
+    },
+    {
+      "name": "No auto ensureTawkLoaded()",
+      "status": "PASS",
+      "detail": "only click-driven open",
+      "category": "chat"
+    },
+    {
+      "name": "Anti-bubble CSS in head",
+      "status": "PASS",
+      "detail": "early hide rules present",
+      "category": "chat"
+    },
+    {
+      "name": "Feature hook: chart open buttons",
+      "status": "PASS",
+      "detail": "signals present",
+      "category": "features"
+    },
+    {
+      "name": "Feature hook: donation copy",
+      "status": "PASS",
+      "detail": "signals present",
+      "category": "features"
+    },
+    {
+      "name": "Feature hook: live price cells",
+      "status": "PASS",
+      "detail": "signals present",
+      "category": "features"
+    },
+    {
+      "name": "contact-config no secrets",
+      "status": "PASS",
+      "detail": "no password/secret keywords",
+      "category": "chat"
+    },
+    {
+      "name": "contact-config Tawk IDs",
+      "status": "PASS",
+      "detail": "property=6a74c52e\u2026 widget=default",
+      "category": "chat"
+    },
+    {
+      "name": "contact-config freeze",
+      "status": "PASS",
+      "detail": "TOI_CONTACT frozen",
+      "category": "chat"
+    },
+    {
+      "name": "Subpage content /crypto-latest.html",
+      "status": "PASS",
+      "detail": "needles ok: ['weekly', 'crypto', 'i18n']",
+      "category": "pages"
+    },
+    {
+      "name": "Subpage no chat-composer /crypto-latest.html",
+      "status": "PASS",
+      "detail": "clean",
+      "category": "pages"
+    },
+    {
+      "name": "Subpage content /sp500-latest.html",
+      "status": "PASS",
+      "detail": "needles ok: ['weekly', 'spy', 'i18n']",
+      "category": "pages"
+    },
+    {
+      "name": "Subpage no chat-composer /sp500-latest.html",
+      "status": "PASS",
+      "detail": "clean",
+      "category": "pages"
+    },
+    {
+      "name": "Subpage content /tales-whitepaper.html",
+      "status": "PASS",
+      "detail": "needles ok: ['whitepaper', 'i18n']",
+      "category": "pages"
+    },
+    {
+      "name": "Subpage no chat-composer /tales-whitepaper.html",
+      "status": "PASS",
+      "detail": "clean",
+      "category": "pages"
+    },
+    {
+      "name": "Subpage content /crypto-whitepapers.html",
+      "status": "PASS",
+      "detail": "needles ok: ['bitcoin', 'ethereum']",
+      "category": "pages"
+    },
+    {
+      "name": "Subpage no chat-composer /crypto-whitepapers.html",
+      "status": "PASS",
+      "detail": "clean",
+      "category": "pages"
+    },
+    {
+      "name": "Subpage content /wall-street-sp500-history.html",
+      "status": "PASS",
+      "detail": "needles ok: ['S&amp;P', 'Wall Street', 'SPY']",
+      "category": "pages"
+    },
+    {
+      "name": "Subpage no chat-composer /wall-street-sp500-history.html",
+      "status": "PASS",
+      "detail": "clean",
+      "category": "pages"
+    },
+    {
+      "name": "Internal link /crypto-latest.html",
+      "status": "PASS",
+      "detail": "on disk + from /index.html",
+      "category": "links"
+    },
+    {
+      "name": "Internal link /crypto-whitepapers.html",
+      "status": "PASS",
+      "detail": "on disk + from /index.html",
+      "category": "links"
+    },
+    {
+      "name": "Internal link /favicon.svg",
+      "status": "PASS",
+      "detail": "on disk + from /index.html",
+      "category": "links"
+    },
+    {
+      "name": "Internal link /images/bitcoin-donation-qr.png",
+      "status": "PASS",
+      "detail": "on disk + from /index.html",
+      "category": "links"
+    },
+    {
+      "name": "Internal link /images/bitcoin-ethereum-brothers.jpg",
+      "status": "PASS",
+      "detail": "on disk + from /index.html",
+      "category": "links"
+    },
+    {
+      "name": "Internal link /images/latest-crypto-hub.jpg",
+      "status": "PASS",
+      "detail": "on disk + from /index.html",
+      "category": "links"
+    },
+    {
+      "name": "Internal link /images/latest-sp500-hub.jpg",
+      "status": "PASS",
+      "detail": "on disk + from /index.html",
+      "category": "links"
+    },
+    {
+      "name": "Internal link /images/wall-street-sp500.jpg",
+      "status": "PASS",
+      "detail": "on disk + from /index.html",
+      "category": "links"
+    },
+    {
+      "name": "Internal link /js/contact-config.js",
+      "status": "PASS",
+      "detail": "on disk + from /index.html",
+      "category": "links"
+    },
+    {
+      "name": "Internal link /js/i18n-es.js",
+      "status": "PASS",
+      "detail": "on disk + from /index.html",
+      "category": "links"
+    },
+    {
+      "name": "Internal link /js/i18n-ja.js",
+      "status": "PASS",
+      "detail": "on disk + from /index.html",
+      "category": "links"
+    },
+    {
+      "name": "Internal link /js/i18n-ko.js",
+      "status": "PASS",
+      "detail": "on disk + from /index.html",
+      "category": "links"
+    },
+    {
+      "name": "Internal link /js/i18n.js",
+      "status": "PASS",
+      "detail": "on disk + from /index.html",
+      "category": "links"
+    },
+    {
+      "name": "Internal link /robots.txt",
+      "status": "PASS",
+      "detail": "on disk + from /index.html",
+      "category": "links"
+    },
+    {
+      "name": "Internal link /sitemap.html",
+      "status": "PASS",
+      "detail": "on disk + from /index.html",
+      "category": "links"
+    },
+    {
+      "name": "Internal link /sitemap.xml",
+      "status": "PASS",
+      "detail": "on disk + from /index.html",
+      "category": "links"
+    },
+    {
+      "name": "Internal link /sp500-latest.html",
+      "status": "PASS",
+      "detail": "on disk + from /index.html",
+      "category": "links"
+    },
+    {
+      "name": "Internal link /tales-whitepaper.html",
+      "status": "PASS",
+      "detail": "on disk + from /index.html",
+      "category": "links"
+    },
+    {
+      "name": "Internal link /wall-street-sp500-history.html",
+      "status": "PASS",
+      "detail": "on disk + from /index.html",
+      "category": "links"
+    },
+    {
+      "name": "Internal link /index.html",
+      "status": "PASS",
+      "detail": "on disk + from /crypto-latest.html",
+      "category": "links"
+    },
+    {
+      "name": "Internal link /js/i18n-page.js",
+      "status": "PASS",
+      "detail": "on disk + from /crypto-latest.html",
+      "category": "links"
+    },
+    {
+      "name": "Internal link /js/weekly-crypto-data.js",
+      "status": "PASS",
+      "detail": "on disk + from /crypto-latest.html",
+      "category": "links"
+    },
+    {
+      "name": "Internal link /js/weekly-digest.js",
+      "status": "PASS",
+      "detail": "on disk + from /crypto-latest.html",
+      "category": "links"
+    },
+    {
+      "name": "Internal link /js/weekly-sp500-data.js",
+      "status": "PASS",
+      "detail": "on disk + from /sp500-latest.html",
+      "category": "links"
+    },
+    {
+      "name": "Internal link /",
+      "status": "PASS",
+      "detail": "on disk + from /sitemap.html",
+      "category": "links"
+    },
+    {
+      "name": "JS brace balance contact-config.js",
+      "status": "PASS",
+      "detail": "balanced {}",
+      "category": "js"
+    },
+    {
+      "name": "JS brace balance i18n-es.js",
+      "status": "PASS",
+      "detail": "balanced {}",
+      "category": "js"
+    },
+    {
+      "name": "JS brace balance i18n-ja.js",
+      "status": "PASS",
+      "detail": "balanced {}",
+      "category": "js"
+    },
+    {
+      "name": "JS brace balance i18n-ko.js",
+      "status": "PASS",
+      "detail": "balanced {}",
+      "category": "js"
+    },
+    {
+      "name": "JS brace balance i18n-page-ja.js",
+      "status": "PASS",
+      "detail": "balanced {}",
+      "category": "js"
+    },
+    {
+      "name": "JS brace balance i18n-page.js",
+      "status": "PASS",
+      "detail": "balanced {}",
+      "category": "js"
+    },
+    {
+      "name": "JS brace balance i18n.js",
+      "status": "PASS",
+      "detail": "balanced {}",
+      "category": "js"
+    },
+    {
+      "name": "JS brace balance weekly-crypto-data.js",
+      "status": "PASS",
+      "detail": "balanced {}",
+      "category": "js"
+    },
+    {
+      "name": "JS brace balance weekly-digest.js",
+      "status": "PASS",
+      "detail": "balanced {}",
+      "category": "js"
+    },
+    {
+      "name": "JS brace balance weekly-sp500-data.js",
+      "status": "PASS",
+      "detail": "balanced {}",
+      "category": "js"
+    },
+    {
+      "name": "node --check contact-config.js",
+      "status": "PASS",
+      "detail": "syntax OK",
+      "category": "js"
+    },
+    {
+      "name": "node --check i18n-es.js",
+      "status": "PASS",
+      "detail": "syntax OK",
+      "category": "js"
+    },
+    {
+      "name": "node --check i18n-ja.js",
+      "status": "PASS",
+      "detail": "syntax OK",
+      "category": "js"
+    },
+    {
+      "name": "node --check i18n-ko.js",
+      "status": "PASS",
+      "detail": "syntax OK",
+      "category": "js"
+    },
+    {
+      "name": "node --check i18n-page-ja.js",
+      "status": "PASS",
+      "detail": "syntax OK",
+      "category": "js"
+    },
+    {
+      "name": "node --check i18n-page.js",
+      "status": "PASS",
+      "detail": "syntax OK",
+      "category": "js"
+    },
+    {
+      "name": "node --check i18n.js",
+      "status": "PASS",
+      "detail": "syntax OK",
+      "category": "js"
+    },
+    {
+      "name": "node --check weekly-crypto-data.js",
+      "status": "PASS",
+      "detail": "syntax OK",
+      "category": "js"
+    },
+    {
+      "name": "node --check weekly-digest.js",
+      "status": "PASS",
+      "detail": "syntax OK",
+      "category": "js"
+    },
+    {
+      "name": "node --check weekly-sp500-data.js",
+      "status": "PASS",
+      "detail": "syntax OK",
+      "category": "js"
+    },
+    {
+      "name": "i18n global i18n-ja.js",
+      "status": "PASS",
+      "detail": "TOI_I18N_JA",
+      "category": "i18n"
+    },
+    {
+      "name": "i18n contamination i18n-ja.js",
+      "status": "PASS",
+      "detail": "no wrong JA global",
+      "category": "i18n"
+    },
+    {
+      "name": "i18n chat.open i18n-ja.js",
+      "status": "PASS",
+      "detail": "chat.open present",
+      "category": "i18n"
+    },
+    {
+      "name": "i18n chat lead restored i18n-ja.js",
+      "status": "PASS",
+      "detail": "no paper-plane copy",
+      "category": "i18n"
+    },
+    {
+      "name": "i18n global i18n-ko.js",
+      "status": "PASS",
+      "detail": "TOI_I18N_KO",
+      "category": "i18n"
+    },
+    {
+      "name": "i18n contamination i18n-ko.js",
+      "status": "PASS",
+      "detail": "no wrong JA global",
+      "category": "i18n"
+    },
+    {
+      "name": "i18n chat.open i18n-ko.js",
+      "status": "PASS",
+      "detail": "chat.open present",
+      "category": "i18n"
+    },
+    {
+      "name": "i18n chat lead restored i18n-ko.js",
+      "status": "PASS",
+      "detail": "no paper-plane copy",
+      "category": "i18n"
+    },
+    {
+      "name": "i18n global i18n-es.js",
+      "status": "PASS",
+      "detail": "TOI_I18N_ES",
+      "category": "i18n"
+    },
+    {
+      "name": "i18n contamination i18n-es.js",
+      "status": "PASS",
+      "detail": "no wrong JA global",
+      "category": "i18n"
+    },
+    {
+      "name": "i18n chat.open i18n-es.js",
+      "status": "PASS",
+      "detail": "chat.open present",
+      "category": "i18n"
+    },
+    {
+      "name": "i18n chat lead restored i18n-es.js",
+      "status": "PASS",
+      "detail": "no paper-plane copy",
+      "category": "i18n"
+    },
+    {
+      "name": "CSP meta present",
+      "status": "PASS",
+      "detail": "len=982",
+      "category": "security"
+    },
+    {
+      "name": "CSP allows api.binance.com",
+      "status": "PASS",
+      "detail": "present",
+      "category": "security"
+    },
+    {
+      "name": "CSP allows api.coinbase.com",
+      "status": "PASS",
+      "detail": "present",
+      "category": "security"
+    },
+    {
+      "name": "CSP allows query1.finance.yahoo.com",
+      "status": "PASS",
+      "detail": "present",
+      "category": "security"
+    },
+    {
+      "name": "CSP allows *.tawk.to",
+      "status": "PASS",
+      "detail": "present",
+      "category": "security"
+    },
+    {
+      "name": "CSP allows s.tradingview.com",
+      "status": "PASS",
+      "detail": "present",
+      "category": "security"
+    },
+    {
+      "name": "CSP allows fonts.googleapis.com",
+      "status": "PASS",
+      "detail": "present",
+      "category": "security"
+    },
+    {
+      "name": "_headers Tawk CSP",
+      "status": "PASS",
+      "detail": "tawk present in _headers",
+      "category": "security"
+    },
+    {
+      "name": "External API api.binance.com",
+      "status": "PASS",
+      "detail": "status=200 sample_bytes=500",
+      "category": "external"
+    },
+    {
+      "name": "External API api.coinbase.com",
+      "status": "PASS",
+      "detail": "status=200 sample_bytes=61",
+      "category": "external"
+    },
+    {
+      "name": "verify_english_source.py",
+      "status": "PASS",
+      "detail": "OK Chapter 1 title EN | OK Chapter 1 body EN | OK Chapter 4 HODL EN | OK Financial Disclaimer EN | OK no full Japanese chapter title as source | OK brand title EN in HTML",
+      "category": "i18n"
+    }
+  ]
+}

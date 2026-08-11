@@ -1,55 +1,55 @@
 {
   "version": 1,
   "topic": "sp500",
-  "weekOf": "2026-08-03",
-  "updatedAt": "2026-08-07T12:23:34Z",
+  "weekOf": "2026-08-10",
+  "updatedAt": "2026-08-10T06:00:02Z",
   "title": "Weekly S&P 500 digest",
-  "summary": "Automated weekly digest for week of 2026-08-03. SPY (S&P 500 ETF proxy) $768.56 (day change ≈ +3.62%, Yahoo (query1)). SPY tracks the S&P 500 large-cap U.S. equity index for many retail investors. Headlines from: Yahoo Markets, CNBC Top News, CNBC Finance, MarketWatch Top, MarketWatch Markets, Investing.com Stocks. Use the live SPY quote/chart on the site for the latest level.",
+  "summary": "Automated weekly digest for week of 2026-08-10. SPY (S&P 500 ETF proxy) $773.26 (day change ≈ +3.51%, Yahoo (query1)). SPY tracks the S&P 500 large-cap U.S. equity index for many retail investors. Headlines from: Yahoo Markets, CNBC Top News, CNBC Finance, MarketWatch Top, MarketWatch Markets, Investing.com Stocks. Use the live SPY quote/chart on the site for the latest level.",
   "technical": [
-    "SPY last print $768.56 via Yahoo (query1) — liquid ETF linked to the S&P 500.",
+    "SPY last print $773.26 via Yahoo (query1) — liquid ETF linked to the S&P 500.",
     "Technicals often watched: trend vs major averages, breadth, sector leadership, volatility.",
     "Cap-weighted index: mega-cap names can dominate short-term S&P 500 / SPY moves."
   ],
   "financial": [
-    "Session snapshot day move for SPY ≈ +3.62% vs prior close at capture.",
+    "Session snapshot day move for SPY ≈ +3.51% vs prior close at capture.",
     "Drivers in headlines often include earnings, rates, inflation, and geopolitical risk.",
     "Educational only — equities can fall as well as rise; not personalized advice."
   ],
   "headlines": [
     {
-      "title": "BAM (BAM) Q2 2026 Earnings Call Transcript",
+      "title": "1 Million Reasons to Buy SoFi Stock Now",
       "source": "Yahoo Markets",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/bam-bam-q2-2026-earnings-002719826.html",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/1-million-reasons-buy-sofi-193002673.html",
       "date": ""
     },
     {
-      "title": "A10 Networks, Inc. Q2 2026 Earnings Call Summary",
+      "title": "Jim Cramer Weighs In on Space Equities: Rocket Lab (RKLB) vs. Voyager Technologies (VOYG)",
       "source": "Yahoo Markets",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/a10-networks-inc-q2-2026-014357622.html",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/jim-cramer-weighs-space-equities-195141942.html",
       "date": ""
     },
     {
-      "title": "Kyndryl Holdings, Inc. Q1 2027 Earnings Call Summary",
+      "title": "What JEPQ Actually Paid the Last Time the Nasdaq Fell 10%: a Stress Test for Its 10% Yield",
       "source": "Yahoo Markets",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/kyndryl-holdings-inc-q1-2027-014529608.html",
+      "url": "https://finance.yahoo.com/markets/options/articles/jepq-actually-paid-last-time-183454837.html",
       "date": ""
     },
     {
-      "title": "Sarepta Therapeutics, Inc. Q2 2026 Earnings Call Summary",
+      "title": "Toast CEO Aman Narang Sells 138,000 Shares for $4.9 Million Amid Stock's 24% Dip",
       "source": "Yahoo Markets",
-      "url": "https://finance.yahoo.com/healthcare/articles/sarepta-therapeutics-inc-q2-2026-014538379.html",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/toast-ceo-aman-narang-sells-183822147.html",
       "date": ""
     },
     {
-      "title": "KORU Medical Systems, Inc. Q2 2026 Earnings Call Summary",
+      "title": "Matador Resources Q2 Earnings Call Highlights",
       "source": "Yahoo Markets",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/koru-medical-systems-inc-q2-015701160.html",
+      "url": "https://finance.yahoo.com/energy/articles/matador-resources-q2-earnings-call-190348594.html",
       "date": ""
     },
     {
-      "title": "BorgWarner Inc. Q2 2026 Earnings Call Summary",
+      "title": "Motorola Solutions Q2 Earnings Call Highlights",
       "source": "Yahoo Markets",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/borgwarner-inc-q2-2026-earnings-015736128.html",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/motorola-solutions-q2-earnings-call-190348952.html",
       "date": ""
     }
   ],

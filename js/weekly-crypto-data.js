@@ -2,57 +2,57 @@
 window.TOI_WEEKLY_CRYPTO = {
   "version": 1,
   "topic": "crypto",
-  "weekOf": "2026-08-03",
-  "updatedAt": "2026-08-07T12:23:34Z",
+  "weekOf": "2026-08-10",
+  "updatedAt": "2026-08-10T06:00:02Z",
   "title": "Weekly Bitcoin & Ethereum digest",
-  "summary": "Automated weekly digest for week of 2026-08-03. Reference prices at script run: Bitcoin $65,105 (+0.87% 24h, Binance), Ethereum $1,929 (+1.24% 24h, Binance). BTC was slightly higher; ETH was slightly higher. Headlines from: CoinDesk, CoinTelegraph, Yahoo Crypto, Decrypt, Bitcoin Magazine. Prefer live site price boxes for the absolute latest print.",
+  "summary": "Automated weekly digest for week of 2026-08-10. Reference prices at script run: Bitcoin $65,147 (+0.53% 24h, Binance), Ethereum $1,924 (+0.48% 24h, Binance). BTC was slightly higher; ETH was slightly higher. Headlines from: CoinDesk, CoinTelegraph, Yahoo Crypto, Decrypt, Bitcoin Magazine. Prefer live site price boxes for the absolute latest print.",
   "technical": [
-    "Bitcoin (PoW / digital settlement narrative) $65,105; 24h range $64,166–$65,281 (Binance).",
-    "Ethereum (PoS / smart contracts) $1,929; 24h range $1,892–$1,938 (Binance).",
-    "ETH/BTC ratio ≈ 0.029632 at capture — relative ETH vs BTC snapshot.",
+    "Bitcoin (PoW / digital settlement narrative) $65,147; 24h range $64,792–$65,474 (Binance).",
+    "Ethereum (PoS / smart contracts) $1,924; 24h range $1,906–$1,938 (Binance).",
+    "ETH/BTC ratio ≈ 0.029527 at capture — relative ETH vs BTC snapshot.",
     "Network fees, L2 usage, and ETF-flow stories appear when covered by the headline feeds."
   ],
   "financial": [
-    "24h turnover snapshot: BTC quote vol ≈ $672,936,517, ETH ≈ $384,102,010 (exchange-specific, not global).",
+    "24h turnover snapshot: BTC quote vol ≈ $526,965,664, ETH ≈ $231,133,928 (exchange-specific, not global).",
     "Crypto prices often react to macro (rates, USD, risk appetite) and large-cap ETF / flow news.",
     "Educational only — cryptocurrencies are volatile; this is not a buy/sell recommendation."
   ],
   "headlines": [
     {
-      "title": "After a Clarity Act funeral, the crypto world would keep turning",
+      "title": "Bitcoin tops $65,000 with US inflation data due this week",
       "source": "CoinDesk",
-      "url": "https://www.coindesk.com/news-analysis/2026/08/06/after-a-clarity-act-funeral-the-crypto-world-would-keep-turning",
-      "date": "2026-08-07"
+      "url": "https://www.coindesk.com/markets/2026/08/10/bitcoin-tops-usd65-000-with-us-inflation-data-due-this-week",
+      "date": "2026-08-10"
     },
     {
-      "title": "Why Bitcoin's BIP-110 refuses to die despite near-zero miner support",
+      "title": "XRP is getting left behind in the crypto bounce even as ETFs keep attracting investor money",
       "source": "CoinDesk",
-      "url": "https://www.coindesk.com/tech/2026/08/06/why-bitcoin-s-bip-110-refuses-to-die-despite-near-zero-miner-support",
-      "date": "2026-08-07"
+      "url": "https://www.coindesk.com/markets/2026/08/10/xrp-is-getting-left-behind-in-the-crypto-bounce-even-as-etfs-keep-attracting-investor-money",
+      "date": "2026-08-10"
     },
     {
-      "title": "Bitcoin’s volatility has nearly disappeared. The risk hasn’t.",
+      "title": "Is Clarity's delay a blessing in disguise?: State of Crypto",
       "source": "CoinDesk",
-      "url": "https://www.coindesk.com/daybook-us/2026/08/07/bitcoin-s-volatility-has-nearly-disappeared-the-risk-hasn-t",
-      "date": "2026-08-07"
+      "url": "https://www.coindesk.com/policy/2026/08/09/is-clarity-s-delay-a-blessing-in-disguise-state-of-crypto",
+      "date": "2026-08-09"
     },
     {
-      "title": "Bitcoin hovers below $65,000 as Middle East tensions escalate further",
+      "title": "Bitcoin investors pour $853 million into spot ETFs. BlackRock’s IBIT claims the bulk",
       "source": "CoinDesk",
-      "url": "https://www.coindesk.com/markets/2026/08/07/cmt",
-      "date": "2026-08-07"
+      "url": "https://www.coindesk.com/markets/2026/08/09/bitcoin-investors-pour-usd853-million-into-spot-etfs-blackrock-s-ibit-claims-the-bulk",
+      "date": "2026-08-09"
     },
     {
-      "title": "Coldcard fallout shows up onchain as 210,000 bitcoin leaves old wallets",
+      "title": "Crypto is going through a massive dot-com style shakeout as over 100 projects fold in 2026",
       "source": "CoinDesk",
-      "url": "https://www.coindesk.com/markets/2026/08/07/coldcard-fallout-shows-up-onchain-as-210-000-bitcoin-leaves-old-wallets",
-      "date": "2026-08-07"
+      "url": "https://www.coindesk.com/business/2026/08/09/crypto-is-going-through-a-massive-dot-com-style-shakeout-as-over-100-projects-fold-in-2026",
+      "date": "2026-08-09"
     },
     {
-      "title": "Crypto market maker Wintermute lands SEC approval to trade equities and ETF blocks",
+      "title": "Controversial Bitcoin fork BIP-110 mines two blocks, then stops",
       "source": "CoinDesk",
-      "url": "https://www.coindesk.com/business/2026/08/07/wintermute-gains-u-s-broker-dealer-status-in-wall-street-push",
-      "date": "2026-08-07"
+      "url": "https://www.coindesk.com/tech/2026/08/09/controversial-bitcoin-fork-bip-110-mines-two-blocks-then-stops",
+      "date": "2026-08-09"
     }
   ],
   "disclaimer": "Educational weekly summary generated automatically from public market APIs and RSS feeds (with backup sources). Not financial advice. Snapshot at script run time."

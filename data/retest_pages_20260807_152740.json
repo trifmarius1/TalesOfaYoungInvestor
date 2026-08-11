@@ -1,0 +1,206 @@
+﻿[
+    {
+        "url":  "https://talesofayounginvestor.com/",
+        "status":  200,
+        "len":  148809,
+        "ok":  true
+    },
+    {
+        "url":  "https://talesofayounginvestor.com/index.html",
+        "status":  200,
+        "len":  148809,
+        "ok":  true
+    },
+    {
+        "url":  "https://talesofayounginvestor.com/crypto-latest.html",
+        "status":  200,
+        "len":  19717,
+        "ok":  true
+    },
+    {
+        "url":  "https://talesofayounginvestor.com/crypto-whitepapers.html",
+        "status":  200,
+        "len":  9737,
+        "ok":  true
+    },
+    {
+        "url":  "https://talesofayounginvestor.com/sp500-latest.html",
+        "status":  200,
+        "len":  19867,
+        "ok":  true
+    },
+    {
+        "url":  "https://talesofayounginvestor.com/wall-street-sp500-history.html",
+        "status":  200,
+        "len":  10385,
+        "ok":  true
+    },
+    {
+        "url":  "https://talesofayounginvestor.com/tales-whitepaper.html",
+        "status":  200,
+        "len":  16564,
+        "ok":  true
+    },
+    {
+        "url":  "https://talesofayounginvestor.com/sitemap.html",
+        "status":  200,
+        "len":  3565,
+        "ok":  true
+    },
+    {
+        "url":  "https://talesofayounginvestor.com/sitemap.xml",
+        "status":  200,
+        "len":  1396,
+        "ok":  true
+    },
+    {
+        "url":  "https://talesofayounginvestor.com/robots.txt",
+        "status":  200,
+        "len":  797,
+        "ok":  true
+    },
+    {
+        "url":  "https://talesofayounginvestor.com/404.html",
+        "status":  200,
+        "len":  3386,
+        "ok":  true
+    },
+    {
+        "url":  "https://talesofayounginvestor.com/favicon.svg",
+        "status":  200,
+        "len":  472,
+        "ok":  true
+    },
+    {
+        "url":  "https://talesofayounginvestor.com/CNAME",
+        "status":  200,
+        "len":  25,
+        "ok":  true
+    },
+    {
+        "url":  "https://talesofayounginvestor.com/BingSiteAuth.xml",
+        "status":  200,
+        "len":  85,
+        "ok":  true
+    },
+    {
+        "url":  "https://talesofayounginvestor.com/googlef02b07880a0c815d.html",
+        "status":  200,
+        "len":  53,
+        "ok":  true
+    },
+    {
+        "url":  "https://talesofayounginvestor.com/ef9d2c823e31996dee57607d1be55f30.txt",
+        "status":  200,
+        "len":  33,
+        "ok":  true
+    },
+    {
+        "url":  "https://talesofayounginvestor.com/js/i18n.js",
+        "status":  200,
+        "len":  16857,
+        "ok":  true
+    },
+    {
+        "url":  "https://talesofayounginvestor.com/js/i18n-ja.js",
+        "status":  200,
+        "len":  6537,
+        "ok":  true
+    },
+    {
+        "url":  "https://talesofayounginvestor.com/js/i18n-ko.js",
+        "status":  200,
+        "len":  6402,
+        "ok":  true
+    },
+    {
+        "url":  "https://talesofayounginvestor.com/js/i18n-es.js",
+        "status":  200,
+        "len":  11808,
+        "ok":  true
+    },
+    {
+        "url":  "https://talesofayounginvestor.com/js/i18n-page.js",
+        "status":  200,
+        "len":  2990,
+        "ok":  true
+    },
+    {
+        "url":  "https://talesofayounginvestor.com/js/i18n-page-ja.js",
+        "status":  200,
+        "len":  2484,
+        "ok":  true
+    },
+    {
+        "url":  "https://talesofayounginvestor.com/js/contact-config.js",
+        "status":  200,
+        "len":  604,
+        "ok":  true
+    },
+    {
+        "url":  "https://talesofayounginvestor.com/js/weekly-digest.js",
+        "status":  200,
+        "len":  7956,
+        "ok":  true
+    },
+    {
+        "url":  "https://talesofayounginvestor.com/js/weekly-crypto-data.js",
+        "status":  200,
+        "len":  3165,
+        "ok":  true
+    },
+    {
+        "url":  "https://talesofayounginvestor.com/js/weekly-sp500-data.js",
+        "status":  200,
+        "len":  2858,
+        "ok":  true
+    },
+    {
+        "url":  "https://talesofayounginvestor.com/data/weekly-crypto.json",
+        "status":  200,
+        "len":  3058,
+        "ok":  true
+    },
+    {
+        "url":  "https://talesofayounginvestor.com/data/weekly-sp500.json",
+        "status":  200,
+        "len":  2752,
+        "ok":  true
+    },
+    {
+        "url":  "https://talesofayounginvestor.com/images/bitcoin-donation-qr.png",
+        "status":  200,
+        "len":  565,
+        "ok":  true
+    },
+    {
+        "url":  "https://talesofayounginvestor.com/images/bitcoin-donation-wallet.jpg",
+        "status":  200,
+        "len":  21836,
+        "ok":  true
+    },
+    {
+        "url":  "https://talesofayounginvestor.com/images/bitcoin-ethereum-brothers.jpg",
+        "status":  200,
+        "len":  234891,
+        "ok":  true
+    },
+    {
+        "url":  "https://talesofayounginvestor.com/images/latest-crypto-hub.jpg",
+        "status":  200,
+        "len":  226859,
+        "ok":  true
+    },
+    {
+        "url":  "https://talesofayounginvestor.com/images/latest-sp500-hub.jpg",
+        "status":  200,
+        "len":  294862,
+        "ok":  true
+    },
+    {
+        "url":  "https://talesofayounginvestor.com/images/wall-street-sp500.jpg",
+        "status":  200,
+        "len":  405675,
+        "ok":  true
+    }
+]

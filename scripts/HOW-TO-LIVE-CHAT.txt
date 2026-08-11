@@ -7,17 +7,20 @@ WHY NOT BUILT-IN CHAT ONLY?
 The website is static HTML (no chat server). A free service like Tawk.to
 delivers messages to you on your phone in real time.
 
+
 SETUP (about 10 minutes)
 ------------------------
 1. Create a free account: https://www.tawk.to
-2. In Tawk admin: Channels → Chat Widget
-3. Copy:
-   - Property ID
-   - Widget ID
+2. In Tawk admin: Channels → Chat Widget (or Administration → Chat Widget)
+3. Copy from the embed snippet:
+     https://embed.tawk.to/PROPERTY_ID/WIDGET_ID
+   Current site values (already in the project):
+     Property ID: 6a74c52efb89481d4434e928
+     Widget ID:   default
 4. Edit the file:  js\contact-config.js
    Example:
-     tawkPropertyId: "64f0yourPropertyId",
-     tawkWidgetId: "1hyourWidgetId",
+     tawkPropertyId: "6a74c52efb89481d4434e928",
+     tawkWidgetId: "default",
 5. Save the file.
 6. Refresh the website (Ctrl+F5) while start-site.bat is running.
 7. On Android:
@@ -26,11 +29,73 @@ SETUP (about 10 minutes)
    - Enable notifications
    - Optional: long-press app → Add to Home screen (shortcut)
 
+Do NOT paste the full Tawk <script> block into index.html.
+The site loads Tawk itself from the two IDs in contact-config.js.
+
+
 HOW VISITORS CHAT
 -----------------
-- They open your site and click "Live chat"
-- Or use the Tawk widget bubble if shown
-- You reply from the tawk.to app on your phone
+- They open your site and click "Live chat" (gold button)
+- Then "Open live chat" (opens the real Tawk support window)
+- They type and send inside the Tawk window; close with Tawk's own controls
+- You reply from the tawk.to app on your phone (or dashboard.tawk.to)
+
+
+WHAT THE WEBSITE DOES (CURRENT BEHAVIOR — DETAILED)
+---------------------------------------------------
+A. Only ONE button on the page for chat
+   - Visitors see only the site's gold "Live chat" button.
+   - The default Tawk floating bubble ("We are Here") is NOT shown.
+   - After closing chat, the bubble stays hidden (does not come back).
+
+B. No flash of "We are Here" on first visit or refresh
+   - Tawk's embed script does NOT load when the page opens.
+   - It loads only after the visitor clicks "Open live chat".
+   - Early CSS in index.html (<style id="toi-tawk-no-bubble">) also hides
+     any Tawk bubble/minified UI until body has class "toi-tawk-open".
+   - That class is added only when chat is maximized; removed on minimize/hide.
+
+C. Simple chat panel (restored)
+   - Click Live chat → small panel with lead text + "Open live chat".
+   - No custom message box / paper-plane Send button on the host page.
+   - No extra gold × over the Tawk window (Tawk provides its own close).
+   - Optional email button only if you set email in contact-config.js.
+
+D. Files involved
+   - index.html
+       · Live chat FAB + panel markup
+       · Anti-bubble CSS in <head>
+       · setupContactChat() JS: ensureTawkLoaded / maximizeTawkChat / hideTawkBubble
+   - js/contact-config.js
+       · Public tawkPropertyId + tawkWidgetId only (never a password)
+   - _headers
+       · Hosting CSP allows Tawk scripts/fonts/images/websockets when deployed
+   - scripts/HOW-TO-LIVE-CHAT.txt
+       · This document
+   - scripts/run_live_chat_regression.py
+       · Automated regression suite (pages, assets, chat isolation, links, JS, i18n, CSP)
+   - scripts/generate_live_chat_regression_pdf.py
+       · Builds the PDF report from the JSON results
+   - data/live_chat_regression_results.json
+       · Last machine-readable test results
+   - Live_Chat_Regression_Test_Report.pdf
+       · Human-readable local report of the regression run
+
+
+OPTIONAL: SIMPLER TAWK TOOLBAR
+-----------------------------
+If emoji / file buttons look wrong or you want a cleaner Tawk widget:
+
+1. Log in: https://dashboard.tawk.to
+2. Administration → Chat Widget → Widget Behavior (or Feature settings)
+3. Enable:
+   - Disable emoji selection
+   - Disable file upload
+4. Optional: Disable chat rating
+5. Save
+
+Appearance (colors/shape): Administration → Chat Widget → Widget Appearance
+
 
 OPTIONAL EMAIL
 --------------
@@ -38,10 +103,12 @@ In contact-config.js you may set:
   email: "you@example.com"
 This is NOT live chat; it opens the visitor's email app.
 
+
 PUBLIC SITE LATER
 -----------------
 When you host the site on the internet (not only localhost), the same
 Tawk chat works for visitors worldwide. Keep answering from the phone app.
+
 
 CHANGE THE NAME VISITORS SEE (not MariusT login)
 ------------------------------------------------
@@ -63,8 +130,154 @@ Option B — use an Alias (recommended for privacy)
 
 Official guide: https://help.tawk.to/article/creating-and-managing-aliases
 
+
+REGRESSION TESTING (after chat changes)
+---------------------------------------
+Purpose: prove Live chat edits did not break the rest of the site.
+
+1. Run the local site:
+     start-site.bat
+   Open: http://127.0.0.1:8080/
+
+2. Run the suite:
+     python scripts/run_live_chat_regression.py
+
+3. Results:
+     data/live_chat_regression_results.json
+   Expected healthy run: PASS=162 FAIL=0 WARN=0 (or higher PASS if suite grows)
+
+4. PDF report (human readable):
+     python scripts/generate_live_chat_regression_pdf.py
+   Output:
+     Live_Chat_Regression_Test_Report.pdf   (project root)
+
+What the suite checks (summary):
+  - All main pages and critical assets HTTP 200
+  - Price cards, chart modal, donation controls still present
+  - Chat: Open live chat path exists; no composer leftovers; no auto Tawk load
+  - Internal links resolve
+  - JS syntax (node --check)
+  - i18n packs + English source
+  - CSP allows markets + Tawk + TradingView
+  - Optional live Binance/Coinbase reachability
+
+
 SECURITY
 --------
 - Only public widget IDs / optional email in contact-config.js
 - Never put passwords in that file
 - Do not give personalized financial advice in chat
+- Change the Tawk password if it was ever shared outside a private channel
+
+
+================================================================================
+SOURCE TREE: PUSH ALL LOCAL CHANGES TO GITHUB (STEP BY STEP)
+================================================================================
+Repository remote (this project):
+  https://github.com/trifmarius1/TalesOfaYoungInvestor.git
+Branch: master
+
+You can put local work on GitHub with SourceTree. Staging alone only prepares
+files; GitHub updates after Commit + Push.
+
+STEP 1 — Open the repo in SourceTree
+------------------------------------
+1. Open the SourceTree app.
+2. If the repo is already listed: double-click "TalesOfaYoungInvestor"
+   (or the name you gave this folder).
+3. If not listed: File → Add / Create → Add Working Copy
+   → browse to folder:  D:\YoungInvestor
+   → Add.
+
+STEP 2 — Refresh and review file list
+-------------------------------------
+1. Click the "File Status" (or "Working Copy") view.
+2. You should see modified files (yellow/orange) and untracked files (blue/?).
+3. Typical files from this Live chat work:
+     index.html
+     _headers
+     scripts/HOW-TO-LIVE-CHAT.txt
+     scripts/run_live_chat_regression.py
+     scripts/generate_live_chat_regression_pdf.py
+     data/live_chat_regression_results.json
+     Live_Chat_Regression_Test_Report.pdf
+   Also may appear if you updated digests:
+     data/weekly-crypto.json
+     data/weekly-sp500.json
+     js/weekly-crypto-data.js
+     js/weekly-sp500-data.js
+4. Optional: older full_site_* JSON retest dumps under data\ — include only
+   if you want them on GitHub; they are not required for Live chat.
+
+STEP 3 — Stage the files you want on GitHub
+-------------------------------------------
+1. In the "Unstaged files" list, select the files to publish.
+   - Recommended: select all Live chat + site files listed above.
+   - Tip: Ctrl+click to multi-select, or Stage All if everything listed is wanted.
+2. Click "Stage Selected" (or drag files to "Staged files").
+3. Confirm they appear under "Staged files".
+   Staging does NOT upload yet — it only marks files for the next commit.
+
+STEP 4 — Commit (save a snapshot on your PC)
+--------------------------------------------
+1. At the bottom, find the commit message box.
+2. Write a short clear message, for example:
+
+     Live chat: hide We are Here bubble, lazy-load Tawk, regression suite
+
+3. Click "Commit".
+4. Your branch now has a new local commit (still not on GitHub until Push).
+
+STEP 5 — Push to GitHub
+-----------------------
+1. Click "Push" in the top toolbar.
+2. Confirm remote: origin
+3. Confirm branch: master → master (or main if that is your remote default).
+4. Click OK / Push.
+5. If asked to log in: use your GitHub credentials or browser auth token.
+6. When finished, the branch should show it is in sync with origin/master.
+
+STEP 6 — Verify on GitHub website
+---------------------------------
+1. Open: https://github.com/trifmarius1/TalesOfaYoungInvestor
+2. Refresh the page.
+3. Confirm latest commit message and changed files appear.
+4. If the live public site deploys from this repo (GitHub Pages / Cloudflare /
+   etc.), wait a minute and hard-refresh the public URL (Ctrl+F5).
+
+IF PUSH IS REJECTED (someone else pushed first)
+-----------------------------------------------
+1. Click "Pull" (or Pull with Rebase if that is your usual style).
+2. Resolve any conflicts if SourceTree reports them.
+3. Commit the merge if needed.
+4. Push again.
+
+IF YOU ONLY STAGED BUT DID NOT COMMIT
+-------------------------------------
+Staged files stay on your machine only. GitHub will not change until you
+Commit, then Push.
+
+IF YOU COMMITTED BUT DID NOT PUSH
+---------------------------------
+The commit exists only locally. Use Push so origin/GitHub receives it.
+
+QUICK CHECKLIST
+---------------
+[ ] SourceTree open on D:\YoungInvestor
+[ ] Reviewed File Status
+[ ] Staged wanted files
+[ ] Wrote commit message
+[ ] Clicked Commit
+[ ] Clicked Push to origin/master
+[ ] Checked github.com repo page
+
+
+LOCAL TEST BEFORE / AFTER PUSH
+------------------------------
+start-site.bat
+http://127.0.0.1:8080/index.html
+Ctrl+F5
+- Only "Live chat" visible (no "We are Here" flash)
+- Live chat → Open live chat → Tawk window opens
+- Price cards and chapter links still work
+)

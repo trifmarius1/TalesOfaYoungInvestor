@@ -1,0 +1,961 @@
+﻿[
+    {
+        "Id":  "P-1",
+        "Area":  "Pages/Assets",
+        "Name":  "/",
+        "Pass":  true,
+        "Detail":  "HTTP 200 bytes=149153"
+    },
+    {
+        "Id":  "P-2",
+        "Area":  "Pages/Assets",
+        "Name":  "/index.html",
+        "Pass":  true,
+        "Detail":  "HTTP 200 bytes=149153"
+    },
+    {
+        "Id":  "P-3",
+        "Area":  "Pages/Assets",
+        "Name":  "/crypto-latest.html",
+        "Pass":  true,
+        "Detail":  "HTTP 200 bytes=19785"
+    },
+    {
+        "Id":  "P-4",
+        "Area":  "Pages/Assets",
+        "Name":  "/sp500-latest.html",
+        "Pass":  true,
+        "Detail":  "HTTP 200 bytes=19908"
+    },
+    {
+        "Id":  "P-5",
+        "Area":  "Pages/Assets",
+        "Name":  "/tales-whitepaper.html",
+        "Pass":  true,
+        "Detail":  "HTTP 200 bytes=16609"
+    },
+    {
+        "Id":  "P-6",
+        "Area":  "Pages/Assets",
+        "Name":  "/crypto-whitepapers.html",
+        "Pass":  true,
+        "Detail":  "HTTP 200 bytes=9755"
+    },
+    {
+        "Id":  "P-7",
+        "Area":  "Pages/Assets",
+        "Name":  "/wall-street-sp500-history.html",
+        "Pass":  true,
+        "Detail":  "HTTP 200 bytes=10416"
+    },
+    {
+        "Id":  "P-8",
+        "Area":  "Pages/Assets",
+        "Name":  "/sitemap.html",
+        "Pass":  true,
+        "Detail":  "HTTP 200 bytes=3575"
+    },
+    {
+        "Id":  "P-9",
+        "Area":  "Pages/Assets",
+        "Name":  "/sitemap.xml",
+        "Pass":  true,
+        "Detail":  "HTTP 200 bytes=1396"
+    },
+    {
+        "Id":  "P-10",
+        "Area":  "Pages/Assets",
+        "Name":  "/robots.txt",
+        "Pass":  true,
+        "Detail":  "HTTP 200 bytes=799"
+    },
+    {
+        "Id":  "P-11",
+        "Area":  "Pages/Assets",
+        "Name":  "/favicon.svg",
+        "Pass":  true,
+        "Detail":  "HTTP 200 bytes=472"
+    },
+    {
+        "Id":  "P-12",
+        "Area":  "Pages/Assets",
+        "Name":  "/404.html",
+        "Pass":  true,
+        "Detail":  "HTTP 200 bytes=3386"
+    },
+    {
+        "Id":  "P-13",
+        "Area":  "Pages/Assets",
+        "Name":  "/js/contact-config.js",
+        "Pass":  true,
+        "Detail":  "HTTP 200 bytes=608"
+    },
+    {
+        "Id":  "P-14",
+        "Area":  "Pages/Assets",
+        "Name":  "/js/weekly-digest.js",
+        "Pass":  true,
+        "Detail":  "HTTP 200 bytes=7966"
+    },
+    {
+        "Id":  "P-15",
+        "Area":  "Pages/Assets",
+        "Name":  "/js/weekly-crypto-data.js",
+        "Pass":  true,
+        "Detail":  "HTTP 200 bytes=3185"
+    },
+    {
+        "Id":  "P-16",
+        "Area":  "Pages/Assets",
+        "Name":  "/js/weekly-sp500-data.js",
+        "Pass":  true,
+        "Detail":  "HTTP 200 bytes=2868"
+    },
+    {
+        "Id":  "P-17",
+        "Area":  "Pages/Assets",
+        "Name":  "/js/i18n.js",
+        "Pass":  true,
+        "Detail":  "HTTP 200 bytes=16885"
+    },
+    {
+        "Id":  "P-18",
+        "Area":  "Pages/Assets",
+        "Name":  "/js/i18n-ja.js",
+        "Pass":  true,
+        "Detail":  "HTTP 200 bytes=13722"
+    },
+    {
+        "Id":  "P-19",
+        "Area":  "Pages/Assets",
+        "Name":  "/js/i18n-ko.js",
+        "Pass":  true,
+        "Detail":  "HTTP 200 bytes=11966"
+    },
+    {
+        "Id":  "P-20",
+        "Area":  "Pages/Assets",
+        "Name":  "/js/i18n-es.js",
+        "Pass":  true,
+        "Detail":  "HTTP 200 bytes=12036"
+    },
+    {
+        "Id":  "P-21",
+        "Area":  "Pages/Assets",
+        "Name":  "/js/i18n-page.js",
+        "Pass":  true,
+        "Detail":  "HTTP 200 bytes=3399"
+    },
+    {
+        "Id":  "P-22",
+        "Area":  "Pages/Assets",
+        "Name":  "/data/weekly-crypto.json",
+        "Pass":  true,
+        "Detail":  "HTTP 200 bytes=3076"
+    },
+    {
+        "Id":  "P-23",
+        "Area":  "Pages/Assets",
+        "Name":  "/data/weekly-sp500.json",
+        "Pass":  true,
+        "Detail":  "HTTP 200 bytes=2760"
+    },
+    {
+        "Id":  "P-24",
+        "Area":  "Pages/Assets",
+        "Name":  "/images/latest-crypto-hub.jpg",
+        "Pass":  true,
+        "Detail":  "HTTP 200 bytes=226859"
+    },
+    {
+        "Id":  "P-25",
+        "Area":  "Pages/Assets",
+        "Name":  "/images/latest-sp500-hub.jpg",
+        "Pass":  true,
+        "Detail":  "HTTP 200 bytes=294862"
+    },
+    {
+        "Id":  "P-26",
+        "Area":  "Pages/Assets",
+        "Name":  "/images/bitcoin-ethereum-brothers.jpg",
+        "Pass":  true,
+        "Detail":  "HTTP 200 bytes=234891"
+    },
+    {
+        "Id":  "P-27",
+        "Area":  "Pages/Assets",
+        "Name":  "/images/wall-street-sp500.jpg",
+        "Pass":  true,
+        "Detail":  "HTTP 200 bytes=405675"
+    },
+    {
+        "Id":  "P-28",
+        "Area":  "Pages/Assets",
+        "Name":  "/images/bitcoin-donation-qr.png",
+        "Pass":  true,
+        "Detail":  "HTTP 200 bytes=565"
+    },
+    {
+        "Id":  "P-29",
+        "Area":  "Pages/Assets",
+        "Name":  "/images/bitcoin-donation-wallet.jpg",
+        "Pass":  true,
+        "Detail":  "HTTP 200 bytes=21836"
+    },
+    {
+        "Id":  "P-30",
+        "Area":  "Pages/Assets",
+        "Name":  "/googlef02b07880a0c815d.html",
+        "Pass":  true,
+        "Detail":  "HTTP 200 bytes=53"
+    },
+    {
+        "Id":  "P-31",
+        "Area":  "Pages/Assets",
+        "Name":  "/BingSiteAuth.xml",
+        "Pass":  true,
+        "Detail":  "HTTP 200 bytes=85"
+    },
+    {
+        "Id":  "P-32",
+        "Area":  "Pages/Assets",
+        "Name":  "/CNAME",
+        "Pass":  true,
+        "Detail":  "HTTP 200 bytes=25"
+    },
+    {
+        "Id":  "M-01",
+        "Area":  "Homepage UI",
+        "Name":  "Title",
+        "Pass":  true,
+        "Detail":  "present"
+    },
+    {
+        "Id":  "M-02",
+        "Area":  "Homepage UI",
+        "Name":  "Nav Beginning",
+        "Pass":  true,
+        "Detail":  "present"
+    },
+    {
+        "Id":  "M-03",
+        "Area":  "Homepage UI",
+        "Name":  "Nav Lessons",
+        "Pass":  true,
+        "Detail":  "present"
+    },
+    {
+        "Id":  "M-04",
+        "Area":  "Homepage UI",
+        "Name":  "Nav Exit",
+        "Pass":  true,
+        "Detail":  "present"
+    },
+    {
+        "Id":  "M-05",
+        "Area":  "Homepage UI",
+        "Name":  "Nav Crypto",
+        "Pass":  true,
+        "Detail":  "present"
+    },
+    {
+        "Id":  "M-06",
+        "Area":  "Homepage UI",
+        "Name":  "Nav Traditional Finance",
+        "Pass":  true,
+        "Detail":  "present"
+    },
+    {
+        "Id":  "M-07",
+        "Area":  "Homepage UI",
+        "Name":  "Nav Takeaways",
+        "Pass":  true,
+        "Detail":  "present"
+    },
+    {
+        "Id":  "M-08",
+        "Area":  "Homepage UI",
+        "Name":  "Nav Memory",
+        "Pass":  true,
+        "Detail":  "present"
+    },
+    {
+        "Id":  "M-09",
+        "Area":  "Homepage UI",
+        "Name":  "Nav Donate",
+        "Pass":  true,
+        "Detail":  "present"
+    },
+    {
+        "Id":  "M-10",
+        "Area":  "Homepage UI",
+        "Name":  "BTC card button",
+        "Pass":  true,
+        "Detail":  "present"
+    },
+    {
+        "Id":  "M-11",
+        "Area":  "Homepage UI",
+        "Name":  "ETH card button",
+        "Pass":  true,
+        "Detail":  "present"
+    },
+    {
+        "Id":  "M-12",
+        "Area":  "Homepage UI",
+        "Name":  "SPY card button",
+        "Pass":  true,
+        "Detail":  "present"
+    },
+    {
+        "Id":  "M-13",
+        "Area":  "Homepage UI",
+        "Name":  "BTC logo button",
+        "Pass":  true,
+        "Detail":  "present"
+    },
+    {
+        "Id":  "M-14",
+        "Area":  "Homepage UI",
+        "Name":  "ETH logo button",
+        "Pass":  true,
+        "Detail":  "present"
+    },
+    {
+        "Id":  "M-15",
+        "Area":  "Homepage UI",
+        "Name":  "SPX logo button",
+        "Pass":  true,
+        "Detail":  "present"
+    },
+    {
+        "Id":  "M-16",
+        "Area":  "Homepage UI",
+        "Name":  "Chart modal",
+        "Pass":  true,
+        "Detail":  "present"
+    },
+    {
+        "Id":  "M-17",
+        "Area":  "Homepage UI",
+        "Name":  "Chart close",
+        "Pass":  true,
+        "Detail":  "present"
+    },
+    {
+        "Id":  "M-18",
+        "Area":  "Homepage UI",
+        "Name":  "Chart replay",
+        "Pass":  true,
+        "Detail":  "present"
+    },
+    {
+        "Id":  "M-19",
+        "Area":  "Homepage UI",
+        "Name":  "Live chat FAB",
+        "Pass":  true,
+        "Detail":  "present"
+    },
+    {
+        "Id":  "M-20",
+        "Area":  "Homepage UI",
+        "Name":  "Chat panel",
+        "Pass":  true,
+        "Detail":  "present"
+    },
+    {
+        "Id":  "M-21",
+        "Area":  "Homepage UI",
+        "Name":  "Chat close",
+        "Pass":  true,
+        "Detail":  "present"
+    },
+    {
+        "Id":  "M-22",
+        "Area":  "Homepage UI",
+        "Name":  "Crypto hub link",
+        "Pass":  true,
+        "Detail":  "present"
+    },
+    {
+        "Id":  "M-23",
+        "Area":  "Homepage UI",
+        "Name":  "SP500 hub link",
+        "Pass":  true,
+        "Detail":  "present"
+    },
+    {
+        "Id":  "M-24",
+        "Area":  "Homepage UI",
+        "Name":  "Whitepaper link",
+        "Pass":  true,
+        "Detail":  "present"
+    },
+    {
+        "Id":  "M-25",
+        "Area":  "Homepage UI",
+        "Name":  "Crypto whitepapers link",
+        "Pass":  true,
+        "Detail":  "present"
+    },
+    {
+        "Id":  "M-26",
+        "Area":  "Homepage UI",
+        "Name":  "Wall Street history link",
+        "Pass":  true,
+        "Detail":  "present"
+    },
+    {
+        "Id":  "M-27",
+        "Area":  "Homepage UI",
+        "Name":  "Donations section",
+        "Pass":  true,
+        "Detail":  "present"
+    },
+    {
+        "Id":  "M-28",
+        "Area":  "Homepage UI",
+        "Name":  "BTC address",
+        "Pass":  true,
+        "Detail":  "present"
+    },
+    {
+        "Id":  "M-29",
+        "Area":  "Homepage UI",
+        "Name":  "Copy address button",
+        "Pass":  true,
+        "Detail":  "present"
+    },
+    {
+        "Id":  "M-30",
+        "Area":  "Homepage UI",
+        "Name":  "QR image",
+        "Pass":  true,
+        "Detail":  "present"
+    },
+    {
+        "Id":  "M-31",
+        "Area":  "Homepage UI",
+        "Name":  "Disclaimer",
+        "Pass":  true,
+        "Detail":  "present"
+    },
+    {
+        "Id":  "M-32",
+        "Area":  "Homepage UI",
+        "Name":  "Memory section",
+        "Pass":  true,
+        "Detail":  "present"
+    },
+    {
+        "Id":  "M-33",
+        "Area":  "Homepage UI",
+        "Name":  "i18n scripts",
+        "Pass":  true,
+        "Detail":  "present"
+    },
+    {
+        "Id":  "M-34",
+        "Area":  "Homepage UI",
+        "Name":  "i18n JA/KO/ES packs",
+        "Pass":  true,
+        "Detail":  "present"
+    },
+    {
+        "Id":  "M-35",
+        "Area":  "Homepage UI",
+        "Name":  "contact config",
+        "Pass":  true,
+        "Detail":  "present"
+    },
+    {
+        "Id":  "M-36",
+        "Area":  "Homepage UI",
+        "Name":  "Tawk hook",
+        "Pass":  true,
+        "Detail":  "present"
+    },
+    {
+        "Id":  "M-37",
+        "Area":  "Homepage UI",
+        "Name":  "SP500 hub image new",
+        "Pass":  true,
+        "Detail":  "present"
+    },
+    {
+        "Id":  "M-38",
+        "Area":  "Homepage UI",
+        "Name":  "English chapter source",
+        "Pass":  true,
+        "Detail":  "present"
+    },
+    {
+        "Id":  "M-39",
+        "Area":  "Homepage UI",
+        "Name":  "Sitemap footer",
+        "Pass":  true,
+        "Detail":  "present"
+    },
+    {
+        "Id":  "M-40",
+        "Area":  "Homepage UI",
+        "Name":  "Canonical",
+        "Pass":  true,
+        "Detail":  "present"
+    },
+    {
+        "Id":  "L-A1",
+        "Area":  "Anchors",
+        "Name":  "#beginning",
+        "Pass":  true,
+        "Detail":  "in-page anchor or non-http (OK)"
+    },
+    {
+        "Id":  "L-A2",
+        "Area":  "Anchors",
+        "Name":  "#chapter-5",
+        "Pass":  true,
+        "Detail":  "in-page anchor or non-http (OK)"
+    },
+    {
+        "Id":  "L-A3",
+        "Area":  "Anchors",
+        "Name":  "#chapter-6",
+        "Pass":  true,
+        "Detail":  "in-page anchor or non-http (OK)"
+    },
+    {
+        "Id":  "L-A4",
+        "Area":  "Anchors",
+        "Name":  "#crypto",
+        "Pass":  true,
+        "Detail":  "in-page anchor or non-http (OK)"
+    },
+    {
+        "Id":  "L-A5",
+        "Area":  "Anchors",
+        "Name":  "#donations",
+        "Pass":  true,
+        "Detail":  "in-page anchor or non-http (OK)"
+    },
+    {
+        "Id":  "L-A6",
+        "Area":  "Anchors",
+        "Name":  "#exit",
+        "Pass":  true,
+        "Detail":  "in-page anchor or non-http (OK)"
+    },
+    {
+        "Id":  "L-A7",
+        "Area":  "Anchors",
+        "Name":  "#lessons",
+        "Pass":  true,
+        "Detail":  "in-page anchor or non-http (OK)"
+    },
+    {
+        "Id":  "L-A8",
+        "Area":  "Anchors",
+        "Name":  "#memory",
+        "Pass":  true,
+        "Detail":  "in-page anchor or non-http (OK)"
+    },
+    {
+        "Id":  "L-R9",
+        "Area":  "Internal links",
+        "Name":  "/favicon.svg",
+        "Pass":  true,
+        "Detail":  "HTTP 200 → https://talesofayounginvestor.com/favicon.svg"
+    },
+    {
+        "Id":  "L-R10",
+        "Area":  "Internal links",
+        "Name":  "crypto-latest.html",
+        "Pass":  true,
+        "Detail":  "HTTP 200 → https://talesofayounginvestor.com/crypto-latest.html"
+    },
+    {
+        "Id":  "L-R11",
+        "Area":  "Internal links",
+        "Name":  "crypto-whitepapers.html?autopen=1",
+        "Pass":  true,
+        "Detail":  "HTTP 200 → https://talesofayounginvestor.com/crypto-whitepapers.html?autopen=1"
+    },
+    {
+        "Id":  "L-E12",
+        "Area":  "External links",
+        "Name":  "https://fonts.googleapis.com",
+        "Pass":  false,
+        "Detail":  "HTTP 404"
+    },
+    {
+        "Id":  "L-E13",
+        "Area":  "External links",
+        "Name":  "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500\u0026family=Source+Sans+3:wght@300;400;500;600;700\u0026display=swap",
+        "Pass":  true,
+        "Detail":  "HTTP 200"
+    },
+    {
+        "Id":  "L-E14",
+        "Area":  "External links",
+        "Name":  "https://fonts.gstatic.com",
+        "Pass":  false,
+        "Detail":  "HTTP 404"
+    },
+    {
+        "Id":  "L-E15",
+        "Area":  "External links",
+        "Name":  "https://talesofayounginvestor.com/",
+        "Pass":  true,
+        "Detail":  "HTTP 200"
+    },
+    {
+        "Id":  "L-E16",
+        "Area":  "External links",
+        "Name":  "https://talesofayounginvestor.com/?lang=es",
+        "Pass":  true,
+        "Detail":  "HTTP 200"
+    },
+    {
+        "Id":  "L-E17",
+        "Area":  "External links",
+        "Name":  "https://talesofayounginvestor.com/?lang=ja",
+        "Pass":  true,
+        "Detail":  "HTTP 200"
+    },
+    {
+        "Id":  "L-E18",
+        "Area":  "External links",
+        "Name":  "https://talesofayounginvestor.com/?lang=ko",
+        "Pass":  true,
+        "Detail":  "HTTP 200"
+    },
+    {
+        "Id":  "L-E19",
+        "Area":  "External links",
+        "Name":  "https://talesofayounginvestor.com/sitemap.xml",
+        "Pass":  true,
+        "Detail":  "HTTP 200"
+    },
+    {
+        "Id":  "L-R20",
+        "Area":  "Internal links",
+        "Name":  "robots.txt",
+        "Pass":  true,
+        "Detail":  "HTTP 200 → https://talesofayounginvestor.com/robots.txt"
+    },
+    {
+        "Id":  "L-R21",
+        "Area":  "Internal links",
+        "Name":  "sitemap.html",
+        "Pass":  true,
+        "Detail":  "HTTP 200 → https://talesofayounginvestor.com/sitemap.html"
+    },
+    {
+        "Id":  "L-R22",
+        "Area":  "Internal links",
+        "Name":  "sitemap.xml",
+        "Pass":  true,
+        "Detail":  "HTTP 200 → https://talesofayounginvestor.com/sitemap.xml"
+    },
+    {
+        "Id":  "L-R23",
+        "Area":  "Internal links",
+        "Name":  "sp500-latest.html",
+        "Pass":  true,
+        "Detail":  "HTTP 200 → https://talesofayounginvestor.com/sp500-latest.html"
+    },
+    {
+        "Id":  "L-R24",
+        "Area":  "Internal links",
+        "Name":  "tales-whitepaper.html",
+        "Pass":  true,
+        "Detail":  "HTTP 200 → https://talesofayounginvestor.com/tales-whitepaper.html"
+    },
+    {
+        "Id":  "L-R25",
+        "Area":  "Internal links",
+        "Name":  "wall-street-sp500-history.html",
+        "Pass":  true,
+        "Detail":  "HTTP 200 → https://talesofayounginvestor.com/wall-street-sp500-history.html"
+    },
+    {
+        "Id":  "SL-26",
+        "Area":  "Subpage internal",
+        "Name":  "/crypto-latest.html → /favicon.svg",
+        "Pass":  true,
+        "Detail":  "HTTP 200"
+    },
+    {
+        "Id":  "SL-27",
+        "Area":  "Subpage internal",
+        "Name":  "/crypto-latest.html → crypto-whitepapers.html",
+        "Pass":  true,
+        "Detail":  "HTTP 200"
+    },
+    {
+        "Id":  "S-/crypto-latest.html-https://bitcoin.org/bitcoin.pdf",
+        "Area":  "Subpage links",
+        "Name":  "/crypto-latest.html → https://bitcoin.org/bitcoin.pdf",
+        "Pass":  true,
+        "Detail":  "HTTP 200"
+    },
+    {
+        "Id":  "S-/crypto-latest.html-https://bitcoin.org/en/",
+        "Area":  "Subpage links",
+        "Name":  "/crypto-latest.html → https://bitcoin.org/en/",
+        "Pass":  true,
+        "Detail":  "HTTP 200"
+    },
+    {
+        "Id":  "S-/crypto-latest.html-https://ethereum.org/en/",
+        "Area":  "Subpage links",
+        "Name":  "/crypto-latest.html → https://ethereum.org/en/",
+        "Pass":  true,
+        "Detail":  "HTTP 200"
+    },
+    {
+        "Id":  "S-/crypto-latest.html-https://ethereum.org/en/whitepaper/",
+        "Area":  "Subpage links",
+        "Name":  "/crypto-latest.html → https://ethereum.org/en/whitepaper/",
+        "Pass":  true,
+        "Detail":  "HTTP 200"
+    },
+    {
+        "Id":  "S-/crypto-latest.html-https://talesofayounginvestor.com/crypto-latest.html",
+        "Area":  "Subpage links",
+        "Name":  "/crypto-latest.html → https://talesofayounginvestor.com/crypto-latest.html",
+        "Pass":  true,
+        "Detail":  "HTTP 200"
+    },
+    {
+        "Id":  "S-/crypto-latest.html-https://www.coindesk.com/",
+        "Area":  "Subpage links",
+        "Name":  "/crypto-latest.html → https://www.coindesk.com/",
+        "Pass":  true,
+        "Detail":  "HTTP 200"
+    },
+    {
+        "Id":  "S-/crypto-latest.html-https://www.tradingview.com/symbols/BTCUSD/",
+        "Area":  "Subpage links",
+        "Name":  "/crypto-latest.html → https://www.tradingview.com/symbols/BTCUSD/",
+        "Pass":  true,
+        "Detail":  "HTTP 200"
+    },
+    {
+        "Id":  "S-/crypto-latest.html-https://www.tradingview.com/symbols/ETHUSD/",
+        "Area":  "Subpage links",
+        "Name":  "/crypto-latest.html → https://www.tradingview.com/symbols/ETHUSD/",
+        "Pass":  true,
+        "Detail":  "HTTP 200"
+    },
+    {
+        "Id":  "SL-28",
+        "Area":  "Subpage internal",
+        "Name":  "/crypto-latest.html → index.html",
+        "Pass":  true,
+        "Detail":  "HTTP 200"
+    },
+    {
+        "Id":  "SL-29",
+        "Area":  "Subpage internal",
+        "Name":  "/sp500-latest.html → /favicon.svg",
+        "Pass":  true,
+        "Detail":  "HTTP 200"
+    },
+    {
+        "Id":  "S-/sp500-latest.html-https://finance.yahoo.com/quote/%5EGSPC",
+        "Area":  "Subpage links",
+        "Name":  "/sp500-latest.html → https://finance.yahoo.com/quote/%5EGSPC",
+        "Pass":  false,
+        "Detail":  "HTTP 429"
+    },
+    {
+        "Id":  "S-/sp500-latest.html-https://finance.yahoo.com/quote/SPY",
+        "Area":  "Subpage links",
+        "Name":  "/sp500-latest.html → https://finance.yahoo.com/quote/SPY",
+        "Pass":  false,
+        "Detail":  "HTTP 429"
+    },
+    {
+        "Id":  "S-/sp500-latest.html-https://talesofayounginvestor.com/sp500-latest.html",
+        "Area":  "Subpage links",
+        "Name":  "/sp500-latest.html → https://talesofayounginvestor.com/sp500-latest.html",
+        "Pass":  true,
+        "Detail":  "HTTP 200"
+    },
+    {
+        "Id":  "S-/sp500-latest.html-https://www.spglobal.com/spdji/en/indices/equity/sp-500/",
+        "Area":  "Subpage links",
+        "Name":  "/sp500-latest.html → https://www.spglobal.com/spdji/en/indices/equity/sp-500/",
+        "Pass":  false,
+        "Detail":  "HTTP 403"
+    },
+    {
+        "Id":  "S-/sp500-latest.html-https://www.tradingview.com/symbols/AMEX-SPY/",
+        "Area":  "Subpage links",
+        "Name":  "/sp500-latest.html → https://www.tradingview.com/symbols/AMEX-SPY/",
+        "Pass":  true,
+        "Detail":  "HTTP 200"
+    },
+    {
+        "Id":  "SL-30",
+        "Area":  "Subpage internal",
+        "Name":  "/sp500-latest.html → index.html",
+        "Pass":  true,
+        "Detail":  "HTTP 200"
+    },
+    {
+        "Id":  "SL-31",
+        "Area":  "Subpage internal",
+        "Name":  "/sp500-latest.html → wall-street-sp500-history.html",
+        "Pass":  true,
+        "Detail":  "HTTP 200"
+    },
+    {
+        "Id":  "SL-32",
+        "Area":  "Subpage internal",
+        "Name":  "/crypto-whitepapers.html → /favicon.svg",
+        "Pass":  true,
+        "Detail":  "HTTP 200"
+    },
+    {
+        "Id":  "S-/crypto-whitepapers.html-https://bitcoin.org/bitcoin.pdf",
+        "Area":  "Subpage links",
+        "Name":  "/crypto-whitepapers.html → https://bitcoin.org/bitcoin.pdf",
+        "Pass":  true,
+        "Detail":  "HTTP 200"
+    },
+    {
+        "Id":  "S-/crypto-whitepapers.html-https://ethereum.org/en/whitepaper/",
+        "Area":  "Subpage links",
+        "Name":  "/crypto-whitepapers.html → https://ethereum.org/en/whitepaper/",
+        "Pass":  true,
+        "Detail":  "HTTP 200"
+    },
+    {
+        "Id":  "S-/crypto-whitepapers.html-https://talesofayounginvestor.com/crypto-whitepapers.",
+        "Area":  "Subpage links",
+        "Name":  "/crypto-whitepapers.html → https://talesofayounginvestor.com/crypto-whitepapers.html",
+        "Pass":  true,
+        "Detail":  "HTTP 200"
+    },
+    {
+        "Id":  "SL-33",
+        "Area":  "Subpage internal",
+        "Name":  "/crypto-whitepapers.html → index.html",
+        "Pass":  true,
+        "Detail":  "HTTP 200"
+    },
+    {
+        "Id":  "SL-34",
+        "Area":  "Subpage internal",
+        "Name":  "/wall-street-sp500-history.html → /favicon.svg",
+        "Pass":  true,
+        "Detail":  "HTTP 200"
+    },
+    {
+        "Id":  "S-/wall-street-sp500-history.html-https://talesofayounginvestor.com/wall-street-",
+        "Area":  "Subpage links",
+        "Name":  "/wall-street-sp500-history.html → https://talesofayounginvestor.com/wall-street-sp500-history.html",
+        "Pass":  true,
+        "Detail":  "HTTP 200"
+    },
+    {
+        "Id":  "SL-35",
+        "Area":  "Subpage internal",
+        "Name":  "/wall-street-sp500-history.html → index.html",
+        "Pass":  true,
+        "Detail":  "HTTP 200"
+    },
+    {
+        "Id":  "SL-36",
+        "Area":  "Subpage internal",
+        "Name":  "/tales-whitepaper.html → /favicon.svg",
+        "Pass":  true,
+        "Detail":  "HTTP 200"
+    },
+    {
+        "Id":  "S-/tales-whitepaper.html-https://talesofayounginvestor.com/tales-whitepaper.html",
+        "Area":  "Subpage links",
+        "Name":  "/tales-whitepaper.html → https://talesofayounginvestor.com/tales-whitepaper.html",
+        "Pass":  true,
+        "Detail":  "HTTP 200"
+    },
+    {
+        "Id":  "SL-37",
+        "Area":  "Subpage internal",
+        "Name":  "/tales-whitepaper.html → index.html",
+        "Pass":  true,
+        "Detail":  "HTTP 200"
+    },
+    {
+        "Id":  "API-Binance BTC",
+        "Area":  "Live APIs",
+        "Name":  "Binance BTC",
+        "Pass":  true,
+        "Detail":  "HTTP 200"
+    },
+    {
+        "Id":  "API-Binance ETH",
+        "Area":  "Live APIs",
+        "Name":  "Binance ETH",
+        "Pass":  true,
+        "Detail":  "HTTP 200"
+    },
+    {
+        "Id":  "API-Coinbase BTC",
+        "Area":  "Live APIs",
+        "Name":  "Coinbase BTC",
+        "Pass":  true,
+        "Detail":  "HTTP 200"
+    },
+    {
+        "Id":  "R-01",
+        "Area":  "Redirects",
+        "Name":  "HTTP→HTTPS",
+        "Pass":  true,
+        "Detail":  "\r\nHTTP/1.1 301 Moved Permanently\r\nLocation: https://talesofayounginvestor.com/\r\n\r\n\r\n"
+    },
+    {
+        "Id":  "R-02",
+        "Area":  "Redirects",
+        "Name":  "www→apex",
+        "Pass":  true,
+        "Detail":  "\r\nHTTP/1.1 301 Moved Permanently\r\nLocation: https://talesofayounginvestor.com/\r\n\r\n\r\n"
+    },
+    {
+        "Id":  "R-03",
+        "Area":  "Errors",
+        "Name":  "Custom 404",
+        "Pass":  true,
+        "Detail":  "HTTP 404 branded=True"
+    },
+    {
+        "Id":  "T-01",
+        "Area":  "Automation",
+        "Name":  "Weekly task exists",
+        "Pass":  true,
+        "Detail":  "State=Ready"
+    },
+    {
+        "Id":  "T-02",
+        "Area":  "Automation",
+        "Name":  "Weekly next run set",
+        "Pass":  true,
+        "Detail":  "Next=08/10/2026 09:00:00"
+    },
+    {
+        "Id":  "D-01",
+        "Area":  "Digests",
+        "Name":  "crypto digest schema",
+        "Pass":  true,
+        "Detail":  "week=2026-08-03 headlines=6"
+    },
+    {
+        "Id":  "D-02",
+        "Area":  "Digests",
+        "Name":  "sp500 digest schema",
+        "Pass":  true,
+        "Detail":  "week=2026-08-03 headlines=6"
+    }
+]
