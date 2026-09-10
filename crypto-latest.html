@@ -6,6 +6,14 @@
   <meta name="description" content="Present-day technical and financial overview of Bitcoin and Ethereum — Tales of a Young Investor." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://talesofayounginvestor.com/crypto-latest.html" />
+  <link rel="alternate" hreflang="en" href="https://talesofayounginvestor.com/crypto-latest.html" />
+  <link rel="alternate" hreflang="ja" href="https://talesofayounginvestor.com/crypto-latest.html?lang=ja" />
+  <link rel="alternate" hreflang="ko" href="https://talesofayounginvestor.com/crypto-latest.html?lang=ko" />
+  <link rel="alternate" hreflang="es" href="https://talesofayounginvestor.com/crypto-latest.html?lang=es" />
+  <link rel="alternate" hreflang="de" href="https://talesofayounginvestor.com/crypto-latest.html?lang=de" />
+  <link rel="alternate" hreflang="fr" href="https://talesofayounginvestor.com/crypto-latest.html?lang=fr" />
+  <link rel="alternate" hreflang="ro" href="https://talesofayounginvestor.com/crypto-latest.html?lang=ro" />
+  <link rel="alternate" hreflang="x-default" href="https://talesofayounginvestor.com/crypto-latest.html" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <meta name="theme-color" content="#0a0f14" />
   <meta property="og:title" content="Bitcoin &amp; Ethereum latest view | Tales of a Young Investor" />
@@ -376,9 +384,19 @@
         });
       }
 
+      const ALLOWED_HOSTS = Object.freeze(["api.binance.com", "api.coinbase.com"]);
+      function assertHttpsHost(url) {
+        const u = new URL(url);
+        if (u.protocol !== "https:" || ALLOWED_HOSTS.indexOf(u.hostname) === -1) {
+          throw new Error("Blocked fetch host");
+        }
+        return url;
+      }
+
       async function loadBinance(symbol) {
-        const url =
-          "https://api.binance.com/api/v3/ticker/24hr?symbol=" + encodeURIComponent(symbol);
+        const url = assertHttpsHost(
+          "https://api.binance.com/api/v3/ticker/24hr?symbol=" + encodeURIComponent(symbol)
+        );
         const res = await fetch(url, {
           cache: "no-store",
           credentials: "omit",
@@ -397,7 +415,7 @@
 
       async function loadCoinbase(pair) {
         const res = await fetch(
-          "https://api.coinbase.com/v2/prices/" + pair + "/spot",
+          assertHttpsHost("https://api.coinbase.com/v2/prices/" + pair + "/spot"),
           { cache: "no-store", credentials: "omit", mode: "cors" }
         );
         if (!res.ok) throw new Error("HTTP " + res.status);
@@ -453,10 +471,13 @@
       setInterval(refresh, 60_000);
     })();
   </script>
-    <script src="js/i18n-ja.js?v=6"></script>
-  <script src="js/i18n-ko.js?v=6"></script>
-  <script src="js/i18n-es.js?v=6"></script>
-  <script src="js/i18n.js?v=6"></script>
-  <script src="js/i18n-page.js?v=6"></script>
+    <script src="js/i18n-ja.js?v=7"></script>
+  <script src="js/i18n-ko.js?v=7"></script>
+  <script src="js/i18n-es.js?v=7"></script>
+  <script src="js/i18n-de.js?v=7"></script>
+  <script src="js/i18n-fr.js?v=7"></script>
+  <script src="js/i18n-ro.js?v=7"></script>
+  <script src="js/i18n.js?v=7"></script>
+  <script src="js/i18n-page.js?v=7"></script>
 </body>
 </html>

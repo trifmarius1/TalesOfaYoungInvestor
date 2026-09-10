@@ -1,72 +1,72 @@
 {
-  "started": "2026-08-11T08:26:19.821750+00:00",
-  "finished": "2026-08-11T08:26:21.321769+00:00",
-  "elapsed_sec": 1.5,
-  "base": "http://127.0.0.1:8080",
-  "pass": 162,
+  "started": "2026-09-10T18:50:00.306118+00:00",
+  "finished": "2026-09-10T18:50:02.726008+00:00",
+  "elapsed_sec": 2.42,
+  "base": "http://127.0.0.1:8780",
+  "pass": 186,
   "fail": 0,
   "warn": 0,
-  "total": 162,
+  "total": 186,
   "ok": true,
   "results": [
     {
       "name": "Local server reachable",
       "status": "PASS",
-      "detail": "HTTP 200 on http://127.0.0.1:8080",
+      "detail": "HTTP 200 on http://127.0.0.1:8780",
       "category": "infra"
     },
     {
       "name": "HTTP /",
       "status": "PASS",
-      "detail": "status=200 bytes=156927",
+      "detail": "status=200 bytes=159727",
       "category": "pages"
     },
     {
       "name": "HTTP /index.html",
       "status": "PASS",
-      "detail": "status=200 bytes=156927",
+      "detail": "status=200 bytes=159727",
       "category": "pages"
     },
     {
       "name": "HTTP /crypto-latest.html",
       "status": "PASS",
-      "detail": "status=200 bytes=20247",
+      "detail": "status=200 bytes=21632",
       "category": "pages"
     },
     {
       "name": "HTTP /sp500-latest.html",
       "status": "PASS",
-      "detail": "status=200 bytes=20544",
+      "detail": "status=200 bytes=21977",
       "category": "pages"
     },
     {
       "name": "HTTP /crypto-whitepapers.html",
       "status": "PASS",
-      "detail": "status=200 bytes=10043",
+      "detail": "status=200 bytes=11089",
       "category": "pages"
     },
     {
       "name": "HTTP /tales-whitepaper.html",
       "status": "PASS",
-      "detail": "status=200 bytes=16960",
+      "detail": "status=200 bytes=17990",
       "category": "pages"
     },
     {
       "name": "HTTP /wall-street-sp500-history.html",
       "status": "PASS",
-      "detail": "status=200 bytes=10679",
+      "detail": "status=200 bytes=11781",
       "category": "pages"
     },
     {
       "name": "HTTP /sitemap.html",
       "status": "PASS",
-      "detail": "status=200 bytes=3575",
+      "detail": "status=200 bytes=4969",
       "category": "pages"
     },
     {
       "name": "HTTP /404.html",
       "status": "PASS",
-      "detail": "status=200 bytes=3483",
+      "detail": "status=200 bytes=4072",
       "category": "pages"
     },
     {
@@ -102,31 +102,49 @@
     {
       "name": "HTTP /js/i18n.js",
       "status": "PASS",
-      "detail": "status=200 bytes=16885",
+      "detail": "status=200 bytes=20819",
       "category": "assets"
     },
     {
       "name": "HTTP /js/i18n-ja.js",
       "status": "PASS",
-      "detail": "status=200 bytes=13722",
+      "detail": "status=200 bytes=13790",
       "category": "assets"
     },
     {
       "name": "HTTP /js/i18n-ko.js",
       "status": "PASS",
-      "detail": "status=200 bytes=11966",
+      "detail": "status=200 bytes=12013",
       "category": "assets"
     },
     {
       "name": "HTTP /js/i18n-es.js",
       "status": "PASS",
-      "detail": "status=200 bytes=12036",
+      "detail": "status=200 bytes=12090",
+      "category": "assets"
+    },
+    {
+      "name": "HTTP /js/i18n-de.js",
+      "status": "PASS",
+      "detail": "status=200 bytes=12854",
+      "category": "assets"
+    },
+    {
+      "name": "HTTP /js/i18n-fr.js",
+      "status": "PASS",
+      "detail": "status=200 bytes=13336",
+      "category": "assets"
+    },
+    {
+      "name": "HTTP /js/i18n-ro.js",
+      "status": "PASS",
+      "detail": "status=200 bytes=12827",
       "category": "assets"
     },
     {
       "name": "HTTP /js/i18n-page.js",
       "status": "PASS",
-      "detail": "status=200 bytes=3399",
+      "detail": "status=200 bytes=11812",
       "category": "assets"
     },
     {
@@ -138,25 +156,25 @@
     {
       "name": "HTTP /js/weekly-crypto-data.js",
       "status": "PASS",
-      "detail": "status=200 bytes=3380",
+      "detail": "status=200 bytes=3417",
       "category": "assets"
     },
     {
       "name": "HTTP /js/weekly-sp500-data.js",
       "status": "PASS",
-      "detail": "status=200 bytes=3029",
+      "detail": "status=200 bytes=3066",
       "category": "assets"
     },
     {
       "name": "HTTP /data/weekly-crypto.json",
       "status": "PASS",
-      "detail": "status=200 bytes=3270",
+      "detail": "status=200 bytes=3307",
       "category": "assets"
     },
     {
       "name": "HTTP /data/weekly-sp500.json",
       "status": "PASS",
-      "detail": "status=200 bytes=2920",
+      "detail": "status=200 bytes=2957",
       "category": "assets"
     },
     {
@@ -628,7 +646,19 @@
       "category": "links"
     },
     {
+      "name": "Internal link /js/i18n-de.js",
+      "status": "PASS",
+      "detail": "on disk + from /index.html",
+      "category": "links"
+    },
+    {
       "name": "Internal link /js/i18n-es.js",
+      "status": "PASS",
+      "detail": "on disk + from /index.html",
+      "category": "links"
+    },
+    {
+      "name": "Internal link /js/i18n-fr.js",
       "status": "PASS",
       "detail": "on disk + from /index.html",
       "category": "links"
@@ -641,6 +671,12 @@
     },
     {
       "name": "Internal link /js/i18n-ko.js",
+      "status": "PASS",
+      "detail": "on disk + from /index.html",
+      "category": "links"
+    },
+    {
+      "name": "Internal link /js/i18n-ro.js",
       "status": "PASS",
       "detail": "on disk + from /index.html",
       "category": "links"
@@ -730,7 +766,19 @@
       "category": "js"
     },
     {
+      "name": "JS brace balance i18n-de.js",
+      "status": "PASS",
+      "detail": "balanced {}",
+      "category": "js"
+    },
+    {
       "name": "JS brace balance i18n-es.js",
+      "status": "PASS",
+      "detail": "balanced {}",
+      "category": "js"
+    },
+    {
+      "name": "JS brace balance i18n-fr.js",
       "status": "PASS",
       "detail": "balanced {}",
       "category": "js"
@@ -755,6 +803,12 @@
     },
     {
       "name": "JS brace balance i18n-page.js",
+      "status": "PASS",
+      "detail": "balanced {}",
+      "category": "js"
+    },
+    {
+      "name": "JS brace balance i18n-ro.js",
       "status": "PASS",
       "detail": "balanced {}",
       "category": "js"
@@ -790,7 +844,19 @@
       "category": "js"
     },
     {
+      "name": "node --check i18n-de.js",
+      "status": "PASS",
+      "detail": "syntax OK",
+      "category": "js"
+    },
+    {
       "name": "node --check i18n-es.js",
+      "status": "PASS",
+      "detail": "syntax OK",
+      "category": "js"
+    },
+    {
+      "name": "node --check i18n-fr.js",
       "status": "PASS",
       "detail": "syntax OK",
       "category": "js"
@@ -815,6 +881,12 @@
     },
     {
       "name": "node --check i18n-page.js",
+      "status": "PASS",
+      "detail": "syntax OK",
+      "category": "js"
+    },
+    {
+      "name": "node --check i18n-ro.js",
       "status": "PASS",
       "detail": "syntax OK",
       "category": "js"
@@ -911,6 +983,78 @@
     },
     {
       "name": "i18n chat lead restored i18n-es.js",
+      "status": "PASS",
+      "detail": "no paper-plane copy",
+      "category": "i18n"
+    },
+    {
+      "name": "i18n global i18n-de.js",
+      "status": "PASS",
+      "detail": "TOI_I18N_DE",
+      "category": "i18n"
+    },
+    {
+      "name": "i18n contamination i18n-de.js",
+      "status": "PASS",
+      "detail": "no wrong JA global",
+      "category": "i18n"
+    },
+    {
+      "name": "i18n chat.open i18n-de.js",
+      "status": "PASS",
+      "detail": "chat.open present",
+      "category": "i18n"
+    },
+    {
+      "name": "i18n chat lead restored i18n-de.js",
+      "status": "PASS",
+      "detail": "no paper-plane copy",
+      "category": "i18n"
+    },
+    {
+      "name": "i18n global i18n-fr.js",
+      "status": "PASS",
+      "detail": "TOI_I18N_FR",
+      "category": "i18n"
+    },
+    {
+      "name": "i18n contamination i18n-fr.js",
+      "status": "PASS",
+      "detail": "no wrong JA global",
+      "category": "i18n"
+    },
+    {
+      "name": "i18n chat.open i18n-fr.js",
+      "status": "PASS",
+      "detail": "chat.open present",
+      "category": "i18n"
+    },
+    {
+      "name": "i18n chat lead restored i18n-fr.js",
+      "status": "PASS",
+      "detail": "no paper-plane copy",
+      "category": "i18n"
+    },
+    {
+      "name": "i18n global i18n-ro.js",
+      "status": "PASS",
+      "detail": "TOI_I18N_RO",
+      "category": "i18n"
+    },
+    {
+      "name": "i18n contamination i18n-ro.js",
+      "status": "PASS",
+      "detail": "no wrong JA global",
+      "category": "i18n"
+    },
+    {
+      "name": "i18n chat.open i18n-ro.js",
+      "status": "PASS",
+      "detail": "chat.open present",
+      "category": "i18n"
+    },
+    {
+      "name": "i18n chat lead restored i18n-ro.js",
       "status": "PASS",
       "detail": "no paper-plane copy",
       "category": "i18n"

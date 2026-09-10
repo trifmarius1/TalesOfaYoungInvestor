@@ -1,0 +1,474 @@
+{
+  "started": "2026-09-10T18:44:04.711255+00:00",
+  "finished": "2026-09-10T18:44:35.388437+00:00",
+  "elapsed_s": 30.68,
+  "base": "http://127.0.0.1:8770",
+  "counts": {
+    "PASS": 64,
+    "WARN": 2
+  },
+  "results": [
+    {
+      "id": "HTTP-UP",
+      "name": "Server up",
+      "status": "PASS",
+      "detail": "HTTP 200 80ms",
+      "area": "http"
+    },
+    {
+      "id": "HTTP-/",
+      "name": "GET /",
+      "status": "PASS",
+      "detail": "HTTP 200 159462B 2ms",
+      "area": "http"
+    },
+    {
+      "id": "HTTP-/index.html",
+      "name": "GET /index.html",
+      "status": "PASS",
+      "detail": "HTTP 200 159462B 2ms",
+      "area": "http"
+    },
+    {
+      "id": "HTTP-/crypto-latest.html",
+      "name": "GET /crypto-latest.html",
+      "status": "PASS",
+      "detail": "HTTP 200 21632B 16ms",
+      "area": "http"
+    },
+    {
+      "id": "HTTP-/sp500-latest.html",
+      "name": "GET /sp500-latest.html",
+      "status": "PASS",
+      "detail": "HTTP 200 21977B 10ms",
+      "area": "http"
+    },
+    {
+      "id": "HTTP-/crypto-whitepapers.html",
+      "name": "GET /crypto-whitepapers.html",
+      "status": "PASS",
+      "detail": "HTTP 200 11089B 28ms",
+      "area": "http"
+    },
+    {
+      "id": "HTTP-/tales-whitepaper.html",
+      "name": "GET /tales-whitepaper.html",
+      "status": "PASS",
+      "detail": "HTTP 200 17990B 2ms",
+      "area": "http"
+    },
+    {
+      "id": "HTTP-/wall-street-sp500-history.html",
+      "name": "GET /wall-street-sp500-history.html",
+      "status": "PASS",
+      "detail": "HTTP 200 11781B 2ms",
+      "area": "http"
+    },
+    {
+      "id": "HTTP-/sitemap.html",
+      "name": "GET /sitemap.html",
+      "status": "PASS",
+      "detail": "HTTP 200 4969B 4ms",
+      "area": "http"
+    },
+    {
+      "id": "HTTP-/404.html",
+      "name": "GET /404.html",
+      "status": "PASS",
+      "detail": "HTTP 200 4072B 3ms",
+      "area": "http"
+    },
+    {
+      "id": "PF-PAGES",
+      "name": "Page TTFB",
+      "status": "PASS",
+      "detail": "n=9 median=2.9ms mean=7.7ms max=27.7ms",
+      "area": "performance"
+    },
+    {
+      "id": "LD-01",
+      "name": "Load 200/20",
+      "status": "PASS",
+      "detail": "ok=200 fail=0 356.0 rps 0.56s",
+      "area": "load"
+    },
+    {
+      "id": "STRESS-01",
+      "name": "Stress 400/40",
+      "status": "PASS",
+      "detail": "ok=400 fail=0 248.9 rps 1.61s",
+      "area": "load"
+    },
+    {
+      "id": "CHAT-EMBED-HTTP",
+      "name": "GET embed.tawk.to property/widget",
+      "status": "PASS",
+      "detail": "HTTP 200 2121B 108ms sample=\"(function(global){\\n\\tglobal.$_Tawk_AccountKey='6a74c52efb8948\"",
+      "area": "chat"
+    },
+    {
+      "id": "CHAT-NO-AUTOLOAD",
+      "name": "Tawk not auto-loaded on page view",
+      "status": "PASS",
+      "detail": "click-only load",
+      "area": "chat"
+    },
+    {
+      "id": "CHAT-IDS",
+      "name": "Tawk IDs configured",
+      "status": "PASS",
+      "detail": "property+widget",
+      "area": "chat"
+    },
+    {
+      "id": "CHAT-CSP",
+      "name": "CSP allows Tawk script/frame/connect/wss",
+      "status": "PASS",
+      "detail": "csp",
+      "area": "chat"
+    },
+    {
+      "id": "CHAT-BUBBLE-CSS",
+      "name": "Anti-bubble CSS present until toi-tawk-open",
+      "status": "PASS",
+      "detail": "css",
+      "area": "chat"
+    },
+    {
+      "id": "BR-00",
+      "name": "Playwright",
+      "status": "PASS",
+      "detail": "chromium",
+      "area": "browser"
+    },
+    {
+      "id": "BR-HOME",
+      "name": "Home English brand",
+      "status": "PASS",
+      "detail": "Tales of a Young Investor",
+      "area": "browser"
+    },
+    {
+      "id": "CHAT-NO-IFRAME-ON-LOAD",
+      "name": "No Tawk iframe before Open live chat",
+      "status": "PASS",
+      "detail": "iframes=0",
+      "area": "chat"
+    },
+    {
+      "id": "CHAT-NO-OPEN-CLASS",
+      "name": "body not toi-tawk-open on load",
+      "status": "PASS",
+      "detail": "",
+      "area": "chat"
+    },
+    {
+      "id": "UX-#chat-fab",
+      "name": "Visible: chat FAB",
+      "status": "PASS",
+      "detail": "#chat-fab",
+      "area": "ux"
+    },
+    {
+      "id": "UX-#btc-card",
+      "name": "Visible: BTC card",
+      "status": "PASS",
+      "detail": "#btc-card",
+      "area": "ux"
+    },
+    {
+      "id": "UX-#eth-card",
+      "name": "Visible: ETH card",
+      "status": "PASS",
+      "detail": "#eth-card",
+      "area": "ux"
+    },
+    {
+      "id": "UX-#spy-card",
+      "name": "Visible: SPY card",
+      "status": "PASS",
+      "detail": "#spy-card",
+      "area": "ux"
+    },
+    {
+      "id": "UX-#toi-lang-switch",
+      "name": "Visible: language switcher",
+      "status": "PASS",
+      "detail": "#toi-lang-switch",
+      "area": "ux"
+    },
+    {
+      "id": "UX-#btc-copy-btn",
+      "name": "Visible: copy donation",
+      "status": "PASS",
+      "detail": "#btc-copy-btn",
+      "area": "ux"
+    },
+    {
+      "id": "UX-nav a[href='#donations']",
+      "name": "Visible: donate nav",
+      "status": "PASS",
+      "detail": "nav a[href='#donations']",
+      "area": "ux"
+    },
+    {
+      "id": "CHAT-PANEL-OPEN",
+      "name": "FAB opens chat panel",
+      "status": "PASS",
+      "detail": "hidden=None class=chat-panel open",
+      "area": "chat"
+    },
+    {
+      "id": "CHAT-OPEN-BTN",
+      "name": "Open live chat button present",
+      "status": "PASS",
+      "detail": "Open live chat",
+      "area": "chat"
+    },
+    {
+      "id": "CHAT-WIN-BTN",
+      "name": "Open chat in new window button present",
+      "status": "PASS",
+      "detail": "Open chat in a new window",
+      "area": "chat"
+    },
+    {
+      "id": "CHAT-WIN-POPUP",
+      "name": "New-window chat opens tawk.to/chat",
+      "status": "PASS",
+      "detail": "https://tawk.to/chat/6a74c52efb89481d4434e928/default",
+      "area": "chat"
+    },
+    {
+      "id": "CHAT-NO-WARN",
+      "name": "Setup warning hidden (IDs configured)",
+      "status": "PASS",
+      "detail": "warn",
+      "area": "chat"
+    },
+    {
+      "id": "CHAT-TAWK-SCRIPT",
+      "name": "Tawk embed script injected after click",
+      "status": "PASS",
+      "detail": "https://embed.tawk.to/6a74c52efb89481d4434e928/default",
+      "area": "chat"
+    },
+    {
+      "id": "CHAT-TAWK-NETWORK",
+      "name": "Browser requested tawk.to",
+      "status": "WARN",
+      "detail": "status=None url=None",
+      "area": "chat"
+    },
+    {
+      "id": "CHAT-TAWK-LOAD-PATH",
+      "name": "Tawk load path started (loading/ready/open class)",
+      "status": "PASS",
+      "detail": "loaded=True api=object toi-tawk-open=False",
+      "area": "chat"
+    },
+    {
+      "id": "CHAT-TAWK-READY",
+      "name": "Tawk widget ready or iframe present",
+      "status": "WARN",
+      "detail": "__toiTawkReady=False iframes=0 openClass=False",
+      "area": "chat"
+    },
+    {
+      "id": "CHAT-NO-ALERT-TIMEOUT",
+      "name": "No 10s timeout alert on first open",
+      "status": "PASS",
+      "detail": "interval 40*250ms; script injected",
+      "area": "chat"
+    },
+    {
+      "id": "CHAT-PANEL-CLOSE",
+      "name": "Site chat panel can close",
+      "status": "PASS",
+      "detail": "hidden after close",
+      "area": "chat"
+    },
+    {
+      "id": "CHAT-ESC",
+      "name": "Escape closes chat panel",
+      "status": "PASS",
+      "detail": "Escape",
+      "area": "chat"
+    },
+    {
+      "id": "UX-BTC-PRICE",
+      "name": "Bitcoin price populated or placeholder",
+      "status": "PASS",
+      "detail": "$77,144.01",
+      "area": "ux"
+    },
+    {
+      "id": "UX-CHART",
+      "name": "Chart modal opens from BTC card",
+      "status": "PASS",
+      "detail": "modal",
+      "area": "ux"
+    },
+    {
+      "id": "UX-COPY",
+      "name": "Donation copy status updates",
+      "status": "PASS",
+      "detail": "Address copied. Double-check it before sending Bitcoin.",
+      "area": "ux"
+    },
+    {
+      "id": "LANG-de",
+      "name": "de brand + chat FAB",
+      "status": "PASS",
+      "detail": "brand='Geschichten eines jungen Investors' chat='Live-Chat'",
+      "area": "i18n"
+    },
+    {
+      "id": "LANG-de-OPEN",
+      "name": "de Open-live-chat label",
+      "status": "PASS",
+      "detail": "Live-Chat öffnen",
+      "area": "i18n"
+    },
+    {
+      "id": "LANG-fr",
+      "name": "fr brand + chat FAB",
+      "status": "PASS",
+      "detail": "brand=\"Récits d'un jeune investisseur\" chat='Chat en direct'",
+      "area": "i18n"
+    },
+    {
+      "id": "LANG-fr-OPEN",
+      "name": "fr Open-live-chat label",
+      "status": "PASS",
+      "detail": "Ouvrir le chat en direct",
+      "area": "i18n"
+    },
+    {
+      "id": "LANG-ro",
+      "name": "ro brand + chat FAB",
+      "status": "PASS",
+      "detail": "brand='Poveștile unui tânăr investitor' chat='Chat live'",
+      "area": "i18n"
+    },
+    {
+      "id": "LANG-ro-OPEN",
+      "name": "ro Open-live-chat label",
+      "status": "PASS",
+      "detail": "Deschide chatul live",
+      "area": "i18n"
+    },
+    {
+      "id": "LANG-es",
+      "name": "es brand + chat FAB",
+      "status": "PASS",
+      "detail": "brand='Relatos de un joven inversor' chat='Chat en vivo'",
+      "area": "i18n"
+    },
+    {
+      "id": "LANG-es-OPEN",
+      "name": "es Open-live-chat label",
+      "status": "PASS",
+      "detail": "Abrir chat en vivo",
+      "area": "i18n"
+    },
+    {
+      "id": "LANG-ja",
+      "name": "ja brand + chat FAB",
+      "status": "PASS",
+      "detail": "brand='若き投資家の物語' chat='ライブチャット'",
+      "area": "i18n"
+    },
+    {
+      "id": "LANG-ja-OPEN",
+      "name": "ja Open-live-chat label",
+      "status": "PASS",
+      "detail": "ライブチャットを開く",
+      "area": "i18n"
+    },
+    {
+      "id": "LANG-ko",
+      "name": "ko brand + chat FAB",
+      "status": "PASS",
+      "detail": "brand='젊은 투자자의 이야기' chat='라이브 채팅'",
+      "area": "i18n"
+    },
+    {
+      "id": "LANG-ko-OPEN",
+      "name": "ko Open-live-chat label",
+      "status": "PASS",
+      "detail": "라이브 채팅 열기",
+      "area": "i18n"
+    },
+    {
+      "id": "UX-MOBILE-FAB",
+      "name": "Mobile chat FAB on screen",
+      "status": "PASS",
+      "detail": "{'x': 279.515625, 'y': 777.140625, 'width': 96.890625, 'height': 50.859375}",
+      "area": "ux"
+    },
+    {
+      "id": "UX-MOBILE-LANG",
+      "name": "Mobile language bar on screen",
+      "status": "PASS",
+      "detail": "{'x': 8, 'y': 745.796875, 'width': 228.578125, 'height': 31.015625}",
+      "area": "ux"
+    },
+    {
+      "id": "UX-MOBILE-NO-OVERLAP",
+      "name": "Chat FAB and language bar do not overlap",
+      "status": "PASS",
+      "detail": "fab={'x': 279.515625, 'y': 777.140625, 'width': 96.890625, 'height': 50.859375} lang={'x': 8, 'y': 745.796875, 'width': 228.578125, 'height': 31.015625}",
+      "area": "ux"
+    },
+    {
+      "id": "PAGE-/crypto-latest.html",
+      "name": "Page renders /crypto-latest.html",
+      "status": "PASS",
+      "detail": "Bitcoin & Ethereum — Latest Technical & Financial View | Tales of a Young Investor",
+      "area": "browser"
+    },
+    {
+      "id": "PAGE-/sp500-latest.html",
+      "name": "Page renders /sp500-latest.html",
+      "status": "PASS",
+      "detail": "S&P 500 — Latest Technical & Financial View | Tales of a Young Investor",
+      "area": "browser"
+    },
+    {
+      "id": "PAGE-/tales-whitepaper.html",
+      "name": "Page renders /tales-whitepaper.html",
+      "status": "PASS",
+      "detail": "Tales of a Young Investor — White Paper / Full Transcript",
+      "area": "browser"
+    },
+    {
+      "id": "PAGE-/crypto-whitepapers.html",
+      "name": "Page renders /crypto-whitepapers.html",
+      "status": "PASS",
+      "detail": "Bitcoin & Ethereum White Papers — Tales of a Young Investor",
+      "area": "browser"
+    },
+    {
+      "id": "PAGE-/wall-street-sp500-history.html",
+      "name": "Page renders /wall-street-sp500-history.html",
+      "status": "PASS",
+      "detail": "Wall Street & the Beginning of the S&P 500 — Tales of a Young Investor",
+      "area": "browser"
+    },
+    {
+      "id": "PAGE-/sitemap.html",
+      "name": "Page renders /sitemap.html",
+      "status": "PASS",
+      "detail": "Site map | Tales of a Young Investor",
+      "area": "browser"
+    },
+    {
+      "id": "PAGE-/404.html",
+      "name": "Page renders /404.html",
+      "status": "PASS",
+      "detail": "Page not found | Tales of a Young Investor",
+      "area": "browser"
+    }
+  ]
+}

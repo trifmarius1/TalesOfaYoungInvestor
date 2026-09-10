@@ -156,6 +156,7 @@ window.TOI_I18N_JA = Object.freeze({
     lead:
       "ブラウザでライブチャットできます。返信はサイト運営者から届きます（表示名はTawk.toのプロフィールまたは別名で設定され、ログインユーザー名ではありません）。",
     open: "ライブチャットを開く",
+    openWindow: "新しいウィンドウでチャットを開く",
     loading: "チャットを読み込み中… 少ししてから再度お試しください。",
     note:
       "設定：tawk.toで無料アカウントを作り、Property ID と Widget ID を js/contact-config.js に記入してください。任意でメール。WhatsAppは使いません。個人的な連絡——金融助言ではありません。",

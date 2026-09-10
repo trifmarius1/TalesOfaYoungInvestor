@@ -1,0 +1,1989 @@
+{
+  "started": "2026-09-10T18:50:17.769977+00:00",
+  "finished": "2026-09-10T18:50:54.030432+00:00",
+  "elapsed_s": 36.26,
+  "base": "http://127.0.0.1:8780",
+  "counts": {
+    "PASS": 270
+  },
+  "by_area": {
+    "static": {
+      "PASS": 36
+    },
+    "seo": {
+      "PASS": 21
+    },
+    "packs": {
+      "PASS": 50
+    },
+    "translation": {
+      "PASS": 30
+    },
+    "ux": {
+      "PASS": 14
+    },
+    "http": {
+      "PASS": 21
+    },
+    "functional": {
+      "PASS": 37
+    },
+    "performance": {
+      "PASS": 18
+    },
+    "load": {
+      "PASS": 1
+    },
+    "stress": {
+      "PASS": 1
+    },
+    "browser": {
+      "PASS": 39
+    },
+    "regression": {
+      "PASS": 2
+    }
+  },
+  "results": [
+    {
+      "id": "ST-01",
+      "name": "Home source has applyDict target IDs",
+      "status": "PASS",
+      "detail": "ok",
+      "area": "static"
+    },
+    {
+      "id": "ST-02",
+      "name": "English source chapter 1 intact",
+      "status": "PASS",
+      "detail": "English HTML remains the source of truth",
+      "area": "static"
+    },
+    {
+      "id": "ST-03",
+      "name": "Engine contains STORAGE_VER = \"7\"",
+      "status": "PASS",
+      "detail": "found",
+      "area": "static"
+    },
+    {
+      "id": "ST-04",
+      "name": "Engine contains de: true",
+      "status": "PASS",
+      "detail": "found",
+      "area": "static"
+    },
+    {
+      "id": "ST-05",
+      "name": "Engine contains fr: true",
+      "status": "PASS",
+      "detail": "found",
+      "area": "static"
+    },
+    {
+      "id": "ST-06",
+      "name": "Engine contains ro: true",
+      "status": "PASS",
+      "detail": "found",
+      "area": "static"
+    },
+    {
+      "id": "ST-07",
+      "name": "Engine contains TOI_I18N_DE",
+      "status": "PASS",
+      "detail": "found",
+      "area": "static"
+    },
+    {
+      "id": "ST-08",
+      "name": "Engine contains TOI_I18N_FR",
+      "status": "PASS",
+      "detail": "found",
+      "area": "static"
+    },
+    {
+      "id": "ST-09",
+      "name": "Engine contains TOI_I18N_RO",
+      "status": "PASS",
+      "detail": "found",
+      "area": "static"
+    },
+    {
+      "id": "ST-10",
+      "name": "Engine contains DE_COUNTRIES",
+      "status": "PASS",
+      "detail": "found",
+      "area": "static"
+    },
+    {
+      "id": "ST-11",
+      "name": "Engine contains FR_COUNTRIES",
+      "status": "PASS",
+      "detail": "found",
+      "area": "static"
+    },
+    {
+      "id": "ST-12",
+      "name": "Engine contains RO_COUNTRIES",
+      "status": "PASS",
+      "detail": "found",
+      "area": "static"
+    },
+    {
+      "id": "ST-13",
+      "name": "Engine contains label: \"DE\"",
+      "status": "PASS",
+      "detail": "found",
+      "area": "static"
+    },
+    {
+      "id": "ST-14",
+      "name": "Engine contains label: \"FR\"",
+      "status": "PASS",
+      "detail": "found",
+      "area": "static"
+    },
+    {
+      "id": "ST-15",
+      "name": "Engine contains label: \"RO\"",
+      "status": "PASS",
+      "detail": "found",
+      "area": "static"
+    },
+    {
+      "id": "ST-16",
+      "name": "Engine contains v\", \"lang7\"",
+      "status": "PASS",
+      "detail": "found",
+      "area": "static"
+    },
+    {
+      "id": "ST-PAGE-de",
+      "name": "i18n-page.js has de titles",
+      "status": "PASS",
+      "detail": "subpage chrome map",
+      "area": "static"
+    },
+    {
+      "id": "ST-PAGE-fr",
+      "name": "i18n-page.js has fr titles",
+      "status": "PASS",
+      "detail": "subpage chrome map",
+      "area": "static"
+    },
+    {
+      "id": "ST-PAGE-ro",
+      "name": "i18n-page.js has ro titles",
+      "status": "PASS",
+      "detail": "subpage chrome map",
+      "area": "static"
+    },
+    {
+      "id": "ST-HTML-index.html",
+      "name": "index.html loads DE/FR/RO packs v=7",
+      "status": "PASS",
+      "detail": "ok",
+      "area": "static"
+    },
+    {
+      "id": "ST-HREFLANG-index.html-de",
+      "name": "index.html hreflang=de",
+      "status": "PASS",
+      "detail": "hreflang=\"de\"",
+      "area": "seo"
+    },
+    {
+      "id": "ST-HREFLANG-index.html-fr",
+      "name": "index.html hreflang=fr",
+      "status": "PASS",
+      "detail": "hreflang=\"fr\"",
+      "area": "seo"
+    },
+    {
+      "id": "ST-HREFLANG-index.html-ro",
+      "name": "index.html hreflang=ro",
+      "status": "PASS",
+      "detail": "hreflang=\"ro\"",
+      "area": "seo"
+    },
+    {
+      "id": "ST-HTML-crypto-latest.html",
+      "name": "crypto-latest.html loads DE/FR/RO packs v=7",
+      "status": "PASS",
+      "detail": "ok",
+      "area": "static"
+    },
+    {
+      "id": "ST-HREFLANG-crypto-latest.html-de",
+      "name": "crypto-latest.html hreflang=de",
+      "status": "PASS",
+      "detail": "hreflang=\"de\"",
+      "area": "seo"
+    },
+    {
+      "id": "ST-HREFLANG-crypto-latest.html-fr",
+      "name": "crypto-latest.html hreflang=fr",
+      "status": "PASS",
+      "detail": "hreflang=\"fr\"",
+      "area": "seo"
+    },
+    {
+      "id": "ST-HREFLANG-crypto-latest.html-ro",
+      "name": "crypto-latest.html hreflang=ro",
+      "status": "PASS",
+      "detail": "hreflang=\"ro\"",
+      "area": "seo"
+    },
+    {
+      "id": "ST-HTML-sp500-latest.html",
+      "name": "sp500-latest.html loads DE/FR/RO packs v=7",
+      "status": "PASS",
+      "detail": "ok",
+      "area": "static"
+    },
+    {
+      "id": "ST-HREFLANG-sp500-latest.html-de",
+      "name": "sp500-latest.html hreflang=de",
+      "status": "PASS",
+      "detail": "hreflang=\"de\"",
+      "area": "seo"
+    },
+    {
+      "id": "ST-HREFLANG-sp500-latest.html-fr",
+      "name": "sp500-latest.html hreflang=fr",
+      "status": "PASS",
+      "detail": "hreflang=\"fr\"",
+      "area": "seo"
+    },
+    {
+      "id": "ST-HREFLANG-sp500-latest.html-ro",
+      "name": "sp500-latest.html hreflang=ro",
+      "status": "PASS",
+      "detail": "hreflang=\"ro\"",
+      "area": "seo"
+    },
+    {
+      "id": "ST-HTML-tales-whitepaper.html",
+      "name": "tales-whitepaper.html loads DE/FR/RO packs v=7",
+      "status": "PASS",
+      "detail": "ok",
+      "area": "static"
+    },
+    {
+      "id": "ST-HREFLANG-tales-whitepaper.html-de",
+      "name": "tales-whitepaper.html hreflang=de",
+      "status": "PASS",
+      "detail": "hreflang=\"de\"",
+      "area": "seo"
+    },
+    {
+      "id": "ST-HREFLANG-tales-whitepaper.html-fr",
+      "name": "tales-whitepaper.html hreflang=fr",
+      "status": "PASS",
+      "detail": "hreflang=\"fr\"",
+      "area": "seo"
+    },
+    {
+      "id": "ST-HREFLANG-tales-whitepaper.html-ro",
+      "name": "tales-whitepaper.html hreflang=ro",
+      "status": "PASS",
+      "detail": "hreflang=\"ro\"",
+      "area": "seo"
+    },
+    {
+      "id": "ST-HTML-crypto-whitepapers.html",
+      "name": "crypto-whitepapers.html loads DE/FR/RO packs v=7",
+      "status": "PASS",
+      "detail": "ok",
+      "area": "static"
+    },
+    {
+      "id": "ST-HREFLANG-crypto-whitepapers.html-de",
+      "name": "crypto-whitepapers.html hreflang=de",
+      "status": "PASS",
+      "detail": "hreflang=\"de\"",
+      "area": "seo"
+    },
+    {
+      "id": "ST-HREFLANG-crypto-whitepapers.html-fr",
+      "name": "crypto-whitepapers.html hreflang=fr",
+      "status": "PASS",
+      "detail": "hreflang=\"fr\"",
+      "area": "seo"
+    },
+    {
+      "id": "ST-HREFLANG-crypto-whitepapers.html-ro",
+      "name": "crypto-whitepapers.html hreflang=ro",
+      "status": "PASS",
+      "detail": "hreflang=\"ro\"",
+      "area": "seo"
+    },
+    {
+      "id": "ST-HTML-wall-street-sp500-history.html",
+      "name": "wall-street-sp500-history.html loads DE/FR/RO packs v=7",
+      "status": "PASS",
+      "detail": "ok",
+      "area": "static"
+    },
+    {
+      "id": "ST-HREFLANG-wall-street-sp500-history.html-de",
+      "name": "wall-street-sp500-history.html hreflang=de",
+      "status": "PASS",
+      "detail": "hreflang=\"de\"",
+      "area": "seo"
+    },
+    {
+      "id": "ST-HREFLANG-wall-street-sp500-history.html-fr",
+      "name": "wall-street-sp500-history.html hreflang=fr",
+      "status": "PASS",
+      "detail": "hreflang=\"fr\"",
+      "area": "seo"
+    },
+    {
+      "id": "ST-HREFLANG-wall-street-sp500-history.html-ro",
+      "name": "wall-street-sp500-history.html hreflang=ro",
+      "status": "PASS",
+      "detail": "hreflang=\"ro\"",
+      "area": "seo"
+    },
+    {
+      "id": "ST-HTML-sitemap.html",
+      "name": "sitemap.html loads DE/FR/RO packs v=7",
+      "status": "PASS",
+      "detail": "ok",
+      "area": "static"
+    },
+    {
+      "id": "ST-HREFLANG-sitemap.html-de",
+      "name": "sitemap.html hreflang=de",
+      "status": "PASS",
+      "detail": "hreflang=\"de\"",
+      "area": "seo"
+    },
+    {
+      "id": "ST-HREFLANG-sitemap.html-fr",
+      "name": "sitemap.html hreflang=fr",
+      "status": "PASS",
+      "detail": "hreflang=\"fr\"",
+      "area": "seo"
+    },
+    {
+      "id": "ST-HREFLANG-sitemap.html-ro",
+      "name": "sitemap.html hreflang=ro",
+      "status": "PASS",
+      "detail": "hreflang=\"ro\"",
+      "area": "seo"
+    },
+    {
+      "id": "ST-HTML-404.html",
+      "name": "404.html loads DE/FR/RO packs v=7",
+      "status": "PASS",
+      "detail": "ok",
+      "area": "static"
+    },
+    {
+      "id": "ST-NODE",
+      "name": "node available for syntax check",
+      "status": "PASS",
+      "detail": "C:\\Program Files\\nodejs\\node.EXE",
+      "area": "static"
+    },
+    {
+      "id": "ST-SYNTAX-i18n.js",
+      "name": "node --check i18n.js",
+      "status": "PASS",
+      "detail": "syntax OK",
+      "area": "static"
+    },
+    {
+      "id": "ST-SYNTAX-i18n-page.js",
+      "name": "node --check i18n-page.js",
+      "status": "PASS",
+      "detail": "syntax OK",
+      "area": "static"
+    },
+    {
+      "id": "ST-SYNTAX-i18n-de.js",
+      "name": "node --check i18n-de.js",
+      "status": "PASS",
+      "detail": "syntax OK",
+      "area": "static"
+    },
+    {
+      "id": "ST-SYNTAX-i18n-fr.js",
+      "name": "node --check i18n-fr.js",
+      "status": "PASS",
+      "detail": "syntax OK",
+      "area": "static"
+    },
+    {
+      "id": "ST-SYNTAX-i18n-ro.js",
+      "name": "node --check i18n-ro.js",
+      "status": "PASS",
+      "detail": "syntax OK",
+      "area": "static"
+    },
+    {
+      "id": "ST-SYNTAX-i18n-es.js",
+      "name": "node --check i18n-es.js",
+      "status": "PASS",
+      "detail": "syntax OK",
+      "area": "static"
+    },
+    {
+      "id": "ST-SYNTAX-i18n-ja.js",
+      "name": "node --check i18n-ja.js",
+      "status": "PASS",
+      "detail": "syntax OK",
+      "area": "static"
+    },
+    {
+      "id": "ST-SYNTAX-i18n-ko.js",
+      "name": "node --check i18n-ko.js",
+      "status": "PASS",
+      "detail": "syntax OK",
+      "area": "static"
+    },
+    {
+      "id": "PK-load-es",
+      "name": "load-es",
+      "status": "PASS",
+      "detail": "TOI_I18N_ES",
+      "area": "packs"
+    },
+    {
+      "id": "PK-load-ja",
+      "name": "load-ja",
+      "status": "PASS",
+      "detail": "TOI_I18N_JA",
+      "area": "packs"
+    },
+    {
+      "id": "PK-load-ko",
+      "name": "load-ko",
+      "status": "PASS",
+      "detail": "TOI_I18N_KO",
+      "area": "packs"
+    },
+    {
+      "id": "PK-load-de",
+      "name": "load-de",
+      "status": "PASS",
+      "detail": "TOI_I18N_DE",
+      "area": "packs"
+    },
+    {
+      "id": "PK-load-fr",
+      "name": "load-fr",
+      "status": "PASS",
+      "detail": "TOI_I18N_FR",
+      "area": "packs"
+    },
+    {
+      "id": "PK-load-ro",
+      "name": "load-ro",
+      "status": "PASS",
+      "detail": "TOI_I18N_RO",
+      "area": "packs"
+    },
+    {
+      "id": "PK-baseline-es-keys",
+      "name": "baseline-es-keys",
+      "status": "PASS",
+      "detail": "es keys=105",
+      "area": "packs"
+    },
+    {
+      "id": "PK-key-parity-de",
+      "name": "key-parity-de",
+      "status": "PASS",
+      "detail": "superset of ES",
+      "area": "packs"
+    },
+    {
+      "id": "PK-docLang-de",
+      "name": "docLang-de",
+      "status": "PASS",
+      "detail": "de",
+      "area": "packs"
+    },
+    {
+      "id": "PK-brand-de",
+      "name": "brand-de",
+      "status": "PASS",
+      "detail": "Geschichten eines jungen Investors",
+      "area": "packs"
+    },
+    {
+      "id": "PK-status-placeholder-de",
+      "name": "status-placeholder-de",
+      "status": "PASS",
+      "detail": "Live-Preise · zuletzt aktualisiert {t} · Bitcoin, Ethereum und S&P 500 ETF (SPY)",
+      "area": "packs"
+    },
+    {
+      "id": "PK-html-audience-de",
+      "name": "html-audience-de",
+      "status": "PASS",
+      "detail": "<span class=\"label\">Zielgruppe:</span> Diese Erzählung richtet sich nicht an ins",
+      "area": "packs"
+    },
+    {
+      "id": "PK-html-donations-lead-de",
+      "name": "html-donations-lead-de",
+      "status": "PASS",
+      "detail": "lead",
+      "area": "packs"
+    },
+    {
+      "id": "PK-html-donations-thanks-de",
+      "name": "html-donations-thanks-de",
+      "status": "PASS",
+      "detail": "thanks",
+      "area": "packs"
+    },
+    {
+      "id": "PK-html-donations-d1-de",
+      "name": "html-donations-d1-de",
+      "status": "PASS",
+      "detail": "d1",
+      "area": "packs"
+    },
+    {
+      "id": "PK-key-parity-fr",
+      "name": "key-parity-fr",
+      "status": "PASS",
+      "detail": "superset of ES",
+      "area": "packs"
+    },
+    {
+      "id": "PK-docLang-fr",
+      "name": "docLang-fr",
+      "status": "PASS",
+      "detail": "fr",
+      "area": "packs"
+    },
+    {
+      "id": "PK-brand-fr",
+      "name": "brand-fr",
+      "status": "PASS",
+      "detail": "Récits d'un jeune investisseur",
+      "area": "packs"
+    },
+    {
+      "id": "PK-status-placeholder-fr",
+      "name": "status-placeholder-fr",
+      "status": "PASS",
+      "detail": "Cours en direct · dernière mise à jour {t} · Bitcoin, Ethereum et S&P 500 ETF (SPY)",
+      "area": "packs"
+    },
+    {
+      "id": "PK-html-audience-fr",
+      "name": "html-audience-fr",
+      "status": "PASS",
+      "detail": "<span class=\"label\">Public visé :</span> Ce récit ne s'adresse pas aux instituti",
+      "area": "packs"
+    },
+    {
+      "id": "PK-html-donations-lead-fr",
+      "name": "html-donations-lead-fr",
+      "status": "PASS",
+      "detail": "lead",
+      "area": "packs"
+    },
+    {
+      "id": "PK-html-donations-thanks-fr",
+      "name": "html-donations-thanks-fr",
+      "status": "PASS",
+      "detail": "thanks",
+      "area": "packs"
+    },
+    {
+      "id": "PK-html-donations-d1-fr",
+      "name": "html-donations-d1-fr",
+      "status": "PASS",
+      "detail": "d1",
+      "area": "packs"
+    },
+    {
+      "id": "PK-key-parity-ro",
+      "name": "key-parity-ro",
+      "status": "PASS",
+      "detail": "superset of ES",
+      "area": "packs"
+    },
+    {
+      "id": "PK-docLang-ro",
+      "name": "docLang-ro",
+      "status": "PASS",
+      "detail": "ro",
+      "area": "packs"
+    },
+    {
+      "id": "PK-brand-ro",
+      "name": "brand-ro",
+      "status": "PASS",
+      "detail": "Poveștile unui tânăr investitor",
+      "area": "packs"
+    },
+    {
+      "id": "PK-status-placeholder-ro",
+      "name": "status-placeholder-ro",
+      "status": "PASS",
+      "detail": "Prețuri live · ultima actualizare {t} · Bitcoin, Ethereum și S&P 500 ETF (SPY)",
+      "area": "packs"
+    },
+    {
+      "id": "PK-html-audience-ro",
+      "name": "html-audience-ro",
+      "status": "PASS",
+      "detail": "<span class=\"label\">Publicul țintă:</span> Această narațiune nu este destinată i",
+      "area": "packs"
+    },
+    {
+      "id": "PK-html-donations-lead-ro",
+      "name": "html-donations-lead-ro",
+      "status": "PASS",
+      "detail": "lead",
+      "area": "packs"
+    },
+    {
+      "id": "PK-html-donations-thanks-ro",
+      "name": "html-donations-thanks-ro",
+      "status": "PASS",
+      "detail": "thanks",
+      "area": "packs"
+    },
+    {
+      "id": "PK-html-donations-d1-ro",
+      "name": "html-donations-d1-ro",
+      "status": "PASS",
+      "detail": "d1",
+      "area": "packs"
+    },
+    {
+      "id": "PK-de-brand",
+      "name": "de-brand",
+      "status": "PASS",
+      "detail": "Geschichten eines jungen Investors",
+      "area": "packs"
+    },
+    {
+      "id": "PK-fr-brand",
+      "name": "fr-brand",
+      "status": "PASS",
+      "detail": "Récits d'un jeune investisseur",
+      "area": "packs"
+    },
+    {
+      "id": "PK-ro-brand",
+      "name": "ro-brand",
+      "status": "PASS",
+      "detail": "Poveștile unui tânăr investitor",
+      "area": "packs"
+    },
+    {
+      "id": "PK-de-umlaut",
+      "name": "de-umlaut",
+      "status": "PASS",
+      "detail": "German diacritics present",
+      "area": "packs"
+    },
+    {
+      "id": "PK-fr-accent",
+      "name": "fr-accent",
+      "status": "PASS",
+      "detail": "French diacritics present",
+      "area": "packs"
+    },
+    {
+      "id": "PK-ro-comma-s",
+      "name": "ro-comma-s",
+      "status": "PASS",
+      "detail": "U+0219 ș present",
+      "area": "packs"
+    },
+    {
+      "id": "PK-ro-comma-t",
+      "name": "ro-comma-t",
+      "status": "PASS",
+      "detail": "U+021B ț present",
+      "area": "packs"
+    },
+    {
+      "id": "PK-ro-no-cedilla-s",
+      "name": "ro-no-cedilla-s",
+      "status": "PASS",
+      "detail": "no cedilla ş",
+      "area": "packs"
+    },
+    {
+      "id": "PK-ro-no-cedilla-t",
+      "name": "ro-no-cedilla-t",
+      "status": "PASS",
+      "detail": "no cedilla ţ",
+      "area": "packs"
+    },
+    {
+      "id": "PK-no-english-ui-de",
+      "name": "no-english-ui-de",
+      "status": "PASS",
+      "detail": "UI chrome translated",
+      "area": "packs"
+    },
+    {
+      "id": "PK-no-english-ui-fr",
+      "name": "no-english-ui-fr",
+      "status": "PASS",
+      "detail": "UI chrome translated",
+      "area": "packs"
+    },
+    {
+      "id": "PK-no-english-ui-ro",
+      "name": "no-english-ui-ro",
+      "status": "PASS",
+      "detail": "UI chrome translated",
+      "area": "packs"
+    },
+    {
+      "id": "PK-unique-brands",
+      "name": "unique-brands",
+      "status": "PASS",
+      "detail": "Geschichten eines jungen Investors | Récits d'un jeune investisseur | Poveștile unui tânăr investitor | Relatos de un joven inversor | 若き投資家の物語 | 젊은 투자자의 이야기",
+      "area": "packs"
+    },
+    {
+      "id": "PK-de-not-fr",
+      "name": "de-not-fr",
+      "status": "PASS",
+      "detail": "de != fr",
+      "area": "packs"
+    },
+    {
+      "id": "PK-fr-not-ro",
+      "name": "fr-not-ro",
+      "status": "PASS",
+      "detail": "fr != ro",
+      "area": "packs"
+    },
+    {
+      "id": "PK-cross-de-no-fr-global",
+      "name": "cross-de-no-fr-global",
+      "status": "PASS",
+      "detail": "de pack",
+      "area": "packs"
+    },
+    {
+      "id": "PK-cross-fr-no-de-global",
+      "name": "cross-fr-no-de-global",
+      "status": "PASS",
+      "detail": "fr pack",
+      "area": "packs"
+    },
+    {
+      "id": "PK-cross-ro-no-de-global",
+      "name": "cross-ro-no-de-global",
+      "status": "PASS",
+      "detail": "ro pack",
+      "area": "packs"
+    },
+    {
+      "id": "PK-no-empty-strings",
+      "name": "no-empty-strings",
+      "status": "PASS",
+      "detail": "all filled",
+      "area": "packs"
+    },
+    {
+      "id": "TQ-LOAD-de",
+      "name": "Load de pack as JSON",
+      "status": "PASS",
+      "detail": "23 top keys",
+      "area": "translation"
+    },
+    {
+      "id": "TQ-de-brandTitle",
+      "name": "de brandTitle",
+      "status": "PASS",
+      "detail": "Geschichten eines jungen Investors",
+      "area": "translation"
+    },
+    {
+      "id": "TQ-de-nav.beginning",
+      "name": "de nav.beginning",
+      "status": "PASS",
+      "detail": "Anfang",
+      "area": "translation"
+    },
+    {
+      "id": "TQ-de-nav.donate",
+      "name": "de nav.donate",
+      "status": "PASS",
+      "detail": "Spenden",
+      "area": "translation"
+    },
+    {
+      "id": "TQ-de-disclaimer.title",
+      "name": "de disclaimer.title",
+      "status": "PASS",
+      "detail": "Finanzrechtlicher Hinweis",
+      "area": "translation"
+    },
+    {
+      "id": "TQ-de-chat.fab",
+      "name": "de chat.fab",
+      "status": "PASS",
+      "detail": "Live-Chat",
+      "area": "translation"
+    },
+    {
+      "id": "TQ-de-chapters.c1title",
+      "name": "de chapters.c1title",
+      "status": "PASS",
+      "detail": "Der Anfang (2017)",
+      "area": "translation"
+    },
+    {
+      "id": "TQ-de-footer.sitemap",
+      "name": "de footer.sitemap",
+      "status": "PASS",
+      "detail": "Sitemap",
+      "area": "translation"
+    },
+    {
+      "id": "TQ-de-c1-bitcoin",
+      "name": "de chapter 1 keeps Bitcoin",
+      "status": "PASS",
+      "detail": "proper nouns preserved",
+      "area": "translation"
+    },
+    {
+      "id": "TQ-de-disclaimer-risk",
+      "name": "de disclaimer has risk line",
+      "status": "PASS",
+      "detail": "Investieren Sie auf eigenes Risiko.",
+      "area": "translation"
+    },
+    {
+      "id": "TQ-LOAD-fr",
+      "name": "Load fr pack as JSON",
+      "status": "PASS",
+      "detail": "23 top keys",
+      "area": "translation"
+    },
+    {
+      "id": "TQ-fr-brandTitle",
+      "name": "fr brandTitle",
+      "status": "PASS",
+      "detail": "Récits d'un jeune investisseur",
+      "area": "translation"
+    },
+    {
+      "id": "TQ-fr-nav.beginning",
+      "name": "fr nav.beginning",
+      "status": "PASS",
+      "detail": "Début",
+      "area": "translation"
+    },
+    {
+      "id": "TQ-fr-nav.donate",
+      "name": "fr nav.donate",
+      "status": "PASS",
+      "detail": "Faire un don",
+      "area": "translation"
+    },
+    {
+      "id": "TQ-fr-disclaimer.title",
+      "name": "fr disclaimer.title",
+      "status": "PASS",
+      "detail": "Avertissement financier",
+      "area": "translation"
+    },
+    {
+      "id": "TQ-fr-chat.fab",
+      "name": "fr chat.fab",
+      "status": "PASS",
+      "detail": "Chat en direct",
+      "area": "translation"
+    },
+    {
+      "id": "TQ-fr-chapters.c1title",
+      "name": "fr chapters.c1title",
+      "status": "PASS",
+      "detail": "Le début (2017)",
+      "area": "translation"
+    },
+    {
+      "id": "TQ-fr-footer.sitemap",
+      "name": "fr footer.sitemap",
+      "status": "PASS",
+      "detail": "Plan du site",
+      "area": "translation"
+    },
+    {
+      "id": "TQ-fr-c1-bitcoin",
+      "name": "fr chapter 1 keeps Bitcoin",
+      "status": "PASS",
+      "detail": "proper nouns preserved",
+      "area": "translation"
+    },
+    {
+      "id": "TQ-fr-disclaimer-risk",
+      "name": "fr disclaimer has risk line",
+      "status": "PASS",
+      "detail": "Investissez à vos propres risques.",
+      "area": "translation"
+    },
+    {
+      "id": "TQ-LOAD-ro",
+      "name": "Load ro pack as JSON",
+      "status": "PASS",
+      "detail": "23 top keys",
+      "area": "translation"
+    },
+    {
+      "id": "TQ-ro-brandTitle",
+      "name": "ro brandTitle",
+      "status": "PASS",
+      "detail": "Poveștile unui tânăr investitor",
+      "area": "translation"
+    },
+    {
+      "id": "TQ-ro-nav.beginning",
+      "name": "ro nav.beginning",
+      "status": "PASS",
+      "detail": "Început",
+      "area": "translation"
+    },
+    {
+      "id": "TQ-ro-nav.donate",
+      "name": "ro nav.donate",
+      "status": "PASS",
+      "detail": "Donează",
+      "area": "translation"
+    },
+    {
+      "id": "TQ-ro-disclaimer.title",
+      "name": "ro disclaimer.title",
+      "status": "PASS",
+      "detail": "Declinare de responsabilitate financiară",
+      "area": "translation"
+    },
+    {
+      "id": "TQ-ro-chat.fab",
+      "name": "ro chat.fab",
+      "status": "PASS",
+      "detail": "Chat live",
+      "area": "translation"
+    },
+    {
+      "id": "TQ-ro-chapters.c1title",
+      "name": "ro chapters.c1title",
+      "status": "PASS",
+      "detail": "Începutul (2017)",
+      "area": "translation"
+    },
+    {
+      "id": "TQ-ro-footer.sitemap",
+      "name": "ro footer.sitemap",
+      "status": "PASS",
+      "detail": "Harta site-ului",
+      "area": "translation"
+    },
+    {
+      "id": "TQ-ro-c1-bitcoin",
+      "name": "ro chapter 1 keeps Bitcoin",
+      "status": "PASS",
+      "detail": "proper nouns preserved",
+      "area": "translation"
+    },
+    {
+      "id": "TQ-ro-disclaimer-risk",
+      "name": "ro disclaimer has risk line",
+      "status": "PASS",
+      "detail": "Investește pe propriul risc.",
+      "area": "translation"
+    },
+    {
+      "id": "UX-01",
+      "name": "Language switcher wraps on small screens",
+      "status": "PASS",
+      "detail": "flex-wrap on #toi-lang-switch",
+      "area": "ux"
+    },
+    {
+      "id": "UX-02",
+      "name": "Language switcher uses safe-area insets",
+      "status": "PASS",
+      "detail": "env(safe-area-inset-*)",
+      "area": "ux"
+    },
+    {
+      "id": "UX-03",
+      "name": "Mobile switcher lifted above chat FAB",
+      "status": "PASS",
+      "detail": "bottom offset under 1280px",
+      "area": "ux"
+    },
+    {
+      "id": "UX-04",
+      "name": "Active language highlighted",
+      "status": "PASS",
+      "detail": "gold active color",
+      "area": "ux"
+    },
+    {
+      "id": "UX-05",
+      "name": "Switcher has 7 language buttons",
+      "status": "PASS",
+      "detail": "EN JA KO ES DE FR RO",
+      "area": "ux"
+    },
+    {
+      "id": "UX-06",
+      "name": "Home viewport meta present",
+      "status": "PASS",
+      "detail": "responsive baseline",
+      "area": "ux"
+    },
+    {
+      "id": "UX-07",
+      "name": "Focus-visible styles exist",
+      "status": "PASS",
+      "detail": "keyboard users",
+      "area": "ux"
+    },
+    {
+      "id": "UX-08",
+      "name": "Chat FAB and language switcher on opposite sides",
+      "status": "PASS",
+      "detail": "lang left, chat typically right/top",
+      "area": "ux"
+    },
+    {
+      "id": "UX-09",
+      "name": "Switcher dark panel + gold border",
+      "status": "PASS",
+      "detail": "matches site gold theme",
+      "area": "ux"
+    },
+    {
+      "id": "UX-10",
+      "name": "Aria label on language navigation",
+      "status": "PASS",
+      "detail": "role=navigation + aria-label",
+      "area": "ux"
+    },
+    {
+      "id": "UX-11",
+      "name": "Seven-code switcher fits 320px width (estimate)",
+      "status": "PASS",
+      "detail": "7×~28px + gaps ≈ 220px < 320px; wraps if needed",
+      "area": "ux"
+    },
+    {
+      "id": "UX-12-de",
+      "name": "de common.back present",
+      "status": "PASS",
+      "detail": "subpage back-link string",
+      "area": "ux"
+    },
+    {
+      "id": "UX-12-fr",
+      "name": "fr common.back present",
+      "status": "PASS",
+      "detail": "subpage back-link string",
+      "area": "ux"
+    },
+    {
+      "id": "UX-12-ro",
+      "name": "ro common.back present",
+      "status": "PASS",
+      "detail": "subpage back-link string",
+      "area": "ux"
+    },
+    {
+      "id": "HTTP-SERVER",
+      "name": "Local server reachable",
+      "status": "PASS",
+      "detail": "http://127.0.0.1:8780",
+      "area": "http"
+    },
+    {
+      "id": "HTTP-/",
+      "name": "GET /",
+      "status": "PASS",
+      "detail": "HTTP 200 159727B 2ms",
+      "area": "http",
+      "ms": 2.051600007689558,
+      "bytes": 159727
+    },
+    {
+      "id": "HTTP-/index.html",
+      "name": "GET /index.html",
+      "status": "PASS",
+      "detail": "HTTP 200 159727B 4ms",
+      "area": "http",
+      "ms": 3.732999990461394,
+      "bytes": 159727
+    },
+    {
+      "id": "HTTP-/crypto-latest.html",
+      "name": "GET /crypto-latest.html",
+      "status": "PASS",
+      "detail": "HTTP 200 21632B 5ms",
+      "area": "http",
+      "ms": 4.523800002061762,
+      "bytes": 21632
+    },
+    {
+      "id": "HTTP-/sp500-latest.html",
+      "name": "GET /sp500-latest.html",
+      "status": "PASS",
+      "detail": "HTTP 200 21977B 2ms",
+      "area": "http",
+      "ms": 2.1163999917916954,
+      "bytes": 21977
+    },
+    {
+      "id": "HTTP-/tales-whitepaper.html",
+      "name": "GET /tales-whitepaper.html",
+      "status": "PASS",
+      "detail": "HTTP 200 17990B 2ms",
+      "area": "http",
+      "ms": 2.031900003203191,
+      "bytes": 17990
+    },
+    {
+      "id": "HTTP-/crypto-whitepapers.html",
+      "name": "GET /crypto-whitepapers.html",
+      "status": "PASS",
+      "detail": "HTTP 200 11089B 2ms",
+      "area": "http",
+      "ms": 2.0471000025281683,
+      "bytes": 11089
+    },
+    {
+      "id": "HTTP-/wall-street-sp500-history.html",
+      "name": "GET /wall-street-sp500-history.html",
+      "status": "PASS",
+      "detail": "HTTP 200 11781B 2ms",
+      "area": "http",
+      "ms": 2.4545000051148236,
+      "bytes": 11781
+    },
+    {
+      "id": "HTTP-/sitemap.html",
+      "name": "GET /sitemap.html",
+      "status": "PASS",
+      "detail": "HTTP 200 4969B 2ms",
+      "area": "http",
+      "ms": 2.1394000068539754,
+      "bytes": 4969
+    },
+    {
+      "id": "HTTP-/404.html",
+      "name": "GET /404.html",
+      "status": "PASS",
+      "detail": "HTTP 200 4072B 2ms",
+      "area": "http",
+      "ms": 2.12390000524465,
+      "bytes": 4072
+    },
+    {
+      "id": "HTTP-/robots.txt",
+      "name": "GET /robots.txt",
+      "status": "PASS",
+      "detail": "HTTP 200 799B 2ms",
+      "area": "http",
+      "ms": 2.0769999973708764,
+      "bytes": 799
+    },
+    {
+      "id": "HTTP-/sitemap.xml",
+      "name": "GET /sitemap.xml",
+      "status": "PASS",
+      "detail": "HTTP 200 1396B 2ms",
+      "area": "http",
+      "ms": 2.0742000051541254,
+      "bytes": 1396
+    },
+    {
+      "id": "HTTP-/favicon.svg",
+      "name": "GET /favicon.svg",
+      "status": "PASS",
+      "detail": "HTTP 200 478B 2ms",
+      "area": "http",
+      "ms": 2.2942999930819497,
+      "bytes": 478
+    },
+    {
+      "id": "HTTP-/js/i18n.js",
+      "name": "GET /js/i18n.js",
+      "status": "PASS",
+      "detail": "HTTP 200 20819B 2ms",
+      "area": "http",
+      "ms": 1.8673000013222918,
+      "bytes": 20819
+    },
+    {
+      "id": "HTTP-/js/i18n-ja.js",
+      "name": "GET /js/i18n-ja.js",
+      "status": "PASS",
+      "detail": "HTTP 200 13790B 2ms",
+      "area": "http",
+      "ms": 1.861199998529628,
+      "bytes": 13790
+    },
+    {
+      "id": "HTTP-/js/i18n-ko.js",
+      "name": "GET /js/i18n-ko.js",
+      "status": "PASS",
+      "detail": "HTTP 200 12013B 2ms",
+      "area": "http",
+      "ms": 1.7013000033330172,
+      "bytes": 12013
+    },
+    {
+      "id": "HTTP-/js/i18n-es.js",
+      "name": "GET /js/i18n-es.js",
+      "status": "PASS",
+      "detail": "HTTP 200 12090B 2ms",
+      "area": "http",
+      "ms": 1.6900999908102676,
+      "bytes": 12090
+    },
+    {
+      "id": "HTTP-/js/i18n-de.js",
+      "name": "GET /js/i18n-de.js",
+      "status": "PASS",
+      "detail": "HTTP 200 12854B 2ms",
+      "area": "http",
+      "ms": 1.9148999999742955,
+      "bytes": 12854
+    },
+    {
+      "id": "HTTP-/js/i18n-fr.js",
+      "name": "GET /js/i18n-fr.js",
+      "status": "PASS",
+      "detail": "HTTP 200 13336B 2ms",
+      "area": "http",
+      "ms": 2.4089999933494255,
+      "bytes": 13336
+    },
+    {
+      "id": "HTTP-/js/i18n-ro.js",
+      "name": "GET /js/i18n-ro.js",
+      "status": "PASS",
+      "detail": "HTTP 200 12827B 3ms",
+      "area": "http",
+      "ms": 3.251799993449822,
+      "bytes": 12827
+    },
+    {
+      "id": "HTTP-/js/i18n-page.js",
+      "name": "GET /js/i18n-page.js",
+      "status": "PASS",
+      "detail": "HTTP 200 11812B 3ms",
+      "area": "http",
+      "ms": 2.9710000089835376,
+      "bytes": 11812
+    },
+    {
+      "id": "FN-HOME-en",
+      "name": "Home ?lang=en",
+      "status": "PASS",
+      "detail": "HTTP 200 engine=True pack=True 2ms",
+      "area": "functional"
+    },
+    {
+      "id": "FN-HOME-ja",
+      "name": "Home ?lang=ja",
+      "status": "PASS",
+      "detail": "HTTP 200 engine=True pack=True 2ms",
+      "area": "functional"
+    },
+    {
+      "id": "FN-HOME-ko",
+      "name": "Home ?lang=ko",
+      "status": "PASS",
+      "detail": "HTTP 200 engine=True pack=True 2ms",
+      "area": "functional"
+    },
+    {
+      "id": "FN-HOME-es",
+      "name": "Home ?lang=es",
+      "status": "PASS",
+      "detail": "HTTP 200 engine=True pack=True 3ms",
+      "area": "functional"
+    },
+    {
+      "id": "FN-HOME-de",
+      "name": "Home ?lang=de",
+      "status": "PASS",
+      "detail": "HTTP 200 engine=True pack=True 2ms",
+      "area": "functional"
+    },
+    {
+      "id": "FN-HOME-fr",
+      "name": "Home ?lang=fr",
+      "status": "PASS",
+      "detail": "HTTP 200 engine=True pack=True 2ms",
+      "area": "functional"
+    },
+    {
+      "id": "FN-HOME-ro",
+      "name": "Home ?lang=ro",
+      "status": "PASS",
+      "detail": "HTTP 200 engine=True pack=True 2ms",
+      "area": "functional"
+    },
+    {
+      "id": "FN-SUB-crypto-latest.html-de",
+      "name": "/crypto-latest.html ?lang=de",
+      "status": "PASS",
+      "detail": "HTTP 200 page-js=True",
+      "area": "functional"
+    },
+    {
+      "id": "FN-SUB-crypto-latest.html-fr",
+      "name": "/crypto-latest.html ?lang=fr",
+      "status": "PASS",
+      "detail": "HTTP 200 page-js=True",
+      "area": "functional"
+    },
+    {
+      "id": "FN-SUB-crypto-latest.html-ro",
+      "name": "/crypto-latest.html ?lang=ro",
+      "status": "PASS",
+      "detail": "HTTP 200 page-js=True",
+      "area": "functional"
+    },
+    {
+      "id": "FN-SUB-sp500-latest.html-de",
+      "name": "/sp500-latest.html ?lang=de",
+      "status": "PASS",
+      "detail": "HTTP 200 page-js=True",
+      "area": "functional"
+    },
+    {
+      "id": "FN-SUB-sp500-latest.html-fr",
+      "name": "/sp500-latest.html ?lang=fr",
+      "status": "PASS",
+      "detail": "HTTP 200 page-js=True",
+      "area": "functional"
+    },
+    {
+      "id": "FN-SUB-sp500-latest.html-ro",
+      "name": "/sp500-latest.html ?lang=ro",
+      "status": "PASS",
+      "detail": "HTTP 200 page-js=True",
+      "area": "functional"
+    },
+    {
+      "id": "FN-SUB-tales-whitepaper.html-de",
+      "name": "/tales-whitepaper.html ?lang=de",
+      "status": "PASS",
+      "detail": "HTTP 200 page-js=True",
+      "area": "functional"
+    },
+    {
+      "id": "FN-SUB-tales-whitepaper.html-fr",
+      "name": "/tales-whitepaper.html ?lang=fr",
+      "status": "PASS",
+      "detail": "HTTP 200 page-js=True",
+      "area": "functional"
+    },
+    {
+      "id": "FN-SUB-tales-whitepaper.html-ro",
+      "name": "/tales-whitepaper.html ?lang=ro",
+      "status": "PASS",
+      "detail": "HTTP 200 page-js=True",
+      "area": "functional"
+    },
+    {
+      "id": "FN-SUB-crypto-whitepapers.html-de",
+      "name": "/crypto-whitepapers.html ?lang=de",
+      "status": "PASS",
+      "detail": "HTTP 200 page-js=True",
+      "area": "functional"
+    },
+    {
+      "id": "FN-SUB-crypto-whitepapers.html-fr",
+      "name": "/crypto-whitepapers.html ?lang=fr",
+      "status": "PASS",
+      "detail": "HTTP 200 page-js=True",
+      "area": "functional"
+    },
+    {
+      "id": "FN-SUB-crypto-whitepapers.html-ro",
+      "name": "/crypto-whitepapers.html ?lang=ro",
+      "status": "PASS",
+      "detail": "HTTP 200 page-js=True",
+      "area": "functional"
+    },
+    {
+      "id": "FN-SUB-wall-street-sp500-history.html-de",
+      "name": "/wall-street-sp500-history.html ?lang=de",
+      "status": "PASS",
+      "detail": "HTTP 200 page-js=True",
+      "area": "functional"
+    },
+    {
+      "id": "FN-SUB-wall-street-sp500-history.html-fr",
+      "name": "/wall-street-sp500-history.html ?lang=fr",
+      "status": "PASS",
+      "detail": "HTTP 200 page-js=True",
+      "area": "functional"
+    },
+    {
+      "id": "FN-SUB-wall-street-sp500-history.html-ro",
+      "name": "/wall-street-sp500-history.html ?lang=ro",
+      "status": "PASS",
+      "detail": "HTTP 200 page-js=True",
+      "area": "functional"
+    },
+    {
+      "id": "FN-SUB-sitemap.html-de",
+      "name": "/sitemap.html ?lang=de",
+      "status": "PASS",
+      "detail": "HTTP 200 page-js=True",
+      "area": "functional"
+    },
+    {
+      "id": "FN-SUB-sitemap.html-fr",
+      "name": "/sitemap.html ?lang=fr",
+      "status": "PASS",
+      "detail": "HTTP 200 page-js=True",
+      "area": "functional"
+    },
+    {
+      "id": "FN-SUB-sitemap.html-ro",
+      "name": "/sitemap.html ?lang=ro",
+      "status": "PASS",
+      "detail": "HTTP 200 page-js=True",
+      "area": "functional"
+    },
+    {
+      "id": "FN-SUB-404.html-de",
+      "name": "/404.html ?lang=de",
+      "status": "PASS",
+      "detail": "HTTP 200 page-js=True",
+      "area": "functional"
+    },
+    {
+      "id": "FN-SUB-404.html-fr",
+      "name": "/404.html ?lang=fr",
+      "status": "PASS",
+      "detail": "HTTP 200 page-js=True",
+      "area": "functional"
+    },
+    {
+      "id": "FN-SUB-404.html-ro",
+      "name": "/404.html ?lang=ro",
+      "status": "PASS",
+      "detail": "HTTP 200 page-js=True",
+      "area": "functional"
+    },
+    {
+      "id": "FN-LINKS",
+      "name": "Homepage internal links resolve",
+      "status": "PASS",
+      "detail": "checked 10 links",
+      "area": "functional"
+    },
+    {
+      "id": "FN-ASSET-/js/i18n.js",
+      "name": "/js/i18n.js is JS",
+      "status": "PASS",
+      "detail": "/**  * Multi-language engine for Tales of a Young Investor  * ja = Japan IP / br",
+      "area": "functional"
+    },
+    {
+      "id": "FN-ASSET-/js/i18n-ja.js",
+      "name": "/js/i18n-ja.js is JS",
+      "status": "PASS",
+      "detail": "/**  * Japanese (ja) strings — Tales of a Young Investor  * Human-oriented educa",
+      "area": "functional"
+    },
+    {
+      "id": "FN-ASSET-/js/i18n-ko.js",
+      "name": "/js/i18n-ko.js is JS",
+      "status": "PASS",
+      "detail": "/**  * Korean (ko) — South Korea geo-IP / browser language ko  */ window.TOI_I18",
+      "area": "functional"
+    },
+    {
+      "id": "FN-ASSET-/js/i18n-es.js",
+      "name": "/js/i18n-es.js is JS",
+      "status": "PASS",
+      "detail": "/**  * Spanish (es) — Spanish-speaking countries in the Americas (geo-IP) / brow",
+      "area": "functional"
+    },
+    {
+      "id": "FN-ASSET-/js/i18n-de.js",
+      "name": "/js/i18n-de.js is JS",
+      "status": "PASS",
+      "detail": "/**  * German (de) — Germany / Austria / Liechtenstein (geo-IP) / browser de-*  ",
+      "area": "functional"
+    },
+    {
+      "id": "FN-ASSET-/js/i18n-fr.js",
+      "name": "/js/i18n-fr.js is JS",
+      "status": "PASS",
+      "detail": "/**  * French (fr) — France / Monaco (geo-IP) / browser fr-*  */ window.TOI_I18N",
+      "area": "functional"
+    },
+    {
+      "id": "FN-ASSET-/js/i18n-ro.js",
+      "name": "/js/i18n-ro.js is JS",
+      "status": "PASS",
+      "detail": "/**  * Romanian (ro) — Romania / Moldova (geo-IP) / browser ro-*  */ window.TOI_",
+      "area": "functional"
+    },
+    {
+      "id": "FN-ASSET-/js/i18n-page.js",
+      "name": "/js/i18n-page.js is JS",
+      "status": "PASS",
+      "detail": "/**  * Subpage chrome for ja / ko / es / de / fr / ro after i18n.js sets TOI_I18",
+      "area": "functional"
+    },
+    {
+      "id": "PF-SIZE-i18n.js",
+      "name": "On-disk size i18n.js",
+      "status": "PASS",
+      "detail": "20819 bytes",
+      "area": "performance"
+    },
+    {
+      "id": "PF-SIZE-i18n-page.js",
+      "name": "On-disk size i18n-page.js",
+      "status": "PASS",
+      "detail": "11812 bytes",
+      "area": "performance"
+    },
+    {
+      "id": "PF-SIZE-i18n-ja.js",
+      "name": "On-disk size i18n-ja.js",
+      "status": "PASS",
+      "detail": "13790 bytes",
+      "area": "performance"
+    },
+    {
+      "id": "PF-SIZE-i18n-ko.js",
+      "name": "On-disk size i18n-ko.js",
+      "status": "PASS",
+      "detail": "12013 bytes",
+      "area": "performance"
+    },
+    {
+      "id": "PF-SIZE-i18n-es.js",
+      "name": "On-disk size i18n-es.js",
+      "status": "PASS",
+      "detail": "12090 bytes",
+      "area": "performance"
+    },
+    {
+      "id": "PF-SIZE-i18n-de.js",
+      "name": "On-disk size i18n-de.js",
+      "status": "PASS",
+      "detail": "12854 bytes",
+      "area": "performance"
+    },
+    {
+      "id": "PF-SIZE-i18n-fr.js",
+      "name": "On-disk size i18n-fr.js",
+      "status": "PASS",
+      "detail": "13336 bytes",
+      "area": "performance"
+    },
+    {
+      "id": "PF-SIZE-i18n-ro.js",
+      "name": "On-disk size i18n-ro.js",
+      "status": "PASS",
+      "detail": "12827 bytes",
+      "area": "performance"
+    },
+    {
+      "id": "PF-BUDGET-NEW",
+      "name": "New DE+FR+RO pack budget",
+      "status": "PASS",
+      "detail": "39017 bytes combined",
+      "area": "performance"
+    },
+    {
+      "id": "PF-HOME-TTFB",
+      "name": "Home TTFB (local)",
+      "status": "PASS",
+      "detail": "n=8 median=1.9ms mean=1.9ms max=2.6ms",
+      "area": "performance",
+      "samples": [
+        1.822199992602691,
+        1.9987999985460192,
+        1.8864000012399629,
+        1.7944999999599531,
+        1.4942999987397343,
+        1.6065000090748072,
+        2.6058999937959015,
+        1.8778999947244301
+      ]
+    },
+    {
+      "id": "PF-TTFB-/js/i18n.js",
+      "name": "TTFB /js/i18n.js",
+      "status": "PASS",
+      "detail": "5.5ms 20819B",
+      "area": "performance"
+    },
+    {
+      "id": "PF-TTFB-/js/i18n-ja.js",
+      "name": "TTFB /js/i18n-ja.js",
+      "status": "PASS",
+      "detail": "6.5ms 13790B",
+      "area": "performance"
+    },
+    {
+      "id": "PF-TTFB-/js/i18n-ko.js",
+      "name": "TTFB /js/i18n-ko.js",
+      "status": "PASS",
+      "detail": "3.3ms 12013B",
+      "area": "performance"
+    },
+    {
+      "id": "PF-TTFB-/js/i18n-es.js",
+      "name": "TTFB /js/i18n-es.js",
+      "status": "PASS",
+      "detail": "2.4ms 12090B",
+      "area": "performance"
+    },
+    {
+      "id": "PF-TTFB-/js/i18n-de.js",
+      "name": "TTFB /js/i18n-de.js",
+      "status": "PASS",
+      "detail": "2.2ms 12854B",
+      "area": "performance"
+    },
+    {
+      "id": "PF-TTFB-/js/i18n-fr.js",
+      "name": "TTFB /js/i18n-fr.js",
+      "status": "PASS",
+      "detail": "2.3ms 13336B",
+      "area": "performance"
+    },
+    {
+      "id": "PF-TTFB-/js/i18n-ro.js",
+      "name": "TTFB /js/i18n-ro.js",
+      "status": "PASS",
+      "detail": "2.1ms 12827B",
+      "area": "performance"
+    },
+    {
+      "id": "PF-TTFB-/js/i18n-page.js",
+      "name": "TTFB /js/i18n-page.js",
+      "status": "PASS",
+      "detail": "2.8ms 11812B",
+      "area": "performance"
+    },
+    {
+      "id": "LD-01",
+      "name": "Load 200 requests / 20 workers",
+      "status": "PASS",
+      "detail": "ok=200 fail=0 296.4 rps elapsed=0.67s p95=509.9ms",
+      "area": "load"
+    },
+    {
+      "id": "STRESS-01",
+      "name": "Stress 500 requests / 50 workers",
+      "status": "PASS",
+      "detail": "ok=500 fail=0 error_rate=0.00% 420.6 rps elapsed=1.19s",
+      "area": "stress"
+    },
+    {
+      "id": "BR-00",
+      "name": "Playwright installed",
+      "status": "PASS",
+      "detail": "sync_playwright",
+      "area": "browser"
+    },
+    {
+      "id": "BR-HOME-de",
+      "name": "Browser home lang=de",
+      "status": "PASS",
+      "detail": "brand='Geschichten eines jungen Investors' html.lang=de data-toi-lang=de buttons=7",
+      "area": "browser"
+    },
+    {
+      "id": "BR-SWITCHER-de",
+      "name": "Switcher visible lang=de",
+      "status": "PASS",
+      "detail": "fixed bottom-left language bar",
+      "area": "browser"
+    },
+    {
+      "id": "BR-HOME-fr",
+      "name": "Browser home lang=fr",
+      "status": "PASS",
+      "detail": "brand=\"Récits d'un jeune investisseur\" html.lang=fr data-toi-lang=fr buttons=7",
+      "area": "browser"
+    },
+    {
+      "id": "BR-SWITCHER-fr",
+      "name": "Switcher visible lang=fr",
+      "status": "PASS",
+      "detail": "fixed bottom-left language bar",
+      "area": "browser"
+    },
+    {
+      "id": "BR-HOME-ro",
+      "name": "Browser home lang=ro",
+      "status": "PASS",
+      "detail": "brand='Poveștile unui tânăr investitor' html.lang=ro data-toi-lang=ro buttons=7",
+      "area": "browser"
+    },
+    {
+      "id": "BR-SWITCHER-ro",
+      "name": "Switcher visible lang=ro",
+      "status": "PASS",
+      "detail": "fixed bottom-left language bar",
+      "area": "browser"
+    },
+    {
+      "id": "BR-HOME-en",
+      "name": "Browser home lang=en",
+      "status": "PASS",
+      "detail": "brand='Tales of a Young Investor' html.lang=en data-toi-lang=en buttons=7",
+      "area": "browser"
+    },
+    {
+      "id": "BR-SWITCHER-en",
+      "name": "Switcher visible lang=en",
+      "status": "PASS",
+      "detail": "fixed bottom-left language bar",
+      "area": "browser"
+    },
+    {
+      "id": "BR-MOBILE-DE",
+      "name": "iPhone-class viewport DE switcher in bounds",
+      "status": "PASS",
+      "detail": "box={'x': 8, 'y': 745.796875, 'width': 228.578125, 'height': 31.015625}",
+      "area": "browser"
+    },
+    {
+      "id": "BR-CLICK-FR",
+      "name": "Click FR on language switcher",
+      "status": "PASS",
+      "detail": "brand=\"Récits d'un jeune investisseur\" url=http://127.0.0.1:8780/index.html?lang=fr&v=lang7",
+      "area": "browser"
+    },
+    {
+      "id": "BR-REG-ja",
+      "name": "Existing language still applies (ja)",
+      "status": "PASS",
+      "detail": "brand='若き投資家の物語'",
+      "area": "browser"
+    },
+    {
+      "id": "BR-REG-ko",
+      "name": "Existing language still applies (ko)",
+      "status": "PASS",
+      "detail": "brand='젊은 투자자의 이야기'",
+      "area": "browser"
+    },
+    {
+      "id": "BR-REG-es",
+      "name": "Existing language still applies (es)",
+      "status": "PASS",
+      "detail": "brand='Relatos de un joven inversor'",
+      "area": "browser"
+    },
+    {
+      "id": "BR-DE-CONTENT",
+      "name": "German chapter/disclaimer/nav/chat/copy",
+      "status": "PASS",
+      "detail": "c1='Der Anfang (2017)' disc='Finanzrechtlicher Hinweis' donate='Spenden' chat='Live-Chat' copy='Adresse kopieren'",
+      "area": "browser"
+    },
+    {
+      "id": "BR-DE-CHAT",
+      "name": "German live-chat panel opens",
+      "status": "PASS",
+      "detail": "hidden=None",
+      "area": "browser"
+    },
+    {
+      "id": "BR-FR-C1",
+      "name": "fr chapter 1 heading",
+      "status": "PASS",
+      "detail": "Le début (2017)",
+      "area": "browser"
+    },
+    {
+      "id": "BR-RO-C1",
+      "name": "ro chapter 1 heading",
+      "status": "PASS",
+      "detail": "Începutul (2017)",
+      "area": "browser"
+    },
+    {
+      "id": "BR-SUB-crypto-latest.html-de",
+      "name": "Browser /crypto-latest.html lang=de",
+      "status": "PASS",
+      "detail": "title='Bitcoin und Ethereum — aktuell | Geschichten eines jungen Investors' h1='Bitcoin und Ethereum — aktuell'",
+      "area": "browser"
+    },
+    {
+      "id": "BR-SUB-crypto-latest.html-fr",
+      "name": "Browser /crypto-latest.html lang=fr",
+      "status": "PASS",
+      "detail": "title=\"Bitcoin et Ethereum — actualité | Récits d'un jeune investisseur\" h1='Bitcoin et Ethereum — actualité'",
+      "area": "browser"
+    },
+    {
+      "id": "BR-SUB-crypto-latest.html-ro",
+      "name": "Browser /crypto-latest.html lang=ro",
+      "status": "PASS",
+      "detail": "title='Bitcoin și Ethereum — actualitate | Poveștile unui tânăr investitor' h1='Bitcoin și Ethereum — actualitate'",
+      "area": "browser"
+    },
+    {
+      "id": "BR-SUB-sp500-latest.html-de",
+      "name": "Browser /sp500-latest.html lang=de",
+      "status": "PASS",
+      "detail": "title='S&P 500 — aktuell | Geschichten eines jungen Investors' h1='S&P 500 — aktuell'",
+      "area": "browser"
+    },
+    {
+      "id": "BR-SUB-sp500-latest.html-fr",
+      "name": "Browser /sp500-latest.html lang=fr",
+      "status": "PASS",
+      "detail": "title=\"S&P 500 — actualité | Récits d'un jeune investisseur\" h1='S&P 500 — actualité'",
+      "area": "browser"
+    },
+    {
+      "id": "BR-SUB-sp500-latest.html-ro",
+      "name": "Browser /sp500-latest.html lang=ro",
+      "status": "PASS",
+      "detail": "title='S&P 500 — actualitate | Poveștile unui tânăr investitor' h1='S&P 500 — actualitate'",
+      "area": "browser"
+    },
+    {
+      "id": "BR-SUB-crypto-whitepapers.html-de",
+      "name": "Browser /crypto-whitepapers.html lang=de",
+      "status": "PASS",
+      "detail": "title='Whitepapers zu Bitcoin und Ethereum | Geschichten eines jungen Investors' h1='Whitepapers zu Bitcoin und Ethereum'",
+      "area": "browser"
+    },
+    {
+      "id": "BR-SUB-crypto-whitepapers.html-fr",
+      "name": "Browser /crypto-whitepapers.html lang=fr",
+      "status": "PASS",
+      "detail": "title=\"Livres blancs Bitcoin et Ethereum | Récits d'un jeune investisseur\" h1='Livres blancs Bitcoin et Ethereum'",
+      "area": "browser"
+    },
+    {
+      "id": "BR-SUB-crypto-whitepapers.html-ro",
+      "name": "Browser /crypto-whitepapers.html lang=ro",
+      "status": "PASS",
+      "detail": "title='White papers Bitcoin și Ethereum | Poveștile unui tânăr investitor' h1='White papers Bitcoin și Ethereum'",
+      "area": "browser"
+    },
+    {
+      "id": "BR-SUB-wall-street-sp500-history.html-de",
+      "name": "Browser /wall-street-sp500-history.html lang=de",
+      "status": "PASS",
+      "detail": "title='Wall Street und der Ursprung des S&P 500 | Geschichten eines jungen Investors' h1='Wall Street und der Ursprung des S&P 500'",
+      "area": "browser"
+    },
+    {
+      "id": "BR-SUB-wall-street-sp500-history.html-fr",
+      "name": "Browser /wall-street-sp500-history.html lang=fr",
+      "status": "PASS",
+      "detail": "title=\"Wall Street et les origines du S&P 500 | Récits d'un jeune investisseur\" h1='Wall Street et les origines du S&P 500'",
+      "area": "browser"
+    },
+    {
+      "id": "BR-SUB-wall-street-sp500-history.html-ro",
+      "name": "Browser /wall-street-sp500-history.html lang=ro",
+      "status": "PASS",
+      "detail": "title='Wall Street și originile S&P 500 | Poveștile unui tânăr investitor' h1='Wall Street și originile S&P 500'",
+      "area": "browser"
+    },
+    {
+      "id": "BR-SUB-tales-whitepaper.html-de",
+      "name": "Browser /tales-whitepaper.html lang=de",
+      "status": "PASS",
+      "detail": "title='Geschichten eines jungen Investors — Whitepaper | Geschichten eines jungen Investors' h1='Tales of a Young Investor'",
+      "area": "browser"
+    },
+    {
+      "id": "BR-SUB-tales-whitepaper.html-fr",
+      "name": "Browser /tales-whitepaper.html lang=fr",
+      "status": "PASS",
+      "detail": "title=\"Récits d'un jeune investisseur — livre blanc | Récits d'un jeune investisseur\" h1='Tales of a Young Investor'",
+      "area": "browser"
+    },
+    {
+      "id": "BR-SUB-tales-whitepaper.html-ro",
+      "name": "Browser /tales-whitepaper.html lang=ro",
+      "status": "PASS",
+      "detail": "title='Poveștile unui tânăr investitor — white paper | Poveștile unui tânăr investitor' h1='Tales of a Young Investor'",
+      "area": "browser"
+    },
+    {
+      "id": "BR-SUB-sitemap.html-fr",
+      "name": "Browser /sitemap.html lang=fr",
+      "status": "PASS",
+      "detail": "title=\"Plan du site | Récits d'un jeune investisseur\" h1='Plan du site'",
+      "area": "browser"
+    },
+    {
+      "id": "BR-SUB-sitemap.html-de",
+      "name": "Browser /sitemap.html lang=de",
+      "status": "PASS",
+      "detail": "title='Sitemap | Geschichten eines jungen Investors' h1='Sitemap'",
+      "area": "browser"
+    },
+    {
+      "id": "BR-SUB-sitemap.html-ro",
+      "name": "Browser /sitemap.html lang=ro",
+      "status": "PASS",
+      "detail": "title='Harta site-ului | Poveștile unui tânăr investitor' h1='Harta site-ului'",
+      "area": "browser"
+    },
+    {
+      "id": "BR-SUB-404.html-ro",
+      "name": "Browser /404.html lang=ro",
+      "status": "PASS",
+      "detail": "title='Pagina nu a fost găsită | Poveștile unui tânăr investitor' h1='Pagina nu a fost găsită'",
+      "area": "browser"
+    },
+    {
+      "id": "BR-SUB-404.html-de",
+      "name": "Browser /404.html lang=de",
+      "status": "PASS",
+      "detail": "title='Seite nicht gefunden | Geschichten eines jungen Investors' h1='Seite nicht gefunden'",
+      "area": "browser"
+    },
+    {
+      "id": "BR-SUB-404.html-fr",
+      "name": "Browser /404.html lang=fr",
+      "status": "PASS",
+      "detail": "title=\"Page introuvable | Récits d'un jeune investisseur\" h1='Page introuvable'",
+      "area": "browser"
+    },
+    {
+      "id": "RG-EN-SOURCE",
+      "name": "verify_english_source.py",
+      "status": "PASS",
+      "detail": "OK Chapter 1 title EN | OK Chapter 1 body EN | OK Chapter 4 HODL EN | OK Financial Disclaimer EN | OK no full Japanese chapter title as source | OK brand title EN in HTML | ",
+      "area": "regression"
+    },
+    {
+      "id": "RG-PACK-CHECK",
+      "name": "check_i18n_packs.py",
+      "status": "PASS",
+      "detail": "i18n-ja.js TOI_I18N_JA 若き投資家の物語 | i18n-ko.js TOI_I18N_KO 젊은 투자자의 이야기 | i18n-es.js TOI_I18N_ES Relatos de un joven inversor | i18n-de.js TOI_I18N_DE Geschichten eines jungen Investors | i18n-fr.js TOI_I18N_FR Récits d'un jeune investisseur | i18n-ro.js TOI_I18N_RO Poveștile unui tânăr investitor | i18n.js TOI_I18N_JA - | ",
+      "area": "regression"
+    }
+  ]
+}

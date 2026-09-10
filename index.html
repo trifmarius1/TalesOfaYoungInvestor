@@ -15,6 +15,9 @@
   <link rel="alternate" hreflang="ja" href="https://talesofayounginvestor.com/?lang=ja" />
   <link rel="alternate" hreflang="ko" href="https://talesofayounginvestor.com/?lang=ko" />
   <link rel="alternate" hreflang="es" href="https://talesofayounginvestor.com/?lang=es" />
+  <link rel="alternate" hreflang="de" href="https://talesofayounginvestor.com/?lang=de" />
+  <link rel="alternate" hreflang="fr" href="https://talesofayounginvestor.com/?lang=fr" />
+  <link rel="alternate" hreflang="ro" href="https://talesofayounginvestor.com/?lang=ro" />
   <link rel="alternate" hreflang="x-default" href="https://talesofayounginvestor.com/" />
   <link rel="sitemap" type="application/xml" title="Sitemap" href="https://talesofayounginvestor.com/sitemap.xml" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -29,6 +32,12 @@
   <meta property="og:image" content="https://talesofayounginvestor.com/images/latest-crypto-hub.jpg" />
   <meta property="og:image:alt" content="Tales of a Young Investor — crypto and financial education" />
   <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="ja_JP" />
+  <meta property="og:locale:alternate" content="ko_KR" />
+  <meta property="og:locale:alternate" content="es_MX" />
+  <meta property="og:locale:alternate" content="de_DE" />
+  <meta property="og:locale:alternate" content="fr_FR" />
+  <meta property="og:locale:alternate" content="ro_RO" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Tales of a Young Investor | Financial Education" />
   <meta name="twitter:description" content="Crypto and S&amp;P 500 education for average retail investors. Personal story, live prices, white papers." />
@@ -1817,6 +1826,12 @@
       color: #c5ceff;
     }
 
+    .chat-actions button.tawk-win {
+      background: rgba(45, 212, 168, 0.1);
+      border-color: rgba(45, 212, 168, 0.35);
+      color: var(--teal);
+    }
+
     .chat-note {
       margin-top: 0.85rem;
       font-size: 0.78rem;
@@ -2723,10 +2738,13 @@
   </div>
 
   <script src="js/contact-config.js"></script>
-    <script src="js/i18n-ja.js?v=6"></script>
-  <script src="js/i18n-ko.js?v=6"></script>
-  <script src="js/i18n-es.js?v=6"></script>
-  <script src="js/i18n.js?v=6"></script>
+    <script src="js/i18n-ja.js?v=7"></script>
+  <script src="js/i18n-ko.js?v=7"></script>
+  <script src="js/i18n-es.js?v=7"></script>
+  <script src="js/i18n-de.js?v=7"></script>
+  <script src="js/i18n-fr.js?v=7"></script>
+  <script src="js/i18n-ro.js?v=7"></script>
+  <script src="js/i18n.js?v=7"></script>
   <script>
     /* ——— Contact / live chat panel (Tawk.to + optional email; no WhatsApp) ——— */
     (function setupContactChat() {
@@ -2786,6 +2804,23 @@
                 window.Tawk_API.minimize();
               }
             }
+          } catch (e) {}
+        }
+
+        var tawkChatUrl = "https://tawk.to/chat/" + prop + "/" + wid;
+
+        function openTawkWindow() {
+          var expected = "https://tawk.to/chat/" + prop + "/" + wid;
+          if (
+            tawkChatUrl !== expected ||
+            !/^https:\/\/tawk\.to\/chat\/[A-Za-z0-9]+\/[A-Za-z0-9]+$/.test(tawkChatUrl)
+          ) {
+            return;
+          }
+          closePanel();
+          setTawkVisible(false);
+          try {
+            window.open(tawkChatUrl, "toi_tawk_chat", "noopener,noreferrer");
           } catch (e) {}
         }
 
@@ -2864,7 +2899,13 @@
           s1.async = true;
           s1.src = "https://embed.tawk.to/" + prop + "/" + wid;
           s1.charset = "UTF-8";
-          s1.setAttribute("crossorigin", "*");
+          s1.onerror = function () {
+            window.__toiTawkLoading = false;
+            if (window.__toiTawkWantOpen) {
+              window.__toiTawkWantOpen = false;
+              openTawkWindow();
+            }
+          };
           document.body.appendChild(s1);
         }
 
@@ -2879,7 +2920,6 @@
             (window.TOI_i18n && window.TOI_i18n.t("chat.loading")) ||
             "Live chat is loading…";
           ensureTawkLoaded(true);
-          // Re-enable after load path runs (or timeout fallback)
           var tries = 0;
           var waitId = setInterval(function () {
             tries += 1;
@@ -2887,18 +2927,27 @@
               clearInterval(waitId);
               tb.disabled = false;
               tb.textContent = prevLabel;
-            } else if (tries > 40) {
+            } else if (tries > 24) {
+              // ~6s: widget blocked (CORS/ORB) — open hosted Tawk chat instead of an alert
               clearInterval(waitId);
               tb.disabled = false;
               tb.textContent = prevLabel;
-              alert(
-                (window.TOI_i18n && window.TOI_i18n.t("chat.loading")) ||
-                  "Live chat is loading… try again in a second."
-              );
+              openTawkWindow();
             }
           }, 250);
         });
         actions.appendChild(tb);
+
+        var tw = document.createElement("button");
+        tw.type = "button";
+        tw.className = "chat-action tawk-win";
+        tw.textContent =
+          (window.TOI_i18n && window.TOI_i18n.t("chat.openWindow")) ||
+          "Open chat in a new window";
+        tw.addEventListener("click", function () {
+          openTawkWindow();
+        });
+        actions.appendChild(tw);
         hasAny = true;
         // Intentionally no auto-load of embed.tawk.to here — prevents bubble on first paint / refresh
       }
@@ -2985,6 +3034,7 @@
       "https://ethereum.org/en/whitepaper/",
       "https://www.tradingview.com/symbols/AMEX-SPY/",
       "https://finance.yahoo.com/quote/SPY/chart",
+      "https://tawk.to/chat/6a74c52efb89481d4434e928/default",
     ]);
 
     function isAllowedOpenUrl(url) {
@@ -3059,11 +3109,15 @@
       } catch (_) {
         throw new Error("Invalid URL");
       }
-      if (u.protocol !== "https:" && u.protocol !== "http:") {
-        throw new Error("Blocked non-http(s) URL");
+      if (u.origin === window.location.origin) {
+        if (u.protocol !== "https:" && u.protocol !== "http:") {
+          throw new Error("Blocked non-http(s) URL");
+        }
+        return u.href;
       }
-      // Prefer HTTPS for external; allow http only if upgraded by browser/CSP
-      if (u.origin === window.location.origin) return u.href;
+      if (u.protocol !== "https:") {
+        throw new Error("Blocked non-HTTPS fetch");
+      }
       if (ALLOWED_FETCH_HOSTS.indexOf(u.hostname) === -1) {
         throw new Error("Blocked fetch host: " + u.hostname);
       }
@@ -3309,10 +3363,7 @@
         throw new Error("Proxy target not allowed");
       }
 
-      const jinaUrls = [
-        `https://r.jina.ai/https://${bare}`,
-        `https://r.jina.ai/http://${bare}`,
-      ];
+      const jinaUrls = [`https://r.jina.ai/https://${bare}`];
       let lastErr;
       for (const ju of jinaUrls) {
         try {
@@ -3424,10 +3475,7 @@
     async function fetchYahooSpyViaJina(yahooUrl) {
       // jina.ai is CORS-friendly and reliably mirrors Yahoo chart JSON
       const bare = yahooUrl.replace(/^https?:\/\//, "");
-      const jinaUrls = [
-        `https://r.jina.ai/http://${bare}`,
-        `https://r.jina.ai/https://${bare}`,
-      ];
+      const jinaUrls = [`https://r.jina.ai/https://${bare}`];
       let lastErr;
       for (const ju of jinaUrls) {
         try {
@@ -4557,17 +4605,40 @@
       if (e.key === "Escape") closeChartModal();
     });
 
-    // Bitcoin donation address copy
+    // Bitcoin donation address copy — refuse if the DOM was tampered with
     (function initBtcDonationCopy() {
+      const CANONICAL_BTC = "1AmTVdmFK4uB2zy6KfcJRRrRxeNpt2PDpA";
+      const BTC_RE = /^[13][a-km-zA-HJ-NP-Z1-9]{25,34}$/;
       const btn = document.getElementById("btc-copy-btn");
       const status = document.getElementById("btc-copy-status");
+      const shown = document.getElementById("btc-donation-address");
       if (!btn) return;
-      const address = btn.getAttribute("data-address") || "1AmTVdmFK4uB2zy6KfcJRRrRxeNpt2PDpA";
+      function resolvedAddress() {
+        const fromBtn = (btn.getAttribute("data-address") || "").trim();
+        const fromDom = shown ? String(shown.textContent || "").trim() : "";
+        if (
+          fromBtn === CANONICAL_BTC &&
+          fromDom === CANONICAL_BTC &&
+          BTC_RE.test(CANONICAL_BTC)
+        ) {
+          return CANONICAL_BTC;
+        }
+        return null;
+      }
       btn.addEventListener("click", async () => {
+        const live = resolvedAddress();
+        if (!live) {
+          if (status) {
+            status.textContent =
+              "Donation address mismatch — copy the printed address only after you verify it.";
+            status.style.color = "var(--red)";
+          }
+          return;
+        }
         let ok = false;
         try {
           if (navigator.clipboard && navigator.clipboard.writeText) {
-            await navigator.clipboard.writeText(address);
+            await navigator.clipboard.writeText(live);
             ok = true;
           }
         } catch (_) {
@@ -4576,7 +4647,7 @@
         if (!ok) {
           try {
             const ta = document.createElement("textarea");
-            ta.value = address;
+            ta.value = live;
             ta.setAttribute("readonly", "");
             ta.style.position = "fixed";
             ta.style.left = "-9999px";

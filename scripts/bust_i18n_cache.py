@@ -8,13 +8,15 @@ files = [
     "tales-whitepaper.html",
     "crypto-whitepapers.html",
     "wall-street-sp500-history.html",
+    "sitemap.html",
+    "404.html",
 ]
 for f in files:
     p = Path(r"D:/YoungInvestor") / f
     t = p.read_text(encoding="utf-8")
     t2 = re.sub(
-        r"(js/i18n(?:-ja|-ko|-es|-page)?\.js)(?:\?v=[^\"']*)?",
-        r"\1?v=6",
+        r"(js/i18n(?:-ja|-ko|-es|-de|-fr|-ro|-page)?\.js)(?:\?v=[^\"']*)?",
+        r"\1?v=7",
         t,
     )
     p.write_text(t2, encoding="utf-8")

@@ -1,55 +1,55 @@
 {
   "version": 1,
   "topic": "sp500",
-  "weekOf": "2026-08-10",
-  "updatedAt": "2026-08-10T06:00:02Z",
+  "weekOf": "2026-09-07",
+  "updatedAt": "2026-09-07T06:00:02Z",
   "title": "Weekly S&P 500 digest",
-  "summary": "Automated weekly digest for week of 2026-08-10. SPY (S&P 500 ETF proxy) $773.26 (day change ≈ +3.51%, Yahoo (query1)). SPY tracks the S&P 500 large-cap U.S. equity index for many retail investors. Headlines from: Yahoo Markets, CNBC Top News, CNBC Finance, MarketWatch Top, MarketWatch Markets, Investing.com Stocks. Use the live SPY quote/chart on the site for the latest level.",
+  "summary": "Automated weekly digest for week of 2026-09-07. SPY (S&P 500 ETF proxy) $770.19 (day change ≈ +0.11%, Yahoo (query1)). SPY tracks the S&P 500 large-cap U.S. equity index for many retail investors. Headlines from: Yahoo Markets, CNBC Top News, CNBC Finance, MarketWatch Top, MarketWatch Markets, Investing.com Stocks. Use the live SPY quote/chart on the site for the latest level.",
   "technical": [
-    "SPY last print $773.26 via Yahoo (query1) — liquid ETF linked to the S&P 500.",
+    "SPY last print $770.19 via Yahoo (query1) — liquid ETF linked to the S&P 500.",
     "Technicals often watched: trend vs major averages, breadth, sector leadership, volatility.",
     "Cap-weighted index: mega-cap names can dominate short-term S&P 500 / SPY moves."
   ],
   "financial": [
-    "Session snapshot day move for SPY ≈ +3.51% vs prior close at capture.",
+    "Session snapshot day move for SPY ≈ +0.11% vs prior close at capture.",
     "Drivers in headlines often include earnings, rates, inflation, and geopolitical risk.",
     "Educational only — equities can fall as well as rise; not personalized advice."
   ],
   "headlines": [
     {
-      "title": "1 Million Reasons to Buy SoFi Stock Now",
+      "title": "Two Chip-Equipment Stocks Just Crushed Nvidia. Is the AI Rally Broadening?",
       "source": "Yahoo Markets",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/1-million-reasons-buy-sofi-193002673.html",
+      "url": "https://finance.yahoo.com/technology/articles/two-chip-equipment-stocks-just-184332143.html",
       "date": ""
     },
     {
-      "title": "Jim Cramer Weighs In on Space Equities: Rocket Lab (RKLB) vs. Voyager Technologies (VOYG)",
+      "title": "Nvidia Barely Moved. These 2 AI Connectivity Stocks Jumped More Than 7%",
       "source": "Yahoo Markets",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/jim-cramer-weighs-space-equities-195141942.html",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-barely-moved-2-ai-185658418.html",
       "date": ""
     },
     {
-      "title": "What JEPQ Actually Paid the Last Time the Nasdaq Fell 10%: a Stress Test for Its 10% Yield",
+      "title": "These 2 AI Storage Stocks Soared as the S&P 500 Fell",
       "source": "Yahoo Markets",
-      "url": "https://finance.yahoo.com/markets/options/articles/jepq-actually-paid-last-time-183454837.html",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/2-ai-storage-stocks-soared-190028471.html",
       "date": ""
     },
     {
-      "title": "Toast CEO Aman Narang Sells 138,000 Shares for $4.9 Million Amid Stock's 24% Dip",
+      "title": "The S&P 500 Fell, but These 2 AI Memory Stocks Exploded Higher",
       "source": "Yahoo Markets",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/toast-ceo-aman-narang-sells-183822147.html",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/p-500-fell-2-ai-190345284.html",
       "date": ""
     },
     {
-      "title": "Matador Resources Q2 Earnings Call Highlights",
+      "title": "Will Eli Lilly Split Its Stock? Here's What History Says Will Happen If It Does.",
       "source": "Yahoo Markets",
-      "url": "https://finance.yahoo.com/energy/articles/matador-resources-q2-earnings-call-190348594.html",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/eli-lilly-split-stock-heres-185200612.html",
       "date": ""
     },
     {
-      "title": "Motorola Solutions Q2 Earnings Call Highlights",
+      "title": "Apple's First iPhone Under New CEO John Ternus Launches Sept. 9. Here's Whether It's Finally Time to Buy the Stock.",
       "source": "Yahoo Markets",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/motorola-solutions-q2-earnings-call-190348952.html",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/apples-first-iphone-under-ceo-183500451.html",
       "date": ""
     }
   ],

@@ -4,7 +4,10 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: geolocation=(), microphone=(), camera=(), payment=(), usb=()
   Cross-Origin-Opener-Policy: same-origin
-  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self' https://*.tawk.to; img-src 'self' data: blob: https://*.tawk.to https://cdn.jsdelivr.net https://tawk.link https://s3.amazonaws.com https://*.amazonaws.com; font-src 'self' https://fonts.gstatic.com https://*.tawk.to; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://*.tawk.to https://cdn.jsdelivr.net; script-src 'self' 'unsafe-inline' https://*.tawk.to https://cdn.jsdelivr.net; connect-src 'self' https://api.binance.com https://api.coinbase.com https://api.exchange.coinbase.com https://query1.finance.yahoo.com https://query2.finance.yahoo.com https://r.jina.ai https://stooq.com https://*.tawk.to wss://*.tawk.to; frame-src https://s.tradingview.com https://www.tradingview.com https://*.tawk.to; child-src https://s.tradingview.com https://*.tawk.to; media-src 'self' blob: https://*.tawk.to; upgrade-insecure-requests
+  Cross-Origin-Resource-Policy: same-origin
+  X-Permitted-Cross-Domain-Policies: none
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self' https://*.tawk.to; img-src 'self' data: blob: https://*.tawk.to https://cdn.jsdelivr.net https://tawk.link https://s3.amazonaws.com https://*.amazonaws.com; font-src 'self' https://fonts.gstatic.com https://*.tawk.to; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://*.tawk.to https://cdn.jsdelivr.net; script-src 'self' 'unsafe-inline' https://*.tawk.to https://cdn.jsdelivr.net; connect-src 'self' https://api.binance.com https://api.coinbase.com https://api.exchange.coinbase.com https://query1.finance.yahoo.com https://query2.finance.yahoo.com https://r.jina.ai https://*.tawk.to wss://*.tawk.to https://get.geojs.io https://ipapi.co https://ipwho.is; frame-src https://s.tradingview.com https://www.tradingview.com https://*.tawk.to; child-src https://s.tradingview.com https://*.tawk.to; media-src 'self' blob: https://*.tawk.to; upgrade-insecure-requests
 
 /*.docx
   X-Robots-Tag: noindex

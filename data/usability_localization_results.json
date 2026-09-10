@@ -1,6 +1,6 @@
 {
-  "generated": "2026-08-07T13:43:12",
-  "base": "https://talesofayounginvestor.com",
+  "generated": "2026-09-10T21:31:26",
+  "base": "http://127.0.0.1:8765",
   "method_notes": [
     "No Playwright/Selenium in environment: device matrix is CSS/media-query + structural verification against live HTML, not physical device screenshots.",
     "Owner should still spot-check one Android phone, one iPhone, one tablet after hard refresh.",
@@ -253,9 +253,9 @@
     },
     {
       "id": "L-05",
-      "name": "Single-locale site (no hreflang set)",
+      "name": "hreflang map includes de, fr, ro",
       "status": "PASS",
-      "detail": "No multi-language alternate map \u2014 intentional English-only",
+      "detail": "Alternate language map present for EN/JA/KO/ES/DE/FR/RO",
       "technique": "i18n strategy review"
     },
     {
@@ -302,9 +302,9 @@
     },
     {
       "id": "L-12",
-      "name": "No second UI language mixed in chrome",
+      "name": "DE/FR/RO language packs referenced",
       "status": "PASS",
-      "detail": "Site is English-only educational content; no secondary UI language pack",
+      "detail": "German, French, and Romanian packs loaded with the i18n engine",
       "technique": "Consistency review"
     }
   ],
@@ -313,43 +313,43 @@
       "id": "HTTP-/",
       "name": "GET /",
       "status": "PASS",
-      "detail": "HTTP 200, 147294 bytes"
+      "detail": "HTTP 200, 158106 bytes"
     },
     {
       "id": "HTTP-/crypto-latest.html",
       "name": "GET /crypto-latest.html",
       "status": "PASS",
-      "detail": "HTTP 200, 19441 bytes"
+      "detail": "HTTP 200, 21564 bytes"
     },
     {
       "id": "HTTP-/sp500-latest.html",
       "name": "GET /sp500-latest.html",
       "status": "PASS",
-      "detail": "HTTP 200, 19591 bytes"
+      "detail": "HTTP 200, 21936 bytes"
     },
     {
       "id": "HTTP-/tales-whitepaper.html",
       "name": "GET /tales-whitepaper.html",
       "status": "PASS",
-      "detail": "HTTP 200, 16288 bytes"
+      "detail": "HTTP 200, 17945 bytes"
     },
     {
       "id": "HTTP-/crypto-whitepapers.html",
       "name": "GET /crypto-whitepapers.html",
       "status": "PASS",
-      "detail": "HTTP 200, 9461 bytes"
+      "detail": "HTTP 200, 11071 bytes"
     },
     {
       "id": "HTTP-/wall-street-sp500-history.html",
       "name": "GET /wall-street-sp500-history.html",
       "status": "PASS",
-      "detail": "HTTP 200, 10109 bytes"
+      "detail": "HTTP 200, 11750 bytes"
     },
     {
       "id": "HTTP-/sitemap.html",
       "name": "GET /sitemap.html",
       "status": "PASS",
-      "detail": "HTTP 200, 3565 bytes"
+      "detail": "HTTP 200, 4959 bytes"
     }
   ]
 }

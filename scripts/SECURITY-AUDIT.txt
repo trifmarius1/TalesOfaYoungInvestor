@@ -1,6 +1,6 @@
 SECURITY AUDIT — Tales of a Young Investor (static site)
 ========================================================
-Date of last automated review: 2026-08-06
+Date of last automated review: 2026-09-10
 
 WHAT THIS SITE IS
 -----------------
@@ -26,17 +26,34 @@ WHAT WAS CHECKED
 [x] .htaccess: security headers, block .docx from Apache hosting
 [x] robots.txt discourages indexing of scripts/docx
 
+HARDENING ADDED 2026-09-10
+--------------------------
+[x] i18n rich text no longer uses live innerHTML — DOMParser + strong/em/span whitelist
+[x] Language switcher built with createElement (no innerHTML)
+[x] Geo-IP country codes must be exactly two A–Z letters
+[x] Donation copy refuses to run unless on-page address, data-address, and
+    canonical 1AmTVdmFK4uB2zy6KfcJRRrRxeNpt2PDpA all match (anti-skimming)
+[x] External fetch HTTPS-only; jina no longer wraps http:// targets
+[x] crypto-latest / sp500-latest fetch host allowlists
+[x] Invalid Tawk crossorigin="*" removed
+[x] _headers + .htaccess CSP synced with index (geo-IP hosts; stooq removed)
+[x] HSTS + CORP + X-Permitted-Cross-Domain-Policies on hosting configs
+[x] 404/sitemap nosniff + referrer meta
+[x] .htaccess also denies .py/.ps1/.bat/docx tooling if Apache is used
+
 RESIDUAL RISKS (honest)
 -----------------------
 1. Static files are readable if hosted publicly (that is normal for websites).
+   GitHub Pages with .nojekyll publishes the whole repo; robots.txt Disallow is
+   not access control. Prefer not to put secrets in this folder.
 2. Third parties: Google Fonts, Binance/Coinbase/Yahoo/jina, TradingView, Tawk.to
    — you trust their security. Disable Tawk if you stop using chat.
 3. CSP allows 'unsafe-inline' scripts (needed for this static design).
-4. Local python http.server does NOT apply .htaccess headers — only full
-   Apache/Nginx/Netlify hosting does. Prefer HTTPS when you go public.
-5. AI "hackers" scanning random sites look for WordPress/login/SQL — this site
-   has none. Social engineering (phishing your Tawk password) is a bigger risk
-   than "cracking" the HTML.
+4. Local python http.server does NOT apply .htaccess / _headers — only Apache,
+   Netlify, or Cloudflare Pages apply those files. GitHub Pages uses HTML meta
+   CSP (present on every public page). Prefer HTTPS when public.
+5. AI scanners look for WordPress/login/SQL — this site has none. Phishing the
+   Tawk password is a bigger risk than "cracking" the HTML.
 
 RECOMMENDATIONS FOR YOU
 -----------------------

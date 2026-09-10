@@ -1,0 +1,550 @@
+{
+  "started": "2026-09-10T18:49:50.325828+00:00",
+  "finished": "2026-09-10T18:49:59.833538+00:00",
+  "elapsed_s": 9.51,
+  "base": "http://127.0.0.1:8780",
+  "counts": {
+    "PASS": 77
+  },
+  "results": [
+    {
+      "id": "SEC-EVAL",
+      "name": "No eval() in site files",
+      "status": "PASS",
+      "detail": "none",
+      "area": "security"
+    },
+    {
+      "id": "SEC-DOCWRITE",
+      "name": "No document.write",
+      "status": "PASS",
+      "detail": "none",
+      "area": "security"
+    },
+    {
+      "id": "SEC-JSURL",
+      "name": "No javascript: URLs",
+      "status": "PASS",
+      "detail": "none",
+      "area": "security"
+    },
+    {
+      "id": "SEC-SECRETS",
+      "name": "No embedded passwords/secrets",
+      "status": "PASS",
+      "detail": "none",
+      "area": "security"
+    },
+    {
+      "id": "SEC-TAWK-PUBLIC",
+      "name": "contact-config has only public IDs",
+      "status": "PASS",
+      "detail": "public widget IDs",
+      "area": "security"
+    },
+    {
+      "id": "SEC-I18N-SANITIZE",
+      "name": "i18n rich text uses DOMParser whitelist",
+      "status": "PASS",
+      "detail": "strong/em/span.label only",
+      "area": "security"
+    },
+    {
+      "id": "SEC-LANG-DOM",
+      "name": "Language switcher built with DOM APIs",
+      "status": "PASS",
+      "detail": "no innerHTML for lang bar",
+      "area": "security"
+    },
+    {
+      "id": "SEC-GEO-CC",
+      "name": "Geo country codes validated as AA",
+      "status": "PASS",
+      "detail": "ISO 3166-1 alpha-2 only",
+      "area": "security"
+    },
+    {
+      "id": "SEC-BTC-CANON",
+      "name": "Canonical BTC address in HTML + copy guard",
+      "status": "PASS",
+      "detail": "1AmTVdmFK4uB2zy6KfcJRRrRxeNpt2PDpA",
+      "area": "security"
+    },
+    {
+      "id": "SEC-FETCH-HTTPS",
+      "name": "External fetch requires HTTPS",
+      "status": "PASS",
+      "detail": "assertAllowedFetchUrl",
+      "area": "security"
+    },
+    {
+      "id": "SEC-NO-HTTP-JINA",
+      "name": "Jina proxy only wraps https targets",
+      "status": "PASS",
+      "detail": "https-only proxy",
+      "area": "security"
+    },
+    {
+      "id": "SEC-TAWK-CORS",
+      "name": "Tawk script has no invalid crossorigin=*",
+      "status": "PASS",
+      "detail": "invalid CORS attr removed",
+      "area": "security"
+    },
+    {
+      "id": "SEC-NOOPENER",
+      "name": "All target=_blank use noopener",
+      "status": "PASS",
+      "detail": "ok",
+      "area": "security"
+    },
+    {
+      "id": "SEC-CSP-index.html",
+      "name": "index.html has CSP + frame-ancestors",
+      "status": "PASS",
+      "detail": "meta CSP",
+      "area": "security"
+    },
+    {
+      "id": "SEC-NOSNIFF-index.html",
+      "name": "index.html nosniff",
+      "status": "PASS",
+      "detail": "meta nosniff",
+      "area": "security"
+    },
+    {
+      "id": "SEC-CSP-crypto-latest.html",
+      "name": "crypto-latest.html has CSP + frame-ancestors",
+      "status": "PASS",
+      "detail": "meta CSP",
+      "area": "security"
+    },
+    {
+      "id": "SEC-NOSNIFF-crypto-latest.html",
+      "name": "crypto-latest.html nosniff",
+      "status": "PASS",
+      "detail": "meta nosniff",
+      "area": "security"
+    },
+    {
+      "id": "SEC-CSP-sp500-latest.html",
+      "name": "sp500-latest.html has CSP + frame-ancestors",
+      "status": "PASS",
+      "detail": "meta CSP",
+      "area": "security"
+    },
+    {
+      "id": "SEC-NOSNIFF-sp500-latest.html",
+      "name": "sp500-latest.html nosniff",
+      "status": "PASS",
+      "detail": "meta nosniff",
+      "area": "security"
+    },
+    {
+      "id": "SEC-CSP-tales-whitepaper.html",
+      "name": "tales-whitepaper.html has CSP + frame-ancestors",
+      "status": "PASS",
+      "detail": "meta CSP",
+      "area": "security"
+    },
+    {
+      "id": "SEC-NOSNIFF-tales-whitepaper.html",
+      "name": "tales-whitepaper.html nosniff",
+      "status": "PASS",
+      "detail": "meta nosniff",
+      "area": "security"
+    },
+    {
+      "id": "SEC-CSP-crypto-whitepapers.html",
+      "name": "crypto-whitepapers.html has CSP + frame-ancestors",
+      "status": "PASS",
+      "detail": "meta CSP",
+      "area": "security"
+    },
+    {
+      "id": "SEC-NOSNIFF-crypto-whitepapers.html",
+      "name": "crypto-whitepapers.html nosniff",
+      "status": "PASS",
+      "detail": "meta nosniff",
+      "area": "security"
+    },
+    {
+      "id": "SEC-CSP-wall-street-sp500-history.html",
+      "name": "wall-street-sp500-history.html has CSP + frame-ancestors",
+      "status": "PASS",
+      "detail": "meta CSP",
+      "area": "security"
+    },
+    {
+      "id": "SEC-NOSNIFF-wall-street-sp500-history.html",
+      "name": "wall-street-sp500-history.html nosniff",
+      "status": "PASS",
+      "detail": "meta nosniff",
+      "area": "security"
+    },
+    {
+      "id": "SEC-CSP-sitemap.html",
+      "name": "sitemap.html has CSP + frame-ancestors",
+      "status": "PASS",
+      "detail": "meta CSP",
+      "area": "security"
+    },
+    {
+      "id": "SEC-NOSNIFF-sitemap.html",
+      "name": "sitemap.html nosniff",
+      "status": "PASS",
+      "detail": "meta nosniff",
+      "area": "security"
+    },
+    {
+      "id": "SEC-CSP-404.html",
+      "name": "404.html has CSP + frame-ancestors",
+      "status": "PASS",
+      "detail": "meta CSP",
+      "area": "security"
+    },
+    {
+      "id": "SEC-NOSNIFF-404.html",
+      "name": "404.html nosniff",
+      "status": "PASS",
+      "detail": "meta nosniff",
+      "area": "security"
+    },
+    {
+      "id": "SEC-CSP-GEO-HEADERS",
+      "name": "_headers allows geo IP hosts",
+      "status": "PASS",
+      "detail": "language geo-IP",
+      "area": "security"
+    },
+    {
+      "id": "SEC-NO-STOOQ",
+      "name": "Dead Stooq host removed from CSP",
+      "status": "PASS",
+      "detail": "stooq gone",
+      "area": "security"
+    },
+    {
+      "id": "SEC-HTACCESS-GEO",
+      "name": ".htaccess CSP includes geo + tawk form-action",
+      "status": "PASS",
+      "detail": "synced with index",
+      "area": "security"
+    },
+    {
+      "id": "SEC-HSTS",
+      "name": "HSTS declared for HTTPS hosts",
+      "status": "PASS",
+      "detail": "max-age=31536000",
+      "area": "security"
+    },
+    {
+      "id": "SEC-CRYPTO-HOSTS",
+      "name": "crypto-latest fetch host allowlist",
+      "status": "PASS",
+      "detail": "binance/coinbase",
+      "area": "security"
+    },
+    {
+      "id": "SEC-SPY-HOSTS",
+      "name": "sp500-latest fetch host allowlist",
+      "status": "PASS",
+      "detail": "yahoo/jina",
+      "area": "security"
+    },
+    {
+      "id": "SEC-DIGEST-HTTPS",
+      "name": "Weekly headlines https + host allowlist",
+      "status": "PASS",
+      "detail": "digest renderer",
+      "area": "security"
+    },
+    {
+      "id": "SEC-TAWK-NO-STAR",
+      "name": "Tawk script does not set crossorigin=*",
+      "status": "PASS",
+      "detail": "classic script load",
+      "area": "security"
+    },
+    {
+      "id": "SEC-TAWK-OPEN-GUARD",
+      "name": "Tawk new-window URL is regex-checked",
+      "status": "PASS",
+      "detail": "openTawkWindow allowlist",
+      "area": "security"
+    },
+    {
+      "id": "SEC-GEO-HOSTS",
+      "name": "i18n geo-IP fetch host allowlist",
+      "status": "PASS",
+      "detail": "https + hostname check",
+      "area": "security"
+    },
+    {
+      "id": "SEC-TAWK-FALLBACK",
+      "name": "Chat has hosted-window fallback",
+      "status": "PASS",
+      "detail": "ORB/CORS fallback",
+      "area": "security"
+    },
+    {
+      "id": "HTTP-UP",
+      "name": "Local server up",
+      "status": "PASS",
+      "detail": "HTTP 200",
+      "area": "http"
+    },
+    {
+      "id": "HTTP-/",
+      "name": "GET /",
+      "status": "PASS",
+      "detail": "HTTP 200 159727B",
+      "area": "http"
+    },
+    {
+      "id": "HTTP-/index.html",
+      "name": "GET /index.html",
+      "status": "PASS",
+      "detail": "HTTP 200 159727B",
+      "area": "http"
+    },
+    {
+      "id": "HTTP-/crypto-latest.html",
+      "name": "GET /crypto-latest.html",
+      "status": "PASS",
+      "detail": "HTTP 200 21632B",
+      "area": "http"
+    },
+    {
+      "id": "HTTP-/sp500-latest.html",
+      "name": "GET /sp500-latest.html",
+      "status": "PASS",
+      "detail": "HTTP 200 21977B",
+      "area": "http"
+    },
+    {
+      "id": "HTTP-/crypto-whitepapers.html",
+      "name": "GET /crypto-whitepapers.html",
+      "status": "PASS",
+      "detail": "HTTP 200 11089B",
+      "area": "http"
+    },
+    {
+      "id": "HTTP-/tales-whitepaper.html",
+      "name": "GET /tales-whitepaper.html",
+      "status": "PASS",
+      "detail": "HTTP 200 17990B",
+      "area": "http"
+    },
+    {
+      "id": "HTTP-/wall-street-sp500-history.html",
+      "name": "GET /wall-street-sp500-history.html",
+      "status": "PASS",
+      "detail": "HTTP 200 11781B",
+      "area": "http"
+    },
+    {
+      "id": "HTTP-/sitemap.html",
+      "name": "GET /sitemap.html",
+      "status": "PASS",
+      "detail": "HTTP 200 4969B",
+      "area": "http"
+    },
+    {
+      "id": "HTTP-/404.html",
+      "name": "GET /404.html",
+      "status": "PASS",
+      "detail": "HTTP 200 4072B",
+      "area": "http"
+    },
+    {
+      "id": "HTTP-/js/i18n.js",
+      "name": "GET /js/i18n.js",
+      "status": "PASS",
+      "detail": "HTTP 200 20819B",
+      "area": "http"
+    },
+    {
+      "id": "HTTP-/js/i18n-de.js",
+      "name": "GET /js/i18n-de.js",
+      "status": "PASS",
+      "detail": "HTTP 200 12854B",
+      "area": "http"
+    },
+    {
+      "id": "HTTP-/js/contact-config.js",
+      "name": "GET /js/contact-config.js",
+      "status": "PASS",
+      "detail": "HTTP 200 608B",
+      "area": "http"
+    },
+    {
+      "id": "HTTP-/robots.txt",
+      "name": "GET /robots.txt",
+      "status": "PASS",
+      "detail": "HTTP 200 799B",
+      "area": "http"
+    },
+    {
+      "id": "HTTP-/sitemap.xml",
+      "name": "GET /sitemap.xml",
+      "status": "PASS",
+      "detail": "HTTP 200 1396B",
+      "area": "http"
+    },
+    {
+      "id": "BR-00",
+      "name": "Playwright",
+      "status": "PASS",
+      "detail": "sync_playwright",
+      "area": "browser"
+    },
+    {
+      "id": "BR-NAV",
+      "name": "Section nav links present",
+      "status": "PASS",
+      "detail": "8",
+      "area": "browser"
+    },
+    {
+      "id": "BR-CTL-#btc-card",
+      "name": "Bitcoin price card",
+      "status": "PASS",
+      "detail": "#btc-card",
+      "area": "browser"
+    },
+    {
+      "id": "BR-CTL-#eth-card",
+      "name": "Ethereum price card",
+      "status": "PASS",
+      "detail": "#eth-card",
+      "area": "browser"
+    },
+    {
+      "id": "BR-CTL-#spy-card",
+      "name": "SPY price card",
+      "status": "PASS",
+      "detail": "#spy-card",
+      "area": "browser"
+    },
+    {
+      "id": "BR-CTL-#chat-fab",
+      "name": "Live chat FAB",
+      "status": "PASS",
+      "detail": "#chat-fab",
+      "area": "browser"
+    },
+    {
+      "id": "BR-CTL-#btc-copy-btn",
+      "name": "Copy BTC address",
+      "status": "PASS",
+      "detail": "#btc-copy-btn",
+      "area": "browser"
+    },
+    {
+      "id": "BR-CTL-#toi-lang-switch",
+      "name": "Language switcher",
+      "status": "PASS",
+      "detail": "#toi-lang-switch",
+      "area": "browser"
+    },
+    {
+      "id": "BR-CHAT-OPEN",
+      "name": "Chat panel opens",
+      "status": "PASS",
+      "detail": "panel",
+      "area": "browser"
+    },
+    {
+      "id": "BR-CHAT-CLOSE",
+      "name": "Chat panel closes",
+      "status": "PASS",
+      "detail": "hidden",
+      "area": "browser"
+    },
+    {
+      "id": "BR-COPY",
+      "name": "Donation copy button works",
+      "status": "PASS",
+      "detail": "Address copied. Double-check it before sending Bitcoin.",
+      "area": "browser"
+    },
+    {
+      "id": "BR-BTC",
+      "name": "Displayed BTC address canonical",
+      "status": "PASS",
+      "detail": "1AmTVdmFK4uB2zy6KfcJRRrRxeNpt2PDpA",
+      "area": "browser"
+    },
+    {
+      "id": "BR-CHART",
+      "name": "Bitcoin chart modal opens",
+      "status": "PASS",
+      "detail": "modal",
+      "area": "browser"
+    },
+    {
+      "id": "BR-LANG-de",
+      "name": "Home language de",
+      "status": "PASS",
+      "detail": "brand='Geschichten eines jungen Investors' donate='Spenden'",
+      "area": "browser"
+    },
+    {
+      "id": "BR-LANG-fr",
+      "name": "Home language fr",
+      "status": "PASS",
+      "detail": "brand=\"Récits d'un jeune investisseur\" donate='Faire un don'",
+      "area": "browser"
+    },
+    {
+      "id": "BR-LANG-ro",
+      "name": "Home language ro",
+      "status": "PASS",
+      "detail": "brand='Poveștile unui tânăr investitor' donate='Donează'",
+      "area": "browser"
+    },
+    {
+      "id": "BR-LANG-es",
+      "name": "Home language es",
+      "status": "PASS",
+      "detail": "brand='Relatos de un joven inversor' donate='Donar'",
+      "area": "browser"
+    },
+    {
+      "id": "BR-LANG-ja",
+      "name": "Home language ja",
+      "status": "PASS",
+      "detail": "brand='若き投資家の物語' donate='寄付'",
+      "area": "browser"
+    },
+    {
+      "id": "BR-LANG-ko",
+      "name": "Home language ko",
+      "status": "PASS",
+      "detail": "brand='젊은 투자자의 이야기' donate='후원'",
+      "area": "browser"
+    },
+    {
+      "id": "BR-MOBILE-LANG",
+      "name": "Mobile language bar in bounds",
+      "status": "PASS",
+      "detail": "{'x': 8, 'y': 745.796875, 'width': 228.578125, 'height': 31.015625}",
+      "area": "browser"
+    },
+    {
+      "id": "BR-MOBILE-CHAT",
+      "name": "Mobile chat FAB visible",
+      "status": "PASS",
+      "detail": "fab",
+      "area": "browser"
+    },
+    {
+      "id": "BR-SUB-FR",
+      "name": "Crypto hub French title",
+      "status": "PASS",
+      "detail": "Bitcoin et Ethereum — actualité | Récits d'un jeune investisseur",
+      "area": "browser"
+    }
+  ]
+}

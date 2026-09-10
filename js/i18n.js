@@ -3,17 +3,29 @@
  * ja = Japan IP / browser ja
  * ko = South Korea IP / browser ko
  * es = Spanish-speaking Americas IP / browser es
+ * de = Germany / Austria / Liechtenstein IP / browser de
+ * fr = France / Monaco IP / browser fr
+ * ro = Romania / Moldova IP / browser ro
  * en = default
  *
- * Force language: ?lang=en|ja|ko|es  (always wins over localStorage)
- * Toggle: EN | 日本語 | 한국어 | ES
+ * Force language: ?lang=en|ja|ko|es|de|fr|ro  (always wins over localStorage)
+ * Toggle: EN | JA | KO | ES | DE | FR | RO
  */
 (function () {
   "use strict";
   var STORAGE_KEY = "toi_lang";
   var STORAGE_VER_KEY = "toi_lang_ver";
-  var STORAGE_VER = "6"; // bump clears stale prefs that forced Japanese for everyone
-  var SUPPORTED = { en: true, ja: true, ko: true, es: true };
+  var STORAGE_VER = "7"; // bump clears stale prefs when languages are added
+  var SUPPORTED = { en: true, ja: true, ko: true, es: true, de: true, fr: true, ro: true };
+  var LANG_BUTTONS = [
+    { id: "en", label: "EN" },
+    { id: "ja", label: "JA" },
+    { id: "ko", label: "KO" },
+    { id: "es", label: "ES" },
+    { id: "de", label: "DE" },
+    { id: "fr", label: "FR" },
+    { id: "ro", label: "RO" },
+  ];
 
   // One-time clear of old language prefs (e.g. stuck "ja" from earlier tests)
   try {
@@ -27,6 +39,9 @@
     AR: 1, BO: 1, CL: 1, CO: 1, CR: 1, CU: 1, DO: 1, EC: 1, SV: 1,
     GT: 1, HN: 1, MX: 1, NI: 1, PA: 1, PY: 1, PE: 1, PR: 1, UY: 1, VE: 1,
   };
+  var DE_COUNTRIES = { DE: 1, AT: 1, LI: 1 };
+  var FR_COUNTRIES = { FR: 1, MC: 1 };
+  var RO_COUNTRIES = { RO: 1, MD: 1 };
 
   function qs(sel, root) {
     return (root || document).querySelector(sel);
@@ -40,6 +55,9 @@
     if (lang === "ja") return window.TOI_I18N_JA || null;
     if (lang === "ko") return window.TOI_I18N_KO || null;
     if (lang === "es") return window.TOI_I18N_ES || null;
+    if (lang === "de") return window.TOI_I18N_DE || null;
+    if (lang === "fr") return window.TOI_I18N_FR || null;
+    if (lang === "ro") return window.TOI_I18N_RO || null;
     return null;
   }
 
@@ -48,6 +66,9 @@
     if (l === "jp" || l === "jpn") return "ja";
     if (l === "kr" || l === "kor") return "ko";
     if (l === "spa" || l === "esp") return "es";
+    if (l === "deu" || l === "ger") return "de";
+    if (l === "fra" || l === "fre") return "fr";
+    if (l === "ron" || l === "rum") return "ro";
     if (SUPPORTED[l]) return l;
     return null;
   }
@@ -81,18 +102,30 @@
       if (navigator.languages && navigator.languages.length) list = navigator.languages.slice();
       else if (navigator.language) list = [navigator.language];
     } catch (e) {}
-    var out = { ja: false, ko: false, es: false };
+    var out = { ja: false, ko: false, es: false, de: false, fr: false, ro: false };
     for (var i = 0; i < list.length; i++) {
       var l = String(list[i] || "").toLowerCase();
       if (l === "ja" || l.indexOf("ja-") === 0) out.ja = true;
       if (l === "ko" || l.indexOf("ko-") === 0) out.ko = true;
       if (l === "es" || l.indexOf("es-") === 0) out.es = true;
+      if (l === "de" || l.indexOf("de-") === 0) out.de = true;
+      if (l === "fr" || l.indexOf("fr-") === 0) out.fr = true;
+      if (l === "ro" || l.indexOf("ro-") === 0) out.ro = true;
     }
     return out;
   }
 
   function detectCountryCode() {
+    var GEO_HOSTS = { "get.geojs.io": 1, "ipapi.co": 1, "ipwho.is": 1 };
     function get(url, parse) {
+      try {
+        var u = new URL(url);
+        if (u.protocol !== "https:" || !GEO_HOSTS[u.hostname]) {
+          return Promise.resolve(null);
+        }
+      } catch (e) {
+        return Promise.resolve(null);
+      }
       var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
       var done = false;
       var timer = setTimeout(function () {
@@ -113,7 +146,8 @@
           done = true;
           clearTimeout(timer);
           var cc = parse(j);
-          return cc ? String(cc).toUpperCase() : null;
+          cc = cc ? String(cc).toUpperCase() : "";
+          return /^[A-Z]{2}$/.test(cc) ? cc : null;
         })
         .catch(function () {
           done = true;
@@ -145,9 +179,43 @@
     if (!el || text == null) return;
     el.textContent = text;
   }
+  var RICH_TAGS = { STRONG: 1, EM: 1, SPAN: 1 };
   function setHtml(el, html) {
     if (!el || html == null) return;
-    el.innerHTML = html;
+    var frag = document.createDocumentFragment();
+    try {
+      var parsed = new DOMParser().parseFromString(
+        "<div>" + String(html) + "</div>",
+        "text/html"
+      );
+      var root = parsed.body && parsed.body.firstChild;
+      function copy(src, dst) {
+        if (!src) return;
+        var kids = src.childNodes;
+        for (var i = 0; i < kids.length; i++) {
+          var n = kids[i];
+          if (n.nodeType === 3) {
+            dst.appendChild(document.createTextNode(n.nodeValue));
+          } else if (n.nodeType === 1 && RICH_TAGS[n.tagName]) {
+            var tag = n.tagName.toLowerCase();
+            var e = document.createElement(tag);
+            if (tag === "span" && n.getAttribute("class") === "label") {
+              e.className = "label";
+            }
+            copy(n, e);
+            dst.appendChild(e);
+          } else if (n.nodeType === 1) {
+            copy(n, dst);
+          }
+        }
+      }
+      copy(root, frag);
+    } catch (err) {
+      el.textContent = String(html).replace(/<[^>]+>/g, "");
+      return;
+    }
+    while (el.firstChild) el.removeChild(el.firstChild);
+    el.appendChild(frag);
   }
 
   function applyDict(D, lang) {
@@ -161,12 +229,21 @@
       // Spanish brand uses "Relatos" without special chars required
       if (brand.indexOf("Relatos") === -1 && brand.indexOf("inversor") === -1) return false;
     }
+    if (lang === "de" && brand.indexOf("Geschichten") === -1) return false;
+    if (lang === "fr" && brand.indexOf("jeune") === -1 && brand.indexOf("Récits") === -1) {
+      return false;
+    }
+    if (lang === "ro" && brand.indexOf("tânăr") === -1 && brand.indexOf("Pove") === -1) {
+      return false;
+    }
 
     document.documentElement.lang = D.docLang || lang;
     document.documentElement.setAttribute("data-toi-lang", lang);
 
     if (D.meta) {
-      if (D.meta.title) document.title = D.meta.title;
+      // Home only: subpages keep their own title, then i18n-page.js localizes it
+      var isHome = !!qs(".brand-title") && !!qs(".hero");
+      if (isHome && D.meta.title) document.title = D.meta.title;
       var md = qs('meta[name="description"]');
       if (md && D.meta.description) md.setAttribute("content", D.meta.description);
     }
@@ -318,7 +395,7 @@
       var sa = qs("a", footPs[3]);
       if (sa) {
         setText(sa, D.footer.support);
-        footPs[3].innerHTML = "";
+        while (footPs[3].firstChild) footPs[3].removeChild(footPs[3].firstChild);
         footPs[3].appendChild(sa);
         footPs[3].appendChild(document.createTextNode(" " + D.footer.eduOnly));
       }
@@ -333,12 +410,17 @@
       setText(qs(".chat-note"), D.chat.note);
       var tawkBtn = qs(".chat-action.tawk-btn");
       if (tawkBtn) setText(tawkBtn, D.chat.open);
+      var tawkWin = qs(".chat-action.tawk-win");
+      if (tawkWin && D.chat.openWindow) setText(tawkWin, D.chat.openWindow);
       var chatClose = qs("#chat-close");
       if (chatClose) chatClose.setAttribute("aria-label", D.chat.close);
     }
 
     window.TOI_I18N_ACTIVE = lang;
     window.TOI_I18N_STRINGS = D;
+    try {
+      document.dispatchEvent(new Event("toi-i18n-ready"));
+    } catch (e) {}
     return true;
   }
 
@@ -348,12 +430,13 @@
     s.id = "toi-lang-style";
     s.textContent =
       "#toi-lang-switch{position:fixed;left:max(0.5rem,env(safe-area-inset-left));bottom:max(0.75rem,env(safe-area-inset-bottom));z-index:10045;" +
-      "display:flex;flex-wrap:wrap;align-items:center;gap:0.2rem;padding:0.35rem 0.55rem;border-radius:999px;max-width:calc(100vw - 1rem);" +
-      "background:rgba(12,22,32,0.94);border:1px solid rgba(212,175,55,0.4);box-shadow:0 8px 24px rgba(0,0,0,0.4);font-size:0.72rem;}" +
-      "#toi-lang-switch .toi-lang-btn{background:none;border:none;color:#9aabba;font:inherit;font-weight:700;cursor:pointer;padding:0.2rem 0.3rem;}" +
+      "display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0.12rem;padding:0.32rem 0.45rem;border-radius:999px;max-width:calc(100vw - 1rem);" +
+      "background:rgba(12,22,32,0.94);border:1px solid rgba(212,175,55,0.4);box-shadow:0 8px 24px rgba(0,0,0,0.4);font-size:0.68rem;line-height:1.2;}" +
+      "#toi-lang-switch .toi-lang-btn{background:none;border:none;color:#9aabba;font:inherit;font-weight:700;cursor:pointer;padding:0.18rem 0.26rem;min-width:1.55rem;}" +
       "#toi-lang-switch .toi-lang-btn.active{color:#e8d48b;}" +
       "#toi-lang-switch .toi-lang-sep{color:#5a6a78;}" +
-      "@media (max-width:1279px){#toi-lang-switch{bottom:max(4.2rem,calc(env(safe-area-inset-bottom) + 3.4rem));}}";
+      "@media (max-width:1279px){#toi-lang-switch{bottom:max(4.2rem,calc(env(safe-area-inset-bottom) + 3.4rem));}}" +
+      "@media (max-width:380px){#toi-lang-switch{font-size:0.62rem;padding:0.28rem 0.35rem;border-radius:14px;}}";
     document.head.appendChild(s);
   }
 
@@ -364,10 +447,10 @@
       var u = new URL(window.location.href);
       u.searchParams.set("lang", lang);
       // force fresh load of English HTML (or translated packs)
-      u.searchParams.set("v", "lang6");
+      u.searchParams.set("v", "lang7");
       window.location.replace(u.toString());
     } catch (e) {
-      window.location.href = "?lang=" + encodeURIComponent(lang) + "&v=lang6";
+      window.location.href = "?lang=" + encodeURIComponent(lang) + "&v=lang7";
     }
   }
 
@@ -377,16 +460,27 @@
     bar = document.createElement("div");
     bar.id = "toi-lang-switch";
     bar.setAttribute("role", "navigation");
-    bar.setAttribute("aria-label", "Language");
-    // ASCII-only markup to avoid any encoding parse issues in older caches
-    bar.innerHTML =
-      '<button type="button" data-lang="en" class="toi-lang-btn">EN</button>' +
-      '<span class="toi-lang-sep" aria-hidden="true">|</span>' +
-      '<button type="button" data-lang="ja" class="toi-lang-btn">JA</button>' +
-      '<span class="toi-lang-sep" aria-hidden="true">|</span>' +
-      '<button type="button" data-lang="ko" class="toi-lang-btn">KO</button>' +
-      '<span class="toi-lang-sep" aria-hidden="true">|</span>' +
-      '<button type="button" data-lang="es" class="toi-lang-btn">ES</button>';
+    var aria = "Language";
+    try {
+      var dict = dictFor(current);
+      if (dict && dict.lang && dict.lang.label) aria = dict.lang.label;
+    } catch (e) {}
+    bar.setAttribute("aria-label", aria);
+    for (var i = 0; i < LANG_BUTTONS.length; i++) {
+      if (i) {
+        var sep = document.createElement("span");
+        sep.className = "toi-lang-sep";
+        sep.setAttribute("aria-hidden", "true");
+        sep.textContent = "|";
+        bar.appendChild(sep);
+      }
+      var btnEl = document.createElement("button");
+      btnEl.type = "button";
+      btnEl.setAttribute("data-lang", LANG_BUTTONS[i].id);
+      btnEl.className = "toi-lang-btn";
+      btnEl.textContent = LANG_BUTTONS[i].label;
+      bar.appendChild(btnEl);
+    }
     document.body.appendChild(bar);
     qsa(".toi-lang-btn", bar).forEach(function (btn) {
       var l = btn.getAttribute("data-lang");
@@ -416,10 +510,16 @@
       if (cc === "JP") return "ja";
       if (cc === "KR") return "ko";
       if (cc && ES_AMERICAS[cc]) return "es";
+      if (cc && DE_COUNTRIES[cc]) return "de";
+      if (cc && FR_COUNTRIES[cc]) return "fr";
+      if (cc && RO_COUNTRIES[cc]) return "ro";
       // Browser language only if no country match (expat / preference)
       if (hints.ja) return "ja";
       if (hints.ko) return "ko";
       if (hints.es) return "es";
+      if (hints.de) return "de";
+      if (hints.fr) return "fr";
+      if (hints.ro) return "ro";
       return "en";
     });
   }
@@ -440,6 +540,9 @@
       // English: keep page exactly as authored in HTML (original English story)
       if (!lang || lang === "en") {
         showEnglish();
+        try {
+          document.dispatchEvent(new Event("toi-i18n-ready"));
+        } catch (e) {}
         return;
       }
 

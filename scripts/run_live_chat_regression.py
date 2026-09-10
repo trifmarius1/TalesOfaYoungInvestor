@@ -20,6 +20,7 @@ Exit 0 if all PASS, else 1.
 from __future__ import annotations
 
 import json
+import os
 import re
 import sys
 import time
@@ -29,7 +30,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE = "http://127.0.0.1:8080"
+BASE = os.environ.get("TOI_TEST_BASE", "http://127.0.0.1:8080")
 OUT = ROOT / "data" / "live_chat_regression_results.json"
 
 PUBLIC_PAGES = [
@@ -54,6 +55,9 @@ CRITICAL_ASSETS = [
     "/js/i18n-ja.js",
     "/js/i18n-ko.js",
     "/js/i18n-es.js",
+    "/js/i18n-de.js",
+    "/js/i18n-fr.js",
+    "/js/i18n-ro.js",
     "/js/i18n-page.js",
     "/js/weekly-digest.js",
     "/js/weekly-crypto-data.js",
@@ -418,6 +422,9 @@ def check_i18n_packs() -> None:
         "i18n-ja.js": "TOI_I18N_JA",
         "i18n-ko.js": "TOI_I18N_KO",
         "i18n-es.js": "TOI_I18N_ES",
+        "i18n-de.js": "TOI_I18N_DE",
+        "i18n-fr.js": "TOI_I18N_FR",
+        "i18n-ro.js": "TOI_I18N_RO",
     }
     for name, global_name in packs.items():
         text = (ROOT / "js" / name).read_text(encoding="utf-8")

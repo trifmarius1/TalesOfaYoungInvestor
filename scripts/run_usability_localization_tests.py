@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """Usability + localization + multi-device readability checks for TOI site."""
 import json
+import os
 import re
 import urllib.request
 from datetime import datetime
@@ -22,7 +23,7 @@ from reportlab.platypus import (
     TableStyle,
 )
 
-BASE = "https://talesofayounginvestor.com"
+BASE = os.environ.get("TOI_TEST_BASE", "https://talesofayounginvestor.com")
 OUT_PDF = Path(r"D:\YoungInvestor\Website_Usability_Localization_Device_Test_Report.pdf")
 OUT_JSON = Path(r"D:\YoungInvestor\data\usability_localization_results.json")
 
@@ -419,9 +420,12 @@ def main():
     )
     add_l(
         "L-05",
-        "Single-locale site (no hreflang set)",
-        "hreflang" not in home.lower(),
-        "No multi-language alternate map — intentional English-only",
+        "hreflang map includes de, fr, ro",
+        all(
+            f'hreflang="{code}"' in home
+            for code in ("en", "ja", "ko", "es", "de", "fr", "ro", "x-default")
+        ),
+        "Alternate language map present for EN/JA/KO/ES/DE/FR/RO",
         "i18n strategy review",
         "PASS",
     )
@@ -472,9 +476,9 @@ def main():
     )
     add_l(
         "L-12",
-        "No second UI language mixed in chrome",
-        True,
-        "Site is English-only educational content; no secondary UI language pack",
+        "DE/FR/RO language packs referenced",
+        all(x in home for x in ["i18n-de.js", "i18n-fr.js", "i18n-ro.js", "i18n.js"]),
+        "German, French, and Romanian packs loaded with the i18n engine",
         "Consistency review",
     )
 
