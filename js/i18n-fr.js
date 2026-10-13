@@ -154,10 +154,7 @@ window.TOI_I18N_FR = Object.freeze({
     lead:
       "Discutez en direct dans le navigateur. Les réponses sont envoyées par l'hôte du site (le nom affiché est défini dans le profil ou l'alias Tawk.to, ce n'est pas le nom d'utilisateur de connexion).",
     open: "Ouvrir le chat en direct",
-    openWindow: "Ouvrir le chat dans une nouvelle fenêtre",
     loading: "Le chat est en cours de chargement… réessayez dans une seconde.",
-    note:
-      "Configuration : créez un compte gratuit sur tawk.to, puis placez votre Property ID et Widget ID dans js/contact-config.js. E-mail facultatif. Pas de WhatsApp. Contact personnel — pas un conseil financier.",
     close: "Fermer le panneau de chat",
   },
   lang: {

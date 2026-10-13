@@ -47,6 +47,7 @@
   <!-- Baseline CSP for static page: no plugins, limited frames/connect, no form posts -->
   <!-- CSP: allow Tawk fonts/images/styles so chat icons (send, close) render — not blank squares -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self' https://*.tawk.to; img-src 'self' data: blob: https://*.tawk.to https://cdn.jsdelivr.net https://tawk.link https://s3.amazonaws.com https://*.amazonaws.com; font-src 'self' https://fonts.gstatic.com https://*.tawk.to; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://*.tawk.to https://cdn.jsdelivr.net; script-src 'self' 'unsafe-inline' https://*.tawk.to https://cdn.jsdelivr.net; connect-src 'self' https://api.binance.com https://api.coinbase.com https://api.exchange.coinbase.com https://query1.finance.yahoo.com https://query2.finance.yahoo.com https://r.jina.ai https://*.tawk.to wss://*.tawk.to https://get.geojs.io https://ipapi.co https://ipwho.is; frame-src https://s.tradingview.com https://www.tradingview.com https://*.tawk.to; child-src https://s.tradingview.com https://*.tawk.to; media-src 'self' blob: https://*.tawk.to; upgrade-insecure-requests" />
+  <script src="js/frame-guard.js"></script>
   <!-- Kill Tawk "We are Here" bubble flash before any script runs; only body.toi-tawk-open shows chat -->
   <style id="toi-tawk-no-bubble">
     /* Always suppress the floating minimized "We are Here" bubble (not the full chat window) */
@@ -1826,24 +1827,6 @@
       color: #c5ceff;
     }
 
-    .chat-actions button.tawk-win {
-      background: rgba(45, 212, 168, 0.1);
-      border-color: rgba(45, 212, 168, 0.35);
-      color: var(--teal);
-    }
-
-    .chat-note {
-      margin-top: 0.85rem;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      line-height: 1.45;
-    }
-
-    .chat-note code {
-      font-size: 0.72rem;
-      color: var(--gold-soft);
-    }
-
     .chat-close-x {
       position: absolute;
       top: 0.55rem;
@@ -2731,10 +2714,6 @@
     </p>
     <div id="chat-setup-warn" class="chat-setup-warn" hidden></div>
     <div class="chat-actions" id="chat-actions"></div>
-    <p class="chat-note">
-      Setup: create a free account at tawk.to, then put your Property ID and Widget ID in
-      <code>js/contact-config.js</code>. Optional email only. No WhatsApp.
-    </p>
   </div>
 
   <script src="js/contact-config.js"></script>
@@ -2937,23 +2916,12 @@
           }, 250);
         });
         actions.appendChild(tb);
-
-        var tw = document.createElement("button");
-        tw.type = "button";
-        tw.className = "chat-action tawk-win";
-        tw.textContent =
-          (window.TOI_i18n && window.TOI_i18n.t("chat.openWindow")) ||
-          "Open chat in a new window";
-        tw.addEventListener("click", function () {
-          openTawkWindow();
-        });
-        actions.appendChild(tw);
         hasAny = true;
         // Intentionally no auto-load of embed.tawk.to here — prevents bubble on first paint / refresh
       }
 
       var email = String(cfg.email || "").trim();
-      if (email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) && email.length < 120) {
+      if (email && /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,24}$/.test(email) && email.length < 120) {
         var ma = document.createElement("a");
         ma.href =
           "mailto:" +
@@ -2968,8 +2936,7 @@
 
       if (!hasAny) {
         warn.hidden = false;
-        warn.textContent =
-          "Live chat is not connected yet. Edit js/contact-config.js and set tawkPropertyId + tawkWidgetId from a free tawk.to account. Install the tawk.to app on Android to answer from your phone.";
+        warn.textContent = "Live chat is unavailable right now. Please try again in a moment.";
       } else {
         warn.hidden = true;
       }
@@ -3352,16 +3319,42 @@
      * Untrusted generic open proxies removed (they can inject malicious payloads).
      * jina.ai is allowlisted and responses are schema-validated.
      */
-    async function fetchViaProxy(targetUrl) {
-      // Only allow proxying known Yahoo chart endpoints (Stooq CSV is dead / bot-walled)
-      assertAllowedFetchUrl(targetUrl);
-      const bare = targetUrl.replace(/^https?:\/\//, "");
+    /**
+     * Rebuild a Yahoo chart URL before it is handed to the jina mirror.
+     * Fixed hosts, fixed symbols, no userinfo, no extra path.
+     */
+    function yahooChartBare(yahooUrl) {
+      assertAllowedFetchUrl(yahooUrl);
+      const u = new URL(yahooUrl);
+      if (u.username || u.password || u.protocol !== "https:") {
+        throw new Error("Proxy target not allowed");
+      }
       if (
-        !bare.startsWith("query1.finance.yahoo.com/") &&
-        !bare.startsWith("query2.finance.yahoo.com/")
+        u.hostname !== "query1.finance.yahoo.com" &&
+        u.hostname !== "query2.finance.yahoo.com"
       ) {
         throw new Error("Proxy target not allowed");
       }
+      const match = u.pathname.match(/^\/v8\/finance\/chart\/([^/]+)$/);
+      if (!match) throw new Error("Proxy target not allowed");
+      const symbol = decodeURIComponent(match[1]);
+      if (
+        symbol !== "SPY" &&
+        symbol !== "BTC-USD" &&
+        symbol !== "ETH-USD" &&
+        symbol !== "^GSPC"
+      ) {
+        throw new Error("Proxy target not allowed");
+      }
+      if (u.search.length > 240 || /[\s\\]/.test(u.search)) {
+        throw new Error("Proxy target not allowed");
+      }
+      return u.host + u.pathname + u.search;
+    }
+
+    async function fetchViaProxy(targetUrl) {
+      // Only allow proxying known Yahoo chart endpoints (Stooq CSV is dead / bot-walled)
+      const bare = yahooChartBare(targetUrl);
 
       const jinaUrls = [`https://r.jina.ai/https://${bare}`];
       let lastErr;
@@ -3474,7 +3467,7 @@
 
     async function fetchYahooSpyViaJina(yahooUrl) {
       // jina.ai is CORS-friendly and reliably mirrors Yahoo chart JSON
-      const bare = yahooUrl.replace(/^https?:\/\//, "");
+      const bare = yahooChartBare(yahooUrl);
       const jinaUrls = [`https://r.jina.ai/https://${bare}`];
       let lastErr;
       for (const ju of jinaUrls) {
@@ -4389,7 +4382,7 @@
       iframe.setAttribute("scrolling", "no");
       iframe.setAttribute(
         "sandbox",
-        "allow-scripts allow-same-origin allow-popups allow-forms allow-popups-to-escape-sandbox"
+        "allow-scripts allow-same-origin allow-popups"
       );
       iframe.referrerPolicy = "no-referrer";
       iframe.style.cssText =

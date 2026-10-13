@@ -154,10 +154,7 @@ window.TOI_I18N_ES = Object.freeze({
     lead:
       "Chatea en vivo en el navegador. Las respuestas las envía el anfitrión del sitio (el nombre mostrado se configura en el perfil o alias de Tawk.to, no es el usuario de inicio de sesión).",
     open: "Abrir chat en vivo",
-    openWindow: "Abrir el chat en una ventana nueva",
     loading: "El chat se está cargando… prueba de nuevo en un segundo.",
-    note:
-      "Configuración: crea una cuenta gratuita en tawk.to y pon tu Property ID y Widget ID en js/contact-config.js. Email opcional. Sin WhatsApp. Contacto personal — no es asesoramiento financiero.",
     close: "Cerrar panel de chat",
   },
   common: { back: "← Volver a Relatos de un joven inversor" },

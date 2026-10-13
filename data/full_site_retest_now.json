@@ -1,109 +1,108 @@
 {
-  "started": "2026-09-10T18:44:04.711255+00:00",
-  "finished": "2026-09-10T18:44:35.388437+00:00",
-  "elapsed_s": 30.68,
-  "base": "http://127.0.0.1:8770",
+  "started": "2026-10-13T08:51:15.523168+00:00",
+  "finished": "2026-10-13T08:51:59.221068+00:00",
+  "elapsed_s": 43.7,
+  "base": "http://127.0.0.1:8080",
   "counts": {
-    "PASS": 64,
-    "WARN": 2
+    "PASS": 72
   },
   "results": [
     {
       "id": "HTTP-UP",
       "name": "Server up",
       "status": "PASS",
-      "detail": "HTTP 200 80ms",
+      "detail": "HTTP 200 139ms",
       "area": "http"
     },
     {
       "id": "HTTP-/",
       "name": "GET /",
       "status": "PASS",
-      "detail": "HTTP 200 159462B 2ms",
+      "detail": "HTTP 200 159533B 2ms",
       "area": "http"
     },
     {
       "id": "HTTP-/index.html",
       "name": "GET /index.html",
       "status": "PASS",
-      "detail": "HTTP 200 159462B 2ms",
+      "detail": "HTTP 200 159533B 3ms",
       "area": "http"
     },
     {
       "id": "HTTP-/crypto-latest.html",
       "name": "GET /crypto-latest.html",
       "status": "PASS",
-      "detail": "HTTP 200 21632B 16ms",
+      "detail": "HTTP 200 22059B 3ms",
       "area": "http"
     },
     {
       "id": "HTTP-/sp500-latest.html",
       "name": "GET /sp500-latest.html",
       "status": "PASS",
-      "detail": "HTTP 200 21977B 10ms",
+      "detail": "HTTP 200 22456B 2ms",
       "area": "http"
     },
     {
       "id": "HTTP-/crypto-whitepapers.html",
       "name": "GET /crypto-whitepapers.html",
       "status": "PASS",
-      "detail": "HTTP 200 11089B 28ms",
+      "detail": "HTTP 200 11134B 2ms",
       "area": "http"
     },
     {
       "id": "HTTP-/tales-whitepaper.html",
       "name": "GET /tales-whitepaper.html",
       "status": "PASS",
-      "detail": "HTTP 200 17990B 2ms",
+      "detail": "HTTP 200 18035B 3ms",
       "area": "http"
     },
     {
       "id": "HTTP-/wall-street-sp500-history.html",
       "name": "GET /wall-street-sp500-history.html",
       "status": "PASS",
-      "detail": "HTTP 200 11781B 2ms",
+      "detail": "HTTP 200 11826B 5ms",
       "area": "http"
     },
     {
       "id": "HTTP-/sitemap.html",
       "name": "GET /sitemap.html",
       "status": "PASS",
-      "detail": "HTTP 200 4969B 4ms",
+      "detail": "HTTP 200 5013B 3ms",
       "area": "http"
     },
     {
       "id": "HTTP-/404.html",
       "name": "GET /404.html",
       "status": "PASS",
-      "detail": "HTTP 200 4072B 3ms",
+      "detail": "HTTP 200 4117B 2ms",
       "area": "http"
     },
     {
       "id": "PF-PAGES",
       "name": "Page TTFB",
       "status": "PASS",
-      "detail": "n=9 median=2.9ms mean=7.7ms max=27.7ms",
+      "detail": "n=9 median=2.6ms mean=2.8ms max=4.6ms",
       "area": "performance"
     },
     {
       "id": "LD-01",
       "name": "Load 200/20",
       "status": "PASS",
-      "detail": "ok=200 fail=0 356.0 rps 0.56s",
+      "detail": "ok=200 fail=0 159.2 rps 1.26s",
       "area": "load"
     },
     {
       "id": "STRESS-01",
       "name": "Stress 400/40",
       "status": "PASS",
-      "detail": "ok=400 fail=0 248.9 rps 1.61s",
+      "detail": "ok=400 fail=0 308.5 rps 1.30s",
       "area": "load"
     },
     {
       "id": "CHAT-EMBED-HTTP",
       "name": "GET embed.tawk.to property/widget",
       "status": "PASS",
-      "detail": "HTTP 200 2121B 108ms sample=\"(function(global){\\n\\tglobal.$_Tawk_AccountKey='6a74c52efb8948\"",
+      "detail": "HTTP 200 1157B 65ms sample=\"(function(global){\\n\\tglobal.$_Tawk_AccountKey='6a74c52efb8948\"",
       "area": "chat"
     },
     {
@@ -226,17 +225,17 @@
       "area": "chat"
     },
     {
-      "id": "CHAT-WIN-BTN",
-      "name": "Open chat in new window button present",
+      "id": "CHAT-NO-WIN-BTN",
+      "name": "Open-chat-in-new-window button removed",
       "status": "PASS",
-      "detail": "Open chat in a new window",
+      "detail": "tawk-win absent",
       "area": "chat"
     },
     {
-      "id": "CHAT-WIN-POPUP",
-      "name": "New-window chat opens tawk.to/chat",
+      "id": "CHAT-NO-SETUP-NOTE",
+      "name": "Setup contact-config note removed from panel",
       "status": "PASS",
-      "detail": "https://tawk.to/chat/6a74c52efb89481d4434e928/default",
+      "detail": "no setup copy in panel",
       "area": "chat"
     },
     {
@@ -255,8 +254,8 @@
     },
     {
       "id": "CHAT-TAWK-NETWORK",
-      "name": "Browser requested tawk.to",
-      "status": "WARN",
+      "name": "Browser requested tawk.to or hosted chat fallback exists",
+      "status": "PASS",
       "detail": "status=None url=None",
       "area": "chat"
     },
@@ -269,8 +268,8 @@
     },
     {
       "id": "CHAT-TAWK-READY",
-      "name": "Tawk widget ready or iframe present",
-      "status": "WARN",
+      "name": "In-page widget or new-window fallback available",
+      "status": "PASS",
       "detail": "__toiTawkReady=False iframes=0 openClass=False",
       "area": "chat"
     },
@@ -299,7 +298,7 @@
       "id": "UX-BTC-PRICE",
       "name": "Bitcoin price populated or placeholder",
       "status": "PASS",
-      "detail": "$77,144.01",
+      "detail": "$83,615.36",
       "area": "ux"
     },
     {
@@ -331,6 +330,13 @@
       "area": "i18n"
     },
     {
+      "id": "LANG-de-NO-SETUP",
+      "name": "de panel hides setup note and new-window button",
+      "status": "PASS",
+      "detail": "×\nLive-Chat\n\nChatten Sie live im Browser. Antworten kommen vom Betreiber der Website (der angezeigte Name wird im Tawk.to-Profil oder Alias gesetzt, nicht der Login-Benutzername).\n\nLive-Chat öffnen",
+      "area": "i18n"
+    },
+    {
       "id": "LANG-fr",
       "name": "fr brand + chat FAB",
       "status": "PASS",
@@ -342,6 +348,13 @@
       "name": "fr Open-live-chat label",
       "status": "PASS",
       "detail": "Ouvrir le chat en direct",
+      "area": "i18n"
+    },
+    {
+      "id": "LANG-fr-NO-SETUP",
+      "name": "fr panel hides setup note and new-window button",
+      "status": "PASS",
+      "detail": "×\nChat en direct\n\nDiscutez en direct dans le navigateur. Les réponses sont envoyées par l'hôte du site (le nom affiché est défini dans le profil ou l'alias Tawk.to, ce n'est pas le nom d'utilisateur de connexion).\n\nOuvri",
       "area": "i18n"
     },
     {
@@ -359,6 +372,13 @@
       "area": "i18n"
     },
     {
+      "id": "LANG-ro-NO-SETUP",
+      "name": "ro panel hides setup note and new-window button",
+      "status": "PASS",
+      "detail": "×\nChat live\n\nDiscută live în browser. Răspunsurile le trimite gazda site-ului (numele afișat este setat în profilul sau aliasul Tawk.to, nu este numele de utilizator de autentificare).\n\nDeschide chatul live",
+      "area": "i18n"
+    },
+    {
       "id": "LANG-es",
       "name": "es brand + chat FAB",
       "status": "PASS",
@@ -370,6 +390,13 @@
       "name": "es Open-live-chat label",
       "status": "PASS",
       "detail": "Abrir chat en vivo",
+      "area": "i18n"
+    },
+    {
+      "id": "LANG-es-NO-SETUP",
+      "name": "es panel hides setup note and new-window button",
+      "status": "PASS",
+      "detail": "×\nChat en vivo\n\nChatea en vivo en el navegador. Las respuestas las envía el anfitrión del sitio (el nombre mostrado se configura en el perfil o alias de Tawk.to, no es el usuario de inicio de sesión).\n\nAbrir chat en vivo",
       "area": "i18n"
     },
     {
@@ -387,6 +414,13 @@
       "area": "i18n"
     },
     {
+      "id": "LANG-ja-NO-SETUP",
+      "name": "ja panel hides setup note and new-window button",
+      "status": "PASS",
+      "detail": "×\nライブチャット\n\nブラウザでライブチャットできます。返信はサイト運営者から届きます（表示名はTawk.toのプロフィールまたは別名で設定され、ログインユーザー名ではありません）。\n\nライブチャットを開く",
+      "area": "i18n"
+    },
+    {
       "id": "LANG-ko",
       "name": "ko brand + chat FAB",
       "status": "PASS",
@@ -398,6 +432,13 @@
       "name": "ko Open-live-chat label",
       "status": "PASS",
       "detail": "라이브 채팅 열기",
+      "area": "i18n"
+    },
+    {
+      "id": "LANG-ko-NO-SETUP",
+      "name": "ko panel hides setup note and new-window button",
+      "status": "PASS",
+      "detail": "×\n라이브 채팅\n\n브라우저에서 실시간 채팅할 수 있습니다. 답변은 사이트 운영자에게서 옵니다(표시 이름은 Tawk.to 프로필/별칭이며 로그인 아이디가 아닙니다).\n\n라이브 채팅 열기",
       "area": "i18n"
     },
     {

@@ -1,10 +1,10 @@
 {
-  "started": "2026-09-10T18:49:50.325828+00:00",
-  "finished": "2026-09-10T18:49:59.833538+00:00",
-  "elapsed_s": 9.51,
-  "base": "http://127.0.0.1:8780",
+  "started": "2026-10-13T08:50:48.591795+00:00",
+  "finished": "2026-10-13T08:51:10.845597+00:00",
+  "elapsed_s": 22.25,
+  "base": "http://127.0.0.1:8080",
   "counts": {
-    "PASS": 77
+    "PASS": 86
   },
   "results": [
     {
@@ -288,6 +288,41 @@
       "area": "security"
     },
     {
+      "id": "SEC-FRAME-GUARD",
+      "name": "Public pages hide themselves when framed",
+      "status": "PASS",
+      "detail": "frame-guard.js on every public page",
+      "area": "security"
+    },
+    {
+      "id": "SEC-TV-SANDBOX",
+      "name": "TradingView iframe cannot escape its sandbox",
+      "status": "PASS",
+      "detail": "no allow-forms or popup escape",
+      "area": "security"
+    },
+    {
+      "id": "SEC-JINA-SYMBOLS",
+      "name": "Jina mirror only wraps fixed Yahoo chart symbols",
+      "status": "PASS",
+      "detail": "yahooChartBare",
+      "area": "security"
+    },
+    {
+      "id": "SEC-CRYPTO-SYMBOLS",
+      "name": "Crypto price symbols are fixed",
+      "status": "PASS",
+      "detail": "BTCUSDT/ETHUSDT and BTC-USD/ETH-USD",
+      "area": "security"
+    },
+    {
+      "id": "SEC-MAILTO",
+      "name": "Optional email cannot add mailto headers",
+      "status": "PASS",
+      "detail": "strict address pattern",
+      "area": "security"
+    },
+    {
       "id": "HTTP-UP",
       "name": "Local server up",
       "status": "PASS",
@@ -298,77 +333,77 @@
       "id": "HTTP-/",
       "name": "GET /",
       "status": "PASS",
-      "detail": "HTTP 200 159727B",
+      "detail": "HTTP 200 159533B",
       "area": "http"
     },
     {
       "id": "HTTP-/index.html",
       "name": "GET /index.html",
       "status": "PASS",
-      "detail": "HTTP 200 159727B",
+      "detail": "HTTP 200 159533B",
       "area": "http"
     },
     {
       "id": "HTTP-/crypto-latest.html",
       "name": "GET /crypto-latest.html",
       "status": "PASS",
-      "detail": "HTTP 200 21632B",
+      "detail": "HTTP 200 22059B",
       "area": "http"
     },
     {
       "id": "HTTP-/sp500-latest.html",
       "name": "GET /sp500-latest.html",
       "status": "PASS",
-      "detail": "HTTP 200 21977B",
+      "detail": "HTTP 200 22456B",
       "area": "http"
     },
     {
       "id": "HTTP-/crypto-whitepapers.html",
       "name": "GET /crypto-whitepapers.html",
       "status": "PASS",
-      "detail": "HTTP 200 11089B",
+      "detail": "HTTP 200 11134B",
       "area": "http"
     },
     {
       "id": "HTTP-/tales-whitepaper.html",
       "name": "GET /tales-whitepaper.html",
       "status": "PASS",
-      "detail": "HTTP 200 17990B",
+      "detail": "HTTP 200 18035B",
       "area": "http"
     },
     {
       "id": "HTTP-/wall-street-sp500-history.html",
       "name": "GET /wall-street-sp500-history.html",
       "status": "PASS",
-      "detail": "HTTP 200 11781B",
+      "detail": "HTTP 200 11826B",
       "area": "http"
     },
     {
       "id": "HTTP-/sitemap.html",
       "name": "GET /sitemap.html",
       "status": "PASS",
-      "detail": "HTTP 200 4969B",
+      "detail": "HTTP 200 5013B",
       "area": "http"
     },
     {
       "id": "HTTP-/404.html",
       "name": "GET /404.html",
       "status": "PASS",
-      "detail": "HTTP 200 4072B",
+      "detail": "HTTP 200 4117B",
       "area": "http"
     },
     {
       "id": "HTTP-/js/i18n.js",
       "name": "GET /js/i18n.js",
       "status": "PASS",
-      "detail": "HTTP 200 20819B",
+      "detail": "HTTP 200 20647B",
       "area": "http"
     },
     {
       "id": "HTTP-/js/i18n-de.js",
       "name": "GET /js/i18n-de.js",
       "status": "PASS",
-      "detail": "HTTP 200 12854B",
+      "detail": "HTTP 200 12588B",
       "area": "http"
     },
     {
@@ -376,6 +411,13 @@
       "name": "GET /js/contact-config.js",
       "status": "PASS",
       "detail": "HTTP 200 608B",
+      "area": "http"
+    },
+    {
+      "id": "HTTP-/js/frame-guard.js",
+      "name": "GET /js/frame-guard.js",
+      "status": "PASS",
+      "detail": "HTTP 200 492B",
       "area": "http"
     },
     {
@@ -544,6 +586,27 @@
       "name": "Crypto hub French title",
       "status": "PASS",
       "detail": "Bitcoin et Ethereum — actualité | Récits d'un jeune investisseur",
+      "area": "browser"
+    },
+    {
+      "id": "BR-FRAME-TOP",
+      "name": "Normal visit is not hidden",
+      "status": "PASS",
+      "detail": "False",
+      "area": "browser"
+    },
+    {
+      "id": "BR-TV-SANDBOX",
+      "name": "SPY chart iframe sandbox is tight",
+      "status": "PASS",
+      "detail": "allow-scripts allow-same-origin allow-popups",
+      "area": "browser"
+    },
+    {
+      "id": "BR-FRAME-CHILD",
+      "name": "Framed home page is hidden",
+      "status": "PASS",
+      "detail": "True",
       "area": "browser"
     }
   ]

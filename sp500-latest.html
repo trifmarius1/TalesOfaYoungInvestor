@@ -22,6 +22,7 @@
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'none'; img-src 'self' data:; font-src 'self' https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'self' 'unsafe-inline'; connect-src 'self' https://get.geojs.io https://ipapi.co https://ipwho.is https://query1.finance.yahoo.com https://query2.finance.yahoo.com https://r.jina.ai; frame-src https://s.tradingview.com https://www.tradingview.com; child-src https://s.tradingview.com; upgrade-insecure-requests" />
+  <script src="js/frame-guard.js"></script>
   <title>S&amp;P 500 — Latest Technical &amp; Financial View | Tales of a Young Investor</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -417,7 +418,17 @@
           }
         } catch (_) { /* jina */ }
 
-        const bare = yahoo.replace(/^https?:\/\//, "");
+        const yahooUrl = new URL(yahoo);
+        if (
+          yahooUrl.protocol !== "https:" ||
+          yahooUrl.username ||
+          yahooUrl.password ||
+          yahooUrl.hostname !== "query1.finance.yahoo.com" ||
+          yahooUrl.pathname !== "/v8/finance/chart/SPY"
+        ) {
+          throw new Error("Proxy target not allowed");
+        }
+        const bare = yahooUrl.host + yahooUrl.pathname + yahooUrl.search;
         const jina = assertHttpsHost("https://r.jina.ai/https://" + bare);
         const res = await fetch(jina, {
           cache: "no-store",
@@ -425,8 +436,10 @@
           mode: "cors",
         });
         if (!res.ok) throw new Error("proxy failed");
+        const text = await res.text();
+        if (text.length > 2000000) throw new Error("oversized");
         return {
-          ...parseYahoo(extractJson(await res.text())),
+          ...parseYahoo(extractJson(text)),
           source: "Yahoo Finance",
         };
       }
@@ -487,7 +500,7 @@
         iframe.referrerPolicy = "no-referrer";
         iframe.setAttribute(
           "sandbox",
-          "allow-scripts allow-same-origin allow-popups allow-forms allow-popups-to-escape-sandbox"
+          "allow-scripts allow-same-origin allow-popups"
         );
         iframe.src = "https://s.tradingview.com/widgetembed/?" + params.toString();
         box.appendChild(iframe);

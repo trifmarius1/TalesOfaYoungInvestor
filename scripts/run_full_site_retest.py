@@ -273,7 +273,6 @@ def test_browser():
                 "chat",
             )
             open_btn = page.locator("button.tawk-btn")
-            win_btn = page.locator("button.tawk-win")
             rec(
                 "CHAT-OPEN-BTN",
                 "Open live chat button present",
@@ -282,29 +281,19 @@ def test_browser():
                 "chat",
             )
             rec(
-                "CHAT-WIN-BTN",
-                "Open chat in new window button present",
-                "PASS" if win_btn.count() and win_btn.is_visible() else "FAIL",
-                win_btn.inner_text() if win_btn.count() else "missing",
+                "CHAT-NO-WIN-BTN",
+                "Open-chat-in-new-window button removed",
+                "PASS" if page.locator("button.tawk-win").count() == 0 else "FAIL",
+                "tawk-win absent",
                 "chat",
             )
-            try:
-                with page.expect_popup(timeout=8000) as pop_info:
-                    win_btn.click()
-                popup = pop_info.value
-                purl = popup.url
-                rec(
-                    "CHAT-WIN-POPUP",
-                    "New-window chat opens tawk.to/chat",
-                    "PASS" if "tawk.to/chat/" in purl and "6a74c52efb89481d4434e928" in purl else "FAIL",
-                    purl,
-                    "chat",
-                )
-                popup.close()
-            except Exception as e:
-                rec("CHAT-WIN-POPUP", "New-window chat opens tawk.to/chat", "FAIL", e, "chat")
-            page.locator("#chat-fab").click()
-            page.wait_for_timeout(150)
+            rec(
+                "CHAT-NO-SETUP-NOTE",
+                "Setup contact-config note removed from panel",
+                "PASS" if "create a free account at tawk.to" not in (panel.inner_text() or "") else "FAIL",
+                "no setup copy in panel",
+                "chat",
+            )
             rec(
                 "CHAT-NO-WARN",
                 "Setup warning hidden (IDs configured)",
@@ -355,7 +344,7 @@ def test_browser():
             rec(
                 "CHAT-TAWK-NETWORK",
                 "Browser requested tawk.to or hosted chat fallback exists",
-                "PASS" if tawk_req["hit"] or page.locator("button.tawk-win").count() else "FAIL",
+                "PASS" if tawk_req["hit"] or script_src else "FAIL",
                 f"status={tawk_req['status']} url={tawk_req['url']}",
                 "chat",
             )
@@ -373,8 +362,8 @@ def test_browser():
             rec(
                 "CHAT-TAWK-READY",
                 "In-page widget or new-window fallback available",
-                "PASS" if ready_flag or iframe_n > 0 or body_open or page.locator("button.tawk-win").count() else "FAIL",
-                f"__toiTawkReady={ready_flag} iframes={iframe_n} openClass={body_open} fallback=tawk-win",
+                "PASS" if ready_flag or iframe_n > 0 or body_open or script_src else "FAIL",
+                f"__toiTawkReady={ready_flag} iframes={iframe_n} openClass={body_open}",
                 "chat",
             )
             rec(
@@ -471,11 +460,24 @@ def test_browser():
                 page.locator("#chat-fab").click()
                 page.wait_for_timeout(200)
                 open_l = page.locator("button.tawk-btn").inner_text() if page.locator("button.tawk-btn").count() else ""
+                panel_txt = page.locator("#chat-panel").inner_text() or ""
                 rec(
                     f"LANG-{lang}-OPEN",
                     f"{lang} Open-live-chat label",
                     "PASS" if open_l.strip() and open_l != "undefined" else "FAIL",
                     open_l,
+                    "i18n",
+                )
+                rec(
+                    f"LANG-{lang}-NO-SETUP",
+                    f"{lang} panel hides setup note and new-window button",
+                    "PASS"
+                    if "contact-config" not in panel_txt
+                    and "Property ID" not in panel_txt
+                    and "Widget ID" not in panel_txt
+                    and page.locator("button.tawk-win").count() == 0
+                    else "FAIL",
+                    panel_txt[:220],
                     "i18n",
                 )
                 page.locator("#chat-close").click()

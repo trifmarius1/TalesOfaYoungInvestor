@@ -154,10 +154,7 @@ window.TOI_I18N_DE = Object.freeze({
     lead:
       "Chatten Sie live im Browser. Antworten kommen vom Betreiber der Website (der angezeigte Name wird im Tawk.to-Profil oder Alias gesetzt, nicht der Login-Benutzername).",
     open: "Live-Chat öffnen",
-    openWindow: "Chat in neuem Fenster öffnen",
     loading: "Der Chat wird geladen… bitte in einer Sekunde erneut versuchen.",
-    note:
-      "Einrichtung: kostenloses Konto bei tawk.to anlegen und Property ID sowie Widget ID in js/contact-config.js eintragen. E-Mail optional. Kein WhatsApp. Persönlicher Kontakt — keine Finanzberatung.",
     close: "Chat-Fenster schließen",
   },
   lang: {

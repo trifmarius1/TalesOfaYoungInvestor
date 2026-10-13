@@ -407,11 +407,8 @@
       setText(qs("#chat-fab"), D.chat.fab);
       setText(qs("#chat-panel-title"), D.chat.title);
       setText(qs(".chat-lead"), D.chat.lead);
-      setText(qs(".chat-note"), D.chat.note);
       var tawkBtn = qs(".chat-action.tawk-btn");
       if (tawkBtn) setText(tawkBtn, D.chat.open);
-      var tawkWin = qs(".chat-action.tawk-win");
-      if (tawkWin && D.chat.openWindow) setText(tawkWin, D.chat.openWindow);
       var chatClose = qs("#chat-close");
       if (chatClose) chatClose.setAttribute("aria-label", D.chat.close);
     }

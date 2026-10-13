@@ -2,55 +2,55 @@
 window.TOI_WEEKLY_SP500 = {
   "version": 1,
   "topic": "sp500",
-  "weekOf": "2026-09-07",
-  "updatedAt": "2026-09-07T06:00:02Z",
+  "weekOf": "2026-09-28",
+  "updatedAt": "2026-09-28T06:00:02Z",
   "title": "Weekly S&P 500 digest",
-  "summary": "Automated weekly digest for week of 2026-09-07. SPY (S&P 500 ETF proxy) $770.19 (day change ≈ +0.11%, Yahoo (query1)). SPY tracks the S&P 500 large-cap U.S. equity index for many retail investors. Headlines from: Yahoo Markets, CNBC Top News, CNBC Finance, MarketWatch Top, MarketWatch Markets, Investing.com Stocks. Use the live SPY quote/chart on the site for the latest level.",
+  "summary": "Automated weekly digest for week of 2026-09-28. SPY (S&P 500 ETF proxy) $771.35 (day change ≈ +1.27%, Yahoo (query1)). SPY tracks the S&P 500 large-cap U.S. equity index for many retail investors. Headlines from: Yahoo Markets, CNBC Top News, CNBC Finance, MarketWatch Top, MarketWatch Markets, Investing.com Stocks. Use the live SPY quote/chart on the site for the latest level.",
   "technical": [
-    "SPY last print $770.19 via Yahoo (query1) — liquid ETF linked to the S&P 500.",
+    "SPY last print $771.35 via Yahoo (query1) — liquid ETF linked to the S&P 500.",
     "Technicals often watched: trend vs major averages, breadth, sector leadership, volatility.",
     "Cap-weighted index: mega-cap names can dominate short-term S&P 500 / SPY moves."
   ],
   "financial": [
-    "Session snapshot day move for SPY ≈ +0.11% vs prior close at capture.",
+    "Session snapshot day move for SPY ≈ +1.27% vs prior close at capture.",
     "Drivers in headlines often include earnings, rates, inflation, and geopolitical risk.",
     "Educational only — equities can fall as well as rise; not personalized advice."
   ],
   "headlines": [
     {
-      "title": "Two Chip-Equipment Stocks Just Crushed Nvidia. Is the AI Rally Broadening?",
+      "title": "This Little-Known AI Chip Stock Doubled. Its New Chips Now Double Optical Speed",
       "source": "Yahoo Markets",
-      "url": "https://finance.yahoo.com/technology/articles/two-chip-equipment-stocks-just-184332143.html",
+      "url": "https://finance.yahoo.com/technology/ai/articles/little-known-ai-chip-stock-042916921.html",
       "date": ""
     },
     {
-      "title": "Nvidia Barely Moved. These 2 AI Connectivity Stocks Jumped More Than 7%",
+      "title": "Why AutoZone Stock Rallied Today",
       "source": "Yahoo Markets",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-barely-moved-2-ai-185658418.html",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/why-autozone-stock-rallied-today-020051614.html",
       "date": ""
     },
     {
-      "title": "These 2 AI Storage Stocks Soared as the S&P 500 Fell",
+      "title": "Nike (NKE): Wall Street Tests Whether the Turnaround Can Outrun Weak Demand Ahead of Q1 Results",
       "source": "Yahoo Markets",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/2-ai-storage-stocks-soared-190028471.html",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/nike-nke-wall-street-tests-040747520.html",
       "date": ""
     },
     {
-      "title": "The S&P 500 Fell, but These 2 AI Memory Stocks Exploded Higher",
+      "title": "How Is Incyte’s Stock Performance Compared to Other Biotech Stocks?",
       "source": "Yahoo Markets",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/p-500-fell-2-ai-190345284.html",
+      "url": "https://finance.yahoo.com/healthcare/articles/incyte-stock-performance-compared-other-045305372.html",
       "date": ""
     },
     {
-      "title": "Will Eli Lilly Split Its Stock? Here's What History Says Will Happen If It Does.",
+      "title": "Bank of America backs Meta stock after Muse surprise",
       "source": "Yahoo Markets",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/eli-lilly-split-stock-heres-185200612.html",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/bank-america-backs-meta-stock-020300157.html",
       "date": ""
     },
     {
-      "title": "Apple's First iPhone Under New CEO John Ternus Launches Sept. 9. Here's Whether It's Finally Time to Buy the Stock.",
+      "title": "Palantir Reveals Its AI Sovereignty Strategy And Wall Street Is Starting to Believe It",
       "source": "Yahoo Markets",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/apples-first-iphone-under-ceo-183500451.html",
+      "url": "https://finance.yahoo.com/technology/ai/articles/palantir-reveals-ai-sovereignty-strategy-054053859.html",
       "date": ""
     }
   ],

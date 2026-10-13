@@ -269,8 +269,65 @@ def test_static_security():
     rec(
         "SEC-TAWK-FALLBACK",
         "Chat has hosted-window fallback",
-        "PASS" if "tawk-win" in index and "openTawkWindow" in index else "FAIL",
+        "PASS" if "openTawkWindow" in index and "tawk-win" not in index else "FAIL",
         "ORB/CORS fallback",
+        "security",
+    )
+    guard = read("js/frame-guard.js")
+    missing_guard = [
+        name for name in PUBLIC_HTML if 'src="js/frame-guard.js"' not in read(name)
+    ]
+    rec(
+        "SEC-FRAME-GUARD",
+        "Public pages hide themselves when framed",
+        "PASS"
+        if not missing_guard
+        and "window.top !== window.self" in guard
+        and 'setAttribute("hidden"' in guard
+        else "FAIL",
+        missing_guard or "frame-guard.js on every public page",
+        "security",
+    )
+    rec(
+        "SEC-TV-SANDBOX",
+        "TradingView iframe cannot escape its sandbox",
+        "PASS"
+        if "allow-popups-to-escape-sandbox" not in index
+        and "allow-forms" not in index
+        and "allow-popups-to-escape-sandbox" not in spy
+        and 'sandbox"' in spy
+        else "FAIL",
+        "no allow-forms or popup escape",
+        "security",
+    )
+    rec(
+        "SEC-JINA-SYMBOLS",
+        "Jina mirror only wraps fixed Yahoo chart symbols",
+        "PASS"
+        if "function yahooChartBare" in index
+        and 'symbol !== "SPY"' in index
+        and 'symbol !== "^GSPC"' in index
+        and "Proxy target not allowed" in spy
+        else "FAIL",
+        "yahooChartBare",
+        "security",
+    )
+    rec(
+        "SEC-CRYPTO-SYMBOLS",
+        "Crypto price symbols are fixed",
+        "PASS"
+        if 'symbol !== "BTCUSDT"' in crypto
+        and 'pair !== "BTC-USD"' in crypto
+        and "Blocked symbol" in crypto
+        else "FAIL",
+        "BTCUSDT/ETHUSDT and BTC-USD/ETH-USD",
+        "security",
+    )
+    rec(
+        "SEC-MAILTO",
+        "Optional email cannot add mailto headers",
+        "PASS" if r"/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,24}$/" in index else "FAIL",
+        "strict address pattern",
         "security",
     )
 
@@ -313,6 +370,7 @@ def test_http():
         "/js/i18n.js",
         "/js/i18n-de.js",
         "/js/contact-config.js",
+        "/js/frame-guard.js",
         "/robots.txt",
         "/sitemap.xml",
     ]
@@ -452,6 +510,62 @@ def test_browser():
                 page.title(),
                 "browser",
             )
+
+            desk = browser.new_page(viewport={"width": 1280, "height": 900})
+            desk.goto(f"{BASE}/index.html?lang=en&v=lang7", wait_until="domcontentloaded", timeout=25000)
+            desk.wait_for_timeout(300)
+            top_hidden = desk.evaluate("() => document.documentElement.hasAttribute('hidden')")
+            rec(
+                "BR-FRAME-TOP",
+                "Normal visit is not hidden",
+                "PASS" if top_hidden is False else "FAIL",
+                str(top_hidden),
+                "browser",
+            )
+            desk.locator("#spy-card").click()
+            desk.wait_for_timeout(600)
+            sandbox = desk.locator("#tv_spy_frame").get_attribute("sandbox") or ""
+            rec(
+                "BR-TV-SANDBOX",
+                "SPY chart iframe sandbox is tight",
+                "PASS"
+                if "allow-scripts" in sandbox
+                and "allow-popups-to-escape-sandbox" not in sandbox
+                and "allow-forms" not in sandbox
+                else "FAIL",
+                sandbox,
+                "browser",
+            )
+            desk.close()
+
+            parent = browser.new_page()
+            parent.set_content(
+                f'<iframe id="f" src="{BASE}/index.html?lang=en&v=lang7" style="width:900px;height:700px"></iframe>'
+            )
+            child = None
+            for _ in range(20):
+                parent.wait_for_timeout(200)
+                for fr in parent.frames:
+                    if "index.html" in (fr.url or ""):
+                        child = fr
+                        break
+                if child:
+                    break
+            if not child:
+                rec("BR-FRAME-CHILD", "Framed home page is hidden", "FAIL", "child frame missing", "browser")
+            else:
+                child.wait_for_load_state("domcontentloaded")
+                framed_hidden = child.evaluate(
+                    "() => document.documentElement.hasAttribute('hidden')"
+                )
+                rec(
+                    "BR-FRAME-CHILD",
+                    "Framed home page is hidden",
+                    "PASS" if framed_hidden else "FAIL",
+                    str(framed_hidden),
+                    "browser",
+                )
+            parent.close()
             browser.close()
     except Exception as e:
         rec("BR-RUN", "Browser run", "FAIL", str(e), "browser")

@@ -149,10 +149,7 @@ window.TOI_I18N_KO = Object.freeze({
     lead:
       "브라우저에서 실시간 채팅할 수 있습니다. 답변은 사이트 운영자에게서 옵니다(표시 이름은 Tawk.to 프로필/별칭이며 로그인 아이디가 아닙니다).",
     open: "라이브 채팅 열기",
-    openWindow: "새 창에서 채팅 열기",
     loading: "채팅을 불러오는 중… 잠시 후 다시 시도하세요.",
-    note:
-      "설정: tawk.to에서 무료 계정을 만든 뒤 Property ID와 Widget ID를 js/contact-config.js에 넣으세요. 이메일은 선택. WhatsApp 없음. 개인 연락—금융 조언 아님.",
     close: "채팅 패널 닫기",
   },
   common: { back: "← 젊은 투자자의 이야기로 돌아가기" },

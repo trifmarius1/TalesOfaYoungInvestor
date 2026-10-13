@@ -120,6 +120,11 @@ INDEX_FORBIDDEN_SNIPPETS = [
     "tawk-chat-close",
     "paper-plane",
     "chat-send-hint",
+    "Open chat in a new window",
+    "create a free account at tawk.to",
+    "tawk-win",
+    "chat-note",
+    "Property ID and Widget ID",
 ]
 
 results: list[dict] = []

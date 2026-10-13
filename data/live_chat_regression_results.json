@@ -1,72 +1,72 @@
 {
-  "started": "2026-09-10T18:50:00.306118+00:00",
-  "finished": "2026-09-10T18:50:02.726008+00:00",
-  "elapsed_sec": 2.42,
-  "base": "http://127.0.0.1:8780",
-  "pass": 186,
+  "started": "2026-10-13T08:51:11.549681+00:00",
+  "finished": "2026-10-13T08:51:14.950789+00:00",
+  "elapsed_sec": 3.4,
+  "base": "http://127.0.0.1:8080",
+  "pass": 194,
   "fail": 0,
   "warn": 0,
-  "total": 186,
+  "total": 194,
   "ok": true,
   "results": [
     {
       "name": "Local server reachable",
       "status": "PASS",
-      "detail": "HTTP 200 on http://127.0.0.1:8780",
+      "detail": "HTTP 200 on http://127.0.0.1:8080",
       "category": "infra"
     },
     {
       "name": "HTTP /",
       "status": "PASS",
-      "detail": "status=200 bytes=159727",
+      "detail": "status=200 bytes=159533",
       "category": "pages"
     },
     {
       "name": "HTTP /index.html",
       "status": "PASS",
-      "detail": "status=200 bytes=159727",
+      "detail": "status=200 bytes=159533",
       "category": "pages"
     },
     {
       "name": "HTTP /crypto-latest.html",
       "status": "PASS",
-      "detail": "status=200 bytes=21632",
+      "detail": "status=200 bytes=22059",
       "category": "pages"
     },
     {
       "name": "HTTP /sp500-latest.html",
       "status": "PASS",
-      "detail": "status=200 bytes=21977",
+      "detail": "status=200 bytes=22456",
       "category": "pages"
     },
     {
       "name": "HTTP /crypto-whitepapers.html",
       "status": "PASS",
-      "detail": "status=200 bytes=11089",
+      "detail": "status=200 bytes=11134",
       "category": "pages"
     },
     {
       "name": "HTTP /tales-whitepaper.html",
       "status": "PASS",
-      "detail": "status=200 bytes=17990",
+      "detail": "status=200 bytes=18035",
       "category": "pages"
     },
     {
       "name": "HTTP /wall-street-sp500-history.html",
       "status": "PASS",
-      "detail": "status=200 bytes=11781",
+      "detail": "status=200 bytes=11826",
       "category": "pages"
     },
     {
       "name": "HTTP /sitemap.html",
       "status": "PASS",
-      "detail": "status=200 bytes=4969",
+      "detail": "status=200 bytes=5013",
       "category": "pages"
     },
     {
       "name": "HTTP /404.html",
       "status": "PASS",
-      "detail": "status=200 bytes=4072",
+      "detail": "status=200 bytes=4117",
       "category": "pages"
     },
     {
@@ -102,43 +102,43 @@
     {
       "name": "HTTP /js/i18n.js",
       "status": "PASS",
-      "detail": "status=200 bytes=20819",
+      "detail": "status=200 bytes=20647",
       "category": "assets"
     },
     {
       "name": "HTTP /js/i18n-ja.js",
       "status": "PASS",
-      "detail": "status=200 bytes=13790",
+      "detail": "status=200 bytes=13459",
       "category": "assets"
     },
     {
       "name": "HTTP /js/i18n-ko.js",
       "status": "PASS",
-      "detail": "status=200 bytes=12013",
+      "detail": "status=200 bytes=11755",
       "category": "assets"
     },
     {
       "name": "HTTP /js/i18n-es.js",
       "status": "PASS",
-      "detail": "status=200 bytes=12090",
+      "detail": "status=200 bytes=11823",
       "category": "assets"
     },
     {
       "name": "HTTP /js/i18n-de.js",
       "status": "PASS",
-      "detail": "status=200 bytes=12854",
+      "detail": "status=200 bytes=12588",
       "category": "assets"
     },
     {
       "name": "HTTP /js/i18n-fr.js",
       "status": "PASS",
-      "detail": "status=200 bytes=13336",
+      "detail": "status=200 bytes=13048",
       "category": "assets"
     },
     {
       "name": "HTTP /js/i18n-ro.js",
       "status": "PASS",
-      "detail": "status=200 bytes=12827",
+      "detail": "status=200 bytes=12557",
       "category": "assets"
     },
     {
@@ -156,25 +156,25 @@
     {
       "name": "HTTP /js/weekly-crypto-data.js",
       "status": "PASS",
-      "detail": "status=200 bytes=3417",
+      "detail": "status=200 bytes=3494",
       "category": "assets"
     },
     {
       "name": "HTTP /js/weekly-sp500-data.js",
       "status": "PASS",
-      "detail": "status=200 bytes=3066",
+      "detail": "status=200 bytes=3064",
       "category": "assets"
     },
     {
       "name": "HTTP /data/weekly-crypto.json",
       "status": "PASS",
-      "detail": "status=200 bytes=3307",
+      "detail": "status=200 bytes=3384",
       "category": "assets"
     },
     {
       "name": "HTTP /data/weekly-sp500.json",
       "status": "PASS",
-      "detail": "status=200 bytes=2957",
+      "detail": "status=200 bytes=2955",
       "category": "assets"
     },
     {
@@ -448,6 +448,36 @@
       "category": "chat"
     },
     {
+      "name": "Forbidden leftover: Open chat in a new window",
+      "status": "PASS",
+      "detail": "absent",
+      "category": "chat"
+    },
+    {
+      "name": "Forbidden leftover: create a free account at tawk.to",
+      "status": "PASS",
+      "detail": "absent",
+      "category": "chat"
+    },
+    {
+      "name": "Forbidden leftover: tawk-win",
+      "status": "PASS",
+      "detail": "absent",
+      "category": "chat"
+    },
+    {
+      "name": "Forbidden leftover: chat-note",
+      "status": "PASS",
+      "detail": "absent",
+      "category": "chat"
+    },
+    {
+      "name": "Forbidden leftover: Property ID and Widget ID",
+      "status": "PASS",
+      "detail": "absent",
+      "category": "chat"
+    },
+    {
       "name": "No hardcoded Tawk embed script tag",
       "status": "PASS",
       "detail": "only dynamic s1.src assignment",
@@ -646,6 +676,12 @@
       "category": "links"
     },
     {
+      "name": "Internal link /js/frame-guard.js",
+      "status": "PASS",
+      "detail": "on disk + from /index.html",
+      "category": "links"
+    },
+    {
       "name": "Internal link /js/i18n-de.js",
       "status": "PASS",
       "detail": "on disk + from /index.html",
@@ -766,6 +802,12 @@
       "category": "js"
     },
     {
+      "name": "JS brace balance frame-guard.js",
+      "status": "PASS",
+      "detail": "balanced {}",
+      "category": "js"
+    },
+    {
       "name": "JS brace balance i18n-de.js",
       "status": "PASS",
       "detail": "balanced {}",
@@ -839,6 +881,12 @@
     },
     {
       "name": "node --check contact-config.js",
+      "status": "PASS",
+      "detail": "syntax OK",
+      "category": "js"
+    },
+    {
+      "name": "node --check frame-guard.js",
       "status": "PASS",
       "detail": "syntax OK",
       "category": "js"

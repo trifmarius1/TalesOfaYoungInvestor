@@ -154,10 +154,7 @@ window.TOI_I18N_RO = Object.freeze({
     lead:
       "Discută live în browser. Răspunsurile le trimite gazda site-ului (numele afișat este setat în profilul sau aliasul Tawk.to, nu este numele de utilizator de autentificare).",
     open: "Deschide chatul live",
-    openWindow: "Deschide chatul într-o fereastră nouă",
     loading: "Chatul se încarcă… încearcă din nou într-o secundă.",
-    note:
-      "Configurare: creează un cont gratuit pe tawk.to, apoi pune Property ID și Widget ID în js/contact-config.js. Email opțional. Fără WhatsApp. Contact personal — nu este sfat financiar.",
     close: "Închide panoul de chat",
   },
   lang: {

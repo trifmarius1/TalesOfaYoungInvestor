@@ -26,6 +26,14 @@
   </IfModule>
 </Files>
 
+# GitHub Pages ignores this file. These rules apply only on Apache.
+# Block tooling, backups, and private documents by direct URL.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^scripts/ - [F,L]
+  RewriteRule ^data/backups/ - [F,L]
+</IfModule>
+
 # Do not list directory contents
 <IfModule mod_autoindex.c>
   Options -Indexes
