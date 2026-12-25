@@ -18,6 +18,8 @@
   <meta name="theme-color" content="#0a0f14" />
   <meta property="og:title" content="Wall Street &amp; S&amp;P 500 history | Tales of a Young Investor" />
   <meta property="og:url" content="https://talesofayounginvestor.com/wall-street-sp500-history.html" />
+  <meta property="og:image" content="https://talesofayounginvestor.com/images/wall-street-sp500.jpg" />
+  <meta property="og:image:alt" content="Wall Street and S&amp;P 500 history" />
   <meta property="og:type" content="article" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
@@ -174,13 +176,18 @@
       </p>
     </header>
 
-    <img
-      class="hero-img"
-      src="images/wall-street-sp500.jpg"
-      alt="Wall Street and traditional finance"
-      width="720"
-      height="240"
-    />
+    <picture>
+      <source srcset="images/wall-street-sp500.webp" type="image/webp" />
+      <img
+        class="hero-img"
+        src="images/wall-street-sp500.jpg"
+        alt="Wall Street and traditional finance"
+        width="720"
+        height="240"
+        fetchpriority="high"
+        decoding="async"
+      />
+    </picture>
 
     <article>
       <span class="year">Origins</span>

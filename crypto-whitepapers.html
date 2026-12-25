@@ -18,6 +18,8 @@
   <meta name="theme-color" content="#0a0f14" />
   <meta property="og:title" content="Bitcoin &amp; Ethereum white papers | Tales of a Young Investor" />
   <meta property="og:url" content="https://talesofayounginvestor.com/crypto-whitepapers.html" />
+  <meta property="og:image" content="https://talesofayounginvestor.com/images/bitcoin-ethereum-brothers.jpg" />
+  <meta property="og:image:alt" content="Bitcoin and Ethereum white papers" />
   <meta property="og:type" content="website" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
@@ -207,13 +209,18 @@
       </p>
     </header>
 
-    <img
-      class="hero-img"
-      src="images/bitcoin-ethereum-brothers.jpg"
-      alt="Bitcoin and Ethereum as brothers"
-      width="820"
-      height="220"
-    />
+    <picture>
+      <source srcset="images/bitcoin-ethereum-brothers.webp" type="image/webp" />
+      <img
+        class="hero-img"
+        src="images/bitcoin-ethereum-brothers.jpg"
+        alt="Bitcoin and Ethereum as brothers"
+        width="820"
+        height="220"
+        fetchpriority="high"
+        decoding="async"
+      />
+    </picture>
 
     <div class="cards">
       <article class="card btc">

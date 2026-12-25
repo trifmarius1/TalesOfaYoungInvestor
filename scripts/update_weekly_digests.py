@@ -46,18 +46,15 @@ BACKUP_DIR = ROOT / "data" / "backups"
 CRYPTO_FEEDS = [
     ("CoinDesk", "https://www.coindesk.com/arc/outboundfeeds/rss/"),
     ("CoinTelegraph", "https://cointelegraph.com/rss"),
-    ("Yahoo Crypto", "https://finance.yahoo.com/rss/topic/crypto"),
     ("Decrypt", "https://decrypt.co/feed"),
     ("Bitcoin Magazine", "https://bitcoinmagazine.com/.rss/full/"),
     ("The Block", "https://www.theblock.co/rss.xml"),
 ]
 SP500_FEEDS = [
-    ("Yahoo Markets", "https://finance.yahoo.com/news/rssindex"),
     ("CNBC Top News", "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100003114"),
     ("CNBC Finance", "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664"),
     ("MarketWatch Top", "https://feeds.marketwatch.com/marketwatch/topstories/"),
     ("MarketWatch Markets", "https://feeds.marketwatch.com/marketwatch/marketpulse/"),
-    ("Reuters Business", "https://www.reutersagency.com/feed/?taxonomy=best-topics&post_type=best"),
     ("Investing.com Stocks", "https://www.investing.com/rss/news_25.rss"),
 ]
 
@@ -617,6 +614,31 @@ def main() -> int:
         ROOT / "js" / "weekly-sp500-data.js",
         "TOI_WEEKLY_SP500",
     )
+
+    # Refresh sitemap.xml lastmod for the two digest hubs
+    sitemap_path = ROOT / "sitemap.xml"
+    if sitemap_path.is_file():
+        today_iso = now.strftime("%Y-%m-%d")
+        sm = sitemap_path.read_text(encoding="utf-8")
+        for slug in ("crypto-latest.html", "sp500-latest.html"):
+            sm = re.sub(
+                rf"(<loc>https://talesofayounginvestor\.com/{re.escape(slug)}</loc>\s*<lastmod>)[^<]+(</lastmod>)",
+                rf"\g<1>{today_iso}\g<2>",
+                sm,
+            )
+        sitemap_path.write_text(sm, encoding="utf-8")
+        print(f"  updated sitemap.xml lastmod → {today_iso}")
+
+    # Prune old backups (keep latest 10 per topic)
+    bdir = ROOT / "data" / "backups"
+    if bdir.is_dir():
+        for prefix in ("weekly-crypto-", "weekly-sp500-"):
+            files = sorted(bdir.glob(f"{prefix}*.json"))
+            for old in files[:-10]:
+                try:
+                    old.unlink()
+                except OSError:
+                    pass
 
     print("\nSUCCESS — multi-source update complete.")
     print("Refresh crypto-latest.html and sp500-latest.html (Ctrl+F5).")

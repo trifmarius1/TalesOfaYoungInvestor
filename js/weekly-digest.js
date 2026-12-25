@@ -150,11 +150,26 @@
     root.textContent = "";
 
     var badge = el("p", "week-badge");
+    var updatedDate = data.updatedAt ? data.updatedAt.slice(0, 10) : data.weekOf;
+    var ageDays = null;
+    if (updatedDate) {
+      var parsedMs = Date.parse(updatedDate + "T00:00:00Z");
+      if (Number.isFinite(parsedMs)) {
+        ageDays = Math.floor((Date.now() - parsedMs) / 86400000);
+      }
+    }
+    var statusLabel =
+      ageDays !== null && ageDays > 10
+        ? " · refresh due (" + ageDays + "d old)"
+        : " · automated weekly";
     badge.textContent =
-      "Weekly update · week of " +
+      "Weekly digest · week of " +
       data.weekOf +
-      (data.updatedAt ? " · updated " + data.updatedAt.slice(0, 10) : "") +
-      " · target refresh: weekly";
+      (updatedDate ? " · last updated " + updatedDate : "") +
+      statusLabel;
+    if (ageDays !== null && ageDays > 10) {
+      badge.style.color = "#f59e0b";
+    }
     root.appendChild(badge);
 
     var h = el("h3");

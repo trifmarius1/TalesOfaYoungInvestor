@@ -18,6 +18,8 @@
   <meta name="theme-color" content="#0a0f14" />
   <meta property="og:title" content="S&amp;P 500 latest view | Tales of a Young Investor" />
   <meta property="og:url" content="https://talesofayounginvestor.com/sp500-latest.html" />
+  <meta property="og:image" content="https://talesofayounginvestor.com/images/latest-sp500-hub.jpg" />
+  <meta property="og:image:alt" content="S&amp;P 500 and Wall Street — latest market overview" />
   <meta property="og:type" content="website" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
@@ -402,46 +404,43 @@
       }
 
       async function fetchSpy() {
-        const yahoo =
-          "https://query1.finance.yahoo.com/v8/finance/chart/SPY?interval=1d&range=5d";
-        try {
-          const res = await fetch(assertHttpsHost(yahoo), {
-            cache: "no-store",
-            credentials: "omit",
-            mode: "cors",
-          });
-          if (res.ok) {
+        const targets = [
+          "query1.finance.yahoo.com/v8/finance/chart/SPY?interval=1d&range=5d",
+          "query2.finance.yahoo.com/v8/finance/chart/SPY?interval=1d&range=5d",
+        ];
+        let lastErr;
+        for (const bare of targets) {
+          try {
+            const jina = assertHttpsHost("https://r.jina.ai/https://" + bare);
+            const res = await fetch(jina, {
+              cache: "no-store",
+              credentials: "omit",
+              mode: "cors",
+            });
+            if (!res.ok) throw new Error("proxy HTTP " + res.status);
+            const text = await res.text();
+            if (text.length > 2000000) throw new Error("oversized");
             return {
-              ...parseYahoo(safeParse(await res.text())),
+              ...parseYahoo(extractJson(text)),
               source: "Yahoo Finance",
             };
+          } catch (e) {
+            lastErr = e;
           }
-        } catch (_) { /* jina */ }
-
-        const yahooUrl = new URL(yahoo);
-        if (
-          yahooUrl.protocol !== "https:" ||
-          yahooUrl.username ||
-          yahooUrl.password ||
-          yahooUrl.hostname !== "query1.finance.yahoo.com" ||
-          yahooUrl.pathname !== "/v8/finance/chart/SPY"
-        ) {
-          throw new Error("Proxy target not allowed");
         }
-        const bare = yahooUrl.host + yahooUrl.pathname + yahooUrl.search;
-        const jina = assertHttpsHost("https://r.jina.ai/https://" + bare);
-        const res = await fetch(jina, {
-          cache: "no-store",
-          credentials: "omit",
-          mode: "cors",
-        });
-        if (!res.ok) throw new Error("proxy failed");
-        const text = await res.text();
-        if (text.length > 2000000) throw new Error("oversized");
-        return {
-          ...parseYahoo(extractJson(text)),
-          source: "Yahoo Finance",
-        };
+        // Same-origin weekly digest fallback so SPY still displays even if mirror is busy
+        try {
+          const d = window.TOI_WEEKLY_SP500;
+          const summary = (d && (d.summary || "") + " " + ((d.technical && d.technical[0]) || "")) || "";
+          const m = summary.match(/SPY[^$]{0,30}\$([0-9,]+(?:\.[0-9]+)?)/i);
+          if (m) {
+            const price = Number(m[1].replace(/,/g, ""));
+            if (Number.isFinite(price) && price > 0) {
+              return { price, changePct: null, source: "Weekly Digest (cached)" };
+            }
+          }
+        } catch (_) { /* ignore */ }
+        throw lastErr || new Error("SPY feed unavailable");
       }
 
       function setChg(el, pct) {

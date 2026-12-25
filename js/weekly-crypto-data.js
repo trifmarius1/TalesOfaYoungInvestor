@@ -2,57 +2,57 @@
 window.TOI_WEEKLY_CRYPTO = {
   "version": 1,
   "topic": "crypto",
-  "weekOf": "2026-09-28",
-  "updatedAt": "2026-09-28T06:00:02Z",
+  "weekOf": "2026-12-21",
+  "updatedAt": "2026-12-25T12:35:39Z",
   "title": "Weekly Bitcoin & Ethereum digest",
-  "summary": "Automated weekly digest for week of 2026-09-28. Reference prices at script run: Bitcoin $83,182 (-1.53% 24h, Binance), Ethereum $2,652 (-1.98% 24h, Binance). BTC was firmly lower; ETH was firmly lower. Headlines from: CoinDesk, CoinTelegraph, Yahoo Crypto, Decrypt, Bitcoin Magazine, The Block. Prefer live site price boxes for the absolute latest print.",
+  "summary": "Automated weekly digest for week of 2026-12-21. Reference prices at script run: Bitcoin $50,389 (+4.10% 24h, Binance), Ethereum $1,611 (+2.85% 24h, Binance). BTC was firmly higher; ETH was firmly higher. Headlines from: CoinDesk, CoinTelegraph, Decrypt, Bitcoin Magazine, The Block. Prefer live site price boxes for the absolute latest print.",
   "technical": [
-    "Bitcoin (PoW / digital settlement narrative) $83,182; 24h range $82,705–$85,159 (Binance).",
-    "Ethereum (PoS / smart contracts) $2,652; 24h range $2,636–$2,724 (Binance).",
-    "ETH/BTC ratio ≈ 0.031876 at capture — relative ETH vs BTC snapshot.",
+    "Bitcoin (PoW / digital settlement narrative) $50,389; 24h range $48,155–$50,705 (Binance).",
+    "Ethereum (PoS / smart contracts) $1,611; 24h range $1,526–$1,626 (Binance).",
+    "ETH/BTC ratio ≈ 0.031967 at capture — relative ETH vs BTC snapshot.",
     "Network fees, L2 usage, and ETF-flow stories appear when covered by the headline feeds."
   ],
   "financial": [
-    "24h turnover snapshot: BTC quote vol ≈ $1,133,389,447, ETH ≈ $534,321,128 (exchange-specific, not global).",
+    "24h turnover snapshot: BTC quote vol ≈ $1,715,822,459, ETH ≈ $707,114,829 (exchange-specific, not global).",
     "Crypto prices often react to macro (rates, USD, risk appetite) and large-cap ETF / flow news.",
     "Educational only — cryptocurrencies are volatile; this is not a buy/sell recommendation."
   ],
   "headlines": [
     {
-      "title": "Bitcoin, Nasdaq futures decline as Trump won’t rule out more Iran strikes",
+      "title": "Sanctioned Russian banking giant Sberbank rolls out bitcoin trading to all clients",
       "source": "CoinDesk",
-      "url": "https://www.coindesk.com/markets/2026/09/28/bitcoin-and-nasdaq-futures-decline-as-trump-won-t-rule-out-more-iran-strikes",
-      "date": "2026-09-28"
+      "url": "https://www.coindesk.com/markets/2026/12/25/sanctioned-russian-banking-giant-sberbank-rolls-out-bitcoin-trading-to-all-clients",
+      "date": "2026-12-25"
     },
     {
-      "title": "Vitalik Buterin maps Ethereum’s shift beyond a blockchain in sweeping 2030 vision",
+      "title": "China moves to ban building, selling and even storing bitcoin mining machines",
       "source": "CoinDesk",
-      "url": "https://www.coindesk.com/tech/2026/09/27/vitalik-buterin-maps-ethereum-s-shift-beyond-a-blockchain-in-sweeping-2030-vision",
-      "date": "2026-09-27"
+      "url": "https://www.coindesk.com/tech/2026/12/25/china-moves-to-ban-building-selling-and-even-storing-bitcoin-mining-machines",
+      "date": "2026-12-25"
     },
     {
-      "title": "Kraken’s parent Payward is betting billions on becoming financial infrastructure, not just a crypto exchange",
+      "title": "Bitcoin jumps above $50,000 in Christmas trading as risk aversion eases",
       "source": "CoinDesk",
-      "url": "https://www.coindesk.com/business/2026/09/26/kraken-s-parent-payward-is-betting-billions-on-becoming-financial-infrastructure-not-just-a-crypto-exchange",
-      "date": "2026-09-26"
+      "url": "https://www.coindesk.com/markets/2026/12/25/bitcoin-climbs-toward-usd50-000-as-oil-slides-and-tech-stocks-bounce",
+      "date": "2026-12-25"
     },
     {
-      "title": "Bitcoin could soon get Zcash-style 'shielded' privacy without changing its rules",
+      "title": "Live updates: Bitcoin fails to reach $50,000 after earlier push",
       "source": "CoinDesk",
-      "url": "https://www.coindesk.com/tech/2026/09/25/bitcoin-could-soon-get-zcash-style-shielded-privacy-without-changing-its-rules",
-      "date": "2026-09-26"
+      "url": "https://www.coindesk.com/tech/2026/12/24/live-updates-bitcoin-makes-christmas-push-for-usd50-000",
+      "date": "2026-12-24"
     },
     {
-      "title": "U.S. SEC's steadiest crypto advocate, Hester Peirce, to depart next week",
+      "title": "Bitcoin coils in a 'tight triangle' after its plunge from $60,000. Here's what happens next",
       "source": "CoinDesk",
-      "url": "https://www.coindesk.com/policy/2026/09/25/u-s-sec-s-steadiest-crypto-advocate-hester-peirce-to-depart-next-week",
-      "date": "2026-09-25"
+      "url": "https://www.coindesk.com/markets/2026/12/24/bitcoin-coils-in-a-tight-triangle-after-its-plunge-from-usd60-000-here-s-what-happens-next",
+      "date": "2026-12-24"
     },
     {
-      "title": "Blockchain Association sees leadership shift shortly after crypto Clarity Act fizzles",
+      "title": "Experimental crypto projects are ditching decimals to let miners train AI",
       "source": "CoinDesk",
-      "url": "https://www.coindesk.com/policy/2026/09/25/blockchain-association-sees-leadership-shift-shortly-after-crypto-clarity-act-fizzles",
-      "date": "2026-09-25"
+      "url": "https://www.coindesk.com/markets/2026/12/24/experimental-crypto-projects-are-ditching-decimals-to-let-miners-train-ai",
+      "date": "2026-12-24"
     }
   ],
   "disclaimer": "Educational weekly summary generated automatically from public market APIs and RSS feeds (with backup sources). Not financial advice. Snapshot at script run time."

@@ -432,7 +432,7 @@
       "#toi-lang-switch .toi-lang-btn{background:none;border:none;color:#9aabba;font:inherit;font-weight:700;cursor:pointer;padding:0.18rem 0.26rem;min-width:1.55rem;}" +
       "#toi-lang-switch .toi-lang-btn.active{color:#e8d48b;}" +
       "#toi-lang-switch .toi-lang-sep{color:#5a6a78;}" +
-      "@media (max-width:1279px){#toi-lang-switch{bottom:max(4.2rem,calc(env(safe-area-inset-bottom) + 3.4rem));}}" +
+      "@media (max-width:1279px){#toi-lang-switch{bottom:max(0.75rem,env(safe-area-inset-bottom));left:max(0.5rem,env(safe-area-inset-left));max-width:calc(100vw - 8.5rem);overflow-x:auto;scrollbar-width:none;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);}}" +
       "@media (max-width:380px){#toi-lang-switch{font-size:0.62rem;padding:0.28rem 0.35rem;border-radius:14px;}}";
     document.head.appendChild(s);
   }

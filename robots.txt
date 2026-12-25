@@ -34,6 +34,10 @@ Disallow: /*.docx$
 Disallow: /*.ps1$
 Disallow: /*.py$
 Disallow: /*.bat$
+Disallow: /*.pdf$
+Disallow: /data/*_results.json
+Disallow: /data/*_summary.json
+Disallow: /data/full_site_*.json
 
 # XML + HTML sitemaps
 Sitemap: https://talesofayounginvestor.com/sitemap.xml

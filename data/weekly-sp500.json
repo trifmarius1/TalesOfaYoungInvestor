@@ -1,56 +1,56 @@
 {
   "version": 1,
   "topic": "sp500",
-  "weekOf": "2026-09-28",
-  "updatedAt": "2026-09-28T06:00:02Z",
+  "weekOf": "2026-12-21",
+  "updatedAt": "2026-12-25T12:35:39Z",
   "title": "Weekly S&P 500 digest",
-  "summary": "Automated weekly digest for week of 2026-09-28. SPY (S&P 500 ETF proxy) $771.35 (day change ≈ +1.27%, Yahoo (query1)). SPY tracks the S&P 500 large-cap U.S. equity index for many retail investors. Headlines from: Yahoo Markets, CNBC Top News, CNBC Finance, MarketWatch Top, MarketWatch Markets, Investing.com Stocks. Use the live SPY quote/chart on the site for the latest level.",
+  "summary": "Automated weekly digest for week of 2026-12-21. SPY (S&P 500 ETF proxy) $740.23 (day change ≈ +2.93%, Yahoo (query1)). SPY tracks the S&P 500 large-cap U.S. equity index for many retail investors. Headlines from: CNBC Top News, CNBC Finance, MarketWatch Top, MarketWatch Markets, Investing.com Stocks. Use the live SPY quote/chart on the site for the latest level.",
   "technical": [
-    "SPY last print $771.35 via Yahoo (query1) — liquid ETF linked to the S&P 500.",
+    "SPY last print $740.23 via Yahoo (query1) — liquid ETF linked to the S&P 500.",
     "Technicals often watched: trend vs major averages, breadth, sector leadership, volatility.",
     "Cap-weighted index: mega-cap names can dominate short-term S&P 500 / SPY moves."
   ],
   "financial": [
-    "Session snapshot day move for SPY ≈ +1.27% vs prior close at capture.",
+    "Session snapshot day move for SPY ≈ +2.93% vs prior close at capture.",
     "Drivers in headlines often include earnings, rates, inflation, and geopolitical risk.",
     "Educational only — equities can fall as well as rise; not personalized advice."
   ],
   "headlines": [
     {
-      "title": "This Little-Known AI Chip Stock Doubled. Its New Chips Now Double Optical Speed",
-      "source": "Yahoo Markets",
-      "url": "https://finance.yahoo.com/technology/ai/articles/little-known-ai-chip-stock-042916921.html",
-      "date": ""
+      "title": "UAE ‘Spy Sheikh’ gives up 49% stake in Trump family’s proposed crypto bank, source says",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/24/uae-spy-sheikh-trump-world-liberty-crypto-bank.html",
+      "date": "2026-12-25"
     },
     {
-      "title": "Why AutoZone Stock Rallied Today",
-      "source": "Yahoo Markets",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/why-autozone-stock-rallied-today-020051614.html",
-      "date": ""
+      "title": "Stocks close higher in shortened session, fueling hopes for Santa Claus rally into year-end",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/23/stock-market-today-live-updates.html",
+      "date": "2026-12-24"
     },
     {
-      "title": "Nike (NKE): Wall Street Tests Whether the Turnaround Can Outrun Weak Demand Ahead of Q1 Results",
-      "source": "Yahoo Markets",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/nike-nke-wall-street-tests-040747520.html",
-      "date": ""
+      "title": "China stocks head for worst week in two months as tighter US chip curbs hit sentiment",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/25/china-stocks-head-for-worst-week-in-two-months-as-tighter-us-chip-curbs-hit-sentiment-.html",
+      "date": "2026-12-25"
     },
     {
-      "title": "How Is Incyte’s Stock Performance Compared to Other Biotech Stocks?",
-      "source": "Yahoo Markets",
-      "url": "https://finance.yahoo.com/healthcare/articles/incyte-stock-performance-compared-other-045305372.html",
-      "date": ""
+      "title": "This unloved retail stock is one of the great capital return stories. Investors are sticking with it",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/24/williams-sonoma-stock-dividends-buybacks.html",
+      "date": "2026-12-24"
     },
     {
-      "title": "Bank of America backs Meta stock after Muse surprise",
-      "source": "Yahoo Markets",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/bank-america-backs-meta-stock-020300157.html",
-      "date": ""
+      "title": "Stocks making the biggest moves Thursday: Generac, XPLR Infrastructure, Anthropic, SK Hynix and more: Live updates",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/24/stocks-making-the-biggest-moves-premarket-coin-ant-skhy-and-more-live-updates.html",
+      "date": "2026-12-24"
     },
     {
-      "title": "Palantir Reveals Its AI Sovereignty Strategy And Wall Street Is Starting to Believe It",
-      "source": "Yahoo Markets",
-      "url": "https://finance.yahoo.com/technology/ai/articles/palantir-reveals-ai-sovereignty-strategy-054053859.html",
-      "date": ""
+      "title": "Christmas Eve rally lifts our stocks — and why we’re not sweating Meta’s glasses setback",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/investingclub/2026/12/24/christmas-eve-rally-lifts-our-stocks-and-why-were-not-sweating-metas-glasses-setback.html",
+      "date": "2026-12-24"
     }
   ],
   "disclaimer": "Educational weekly summary generated automatically from public market APIs and RSS feeds (with backup sources). Not financial advice. Snapshot at script run time."

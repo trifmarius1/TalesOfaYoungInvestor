@@ -2237,9 +2237,210 @@
         animation: none;
       }
     }
+
+    /* ========== UPGRADES: Reading progress, mobile nav fade, tabular prices, back-to-top, DCA simulator ========== */
+    #reading-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 0%;
+      height: 3px;
+      z-index: 10060;
+      background: linear-gradient(90deg, var(--gold), var(--teal));
+      pointer-events: none;
+      transition: width 0.08s linear;
+    }
+
+    .price-card .value,
+    .price-card .change {
+      font-variant-numeric: tabular-nums;
+    }
+
+    nav a.nav-active {
+      color: var(--gold-soft);
+      border-bottom: 2px solid var(--gold);
+    }
+
+    @media (max-width: 1279px) {
+      nav {
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+        padding-right: 2.25rem;
+        -webkit-mask-image: linear-gradient(to right, #000 86%, transparent 100%);
+        mask-image: linear-gradient(to right, #000 86%, transparent 100%);
+        gap: 0.4rem;
+      }
+      nav::-webkit-scrollbar {
+        display: none;
+      }
+      nav a {
+        padding: 0.28rem 0.65rem;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(212, 175, 55, 0.16);
+      }
+      nav a.nav-active {
+        background: rgba(212, 175, 55, 0.16);
+        border-color: rgba(212, 175, 55, 0.55);
+        border-bottom: 1px solid rgba(212, 175, 55, 0.55);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .price-card .price-source,
+      #spy-source {
+        display: none;
+      }
+      .price-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+    }
+
+    #back-to-top {
+      position: fixed;
+      right: max(1rem, env(safe-area-inset-right));
+      bottom: max(5.2rem, calc(env(safe-area-inset-bottom) + 4.8rem));
+      z-index: 10035;
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      background: rgba(10, 18, 26, 0.92);
+      color: var(--gold-soft);
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+      backdrop-filter: blur(8px);
+    }
+    #back-to-top.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+    #back-to-top:hover,
+    #back-to-top:focus-visible {
+      border-color: var(--gold);
+      color: #fff;
+    }
+
+    .dca-card {
+      margin-top: 1.25rem;
+      padding: 1.35rem 1.25rem;
+      border-radius: 16px;
+      border: 1px solid rgba(212, 175, 55, 0.26);
+      background: linear-gradient(155deg, rgba(14, 26, 38, 0.92), rgba(10, 18, 26, 0.96));
+    }
+    .dca-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin: 0.75rem 0 1.1rem;
+    }
+    .dca-preset {
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      background: rgba(212, 175, 55, 0.08);
+      color: var(--gold-soft);
+      font: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .dca-preset.active,
+    .dca-preset:hover {
+      background: rgba(212, 175, 55, 0.24);
+      border-color: var(--gold);
+    }
+    .dca-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.15rem;
+    }
+    .dca-field label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 0.35rem;
+    }
+    .dca-field label strong {
+      color: var(--gold-soft);
+      font-variant-numeric: tabular-nums;
+    }
+    .dca-field input[type="range"] {
+      width: 100%;
+      accent-color: var(--gold);
+      cursor: pointer;
+    }
+    .dca-results {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.7rem;
+      margin-bottom: 0.85rem;
+    }
+    .dca-stat {
+      padding: 0.7rem 0.75rem;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .dca-stat span {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-bottom: 0.2rem;
+    }
+    .dca-stat strong {
+      font-size: 1.15rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+    .dca-stat.highlight strong {
+      color: var(--teal);
+    }
+    .dca-bar {
+      height: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      background: rgba(255, 255, 255, 0.08);
+      margin-bottom: 0.55rem;
+    }
+    .dca-bar-principal {
+      background: var(--gold);
+      transition: width 0.2s ease;
+    }
+    .dca-bar-gain {
+      background: var(--teal);
+      transition: width 0.2s ease;
+    }
+    .dca-legend {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    @media (max-width: 560px) {
+      .dca-results {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 <body>
+  <div id="reading-progress" aria-hidden="true"></div>
   <div class="market-bg" aria-hidden="true"></div>
   <canvas class="chart-canvas" id="chartBg" aria-hidden="true"></canvas>
 
@@ -2254,14 +2455,18 @@
       id="side-art-crypto"
     >
       <span class="img-frame">
-        <img
-          src="images/bitcoin-ethereum-brothers.jpg"
-          alt="Bitcoin and Ethereum portrayed as brotherly crypto icons — click for white papers"
-          width="400"
-          height="600"
-          loading="eager"
-          decoding="async"
-        />
+        <picture>
+          <source srcset="images/bitcoin-ethereum-brothers.webp" type="image/webp" />
+          <img
+            src="images/bitcoin-ethereum-brothers.jpg"
+            alt="Bitcoin and Ethereum portrayed as brotherly crypto icons — click for white papers"
+            width="400"
+            height="600"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </picture>
         <span class="pic-label">
           <span class="pic-label-title">Bitcoin &amp; Ethereum</span>
           <span class="pic-label-sub">White papers · click to open</span>
@@ -2279,14 +2484,18 @@
       id="side-art-wall"
     >
       <span class="img-frame">
-        <img
-          src="images/wall-street-sp500.jpg"
-          alt="Wall Street representing the S&amp;P 500 — click for brief history"
-          width="400"
-          height="600"
-          loading="eager"
-          decoding="async"
-        />
+        <picture>
+          <source srcset="images/wall-street-sp500.webp" type="image/webp" />
+          <img
+            src="images/wall-street-sp500.jpg"
+            alt="Wall Street representing the S&amp;P 500 — click for brief history"
+            width="400"
+            height="600"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </picture>
         <span class="pic-label">
           <span class="pic-label-title">Wall Street · S&amp;P 500</span>
           <span class="pic-label-sub">Brief history · click to open</span>
@@ -2475,14 +2684,17 @@
       rel="noopener noreferrer"
       title="Latest Bitcoin and Ethereum technical and financial information"
     >
-      <img
-        src="images/latest-crypto-hub.jpg"
-        alt="Bitcoin and Ethereum — open latest technical and financial overview"
-        width="640"
-        height="400"
-        loading="lazy"
-        decoding="async"
-      />
+      <picture>
+        <source srcset="images/latest-crypto-hub.webp" type="image/webp" />
+        <img
+          src="images/latest-crypto-hub.jpg"
+          alt="Bitcoin and Ethereum — open latest technical and financial overview"
+          width="640"
+          height="400"
+          loading="lazy"
+          decoding="async"
+        />
+      </picture>
       <div class="hub-body">
         <p class="hub-title">Bitcoin &amp; Ethereum · Latest</p>
         <p class="hub-desc">
@@ -2498,14 +2710,17 @@
       rel="noopener noreferrer"
       title="Latest S&amp;P 500 technical and financial information"
     >
-      <img
-        src="images/latest-sp500-hub.jpg"
-        alt="S&amp;P 500 / Wall Street — open latest technical and financial overview"
-        width="640"
-        height="400"
-        loading="lazy"
-        decoding="async"
-      />
+      <picture>
+        <source srcset="images/latest-sp500-hub.webp" type="image/webp" />
+        <img
+          src="images/latest-sp500-hub.jpg"
+          alt="S&amp;P 500 / Wall Street — open latest technical and financial overview"
+          width="640"
+          height="400"
+          loading="lazy"
+          decoding="async"
+        />
+      </picture>
       <div class="hub-body">
         <p class="hub-title">S&amp;P 500 · Latest</p>
         <p class="hub-desc">
@@ -2526,14 +2741,17 @@
       title="Open Bitcoin and Ethereum white papers"
     >
       <span class="img-frame">
-        <img
-          src="images/bitcoin-ethereum-brothers.jpg"
-          alt="Bitcoin and Ethereum portrayed as brotherly crypto icons — click for white papers"
-          width="400"
-          height="600"
-          loading="lazy"
-          decoding="async"
-        />
+        <picture>
+          <source srcset="images/bitcoin-ethereum-brothers.webp" type="image/webp" />
+          <img
+            src="images/bitcoin-ethereum-brothers.jpg"
+            alt="Bitcoin and Ethereum portrayed as brotherly crypto icons — click for white papers"
+            width="400"
+            height="600"
+            loading="lazy"
+            decoding="async"
+          />
+        </picture>
         <span class="pic-label">
           <span class="pic-label-title">Bitcoin &amp; Ethereum</span>
           <span class="pic-label-sub">White papers · click to open</span>
@@ -2548,14 +2766,17 @@
       title="Open Wall Street and S&amp;P 500 history"
     >
       <span class="img-frame">
-        <img
-          src="images/wall-street-sp500.jpg"
-          alt="Wall Street representing the S&amp;P 500 — click for brief history"
-          width="400"
-          height="600"
-          loading="lazy"
-          decoding="async"
-        />
+        <picture>
+          <source srcset="images/wall-street-sp500.webp" type="image/webp" />
+          <img
+            src="images/wall-street-sp500.jpg"
+            alt="Wall Street representing the S&amp;P 500 — click for brief history"
+            width="400"
+            height="600"
+            loading="lazy"
+            decoding="async"
+          />
+        </picture>
         <span class="pic-label">
           <span class="pic-label-title">Wall Street · S&amp;P 500</span>
           <span class="pic-label-sub">Brief history · click to open</span>
@@ -2607,6 +2828,54 @@
       <p>From my personal experience, watching YouTube podcasts and listening to crypto gurus or Wall Street gurus will not help you—and I mean AT ALL. Most of the time, it will only cause you to lose money. The only proven way to build wealth is over the long term, buying month by month and steadily increasing your portfolio. Trying to chase a unicorn, a trending online company, or a crypto coin promising 10x or 100x gains carries an extremely low long-term success rate—I would personally estimate no more than 1%.</p>
     </article>
 
+    <article class="section" id="dca-calculator" aria-label="Monthly DCA &amp; Compounding Simulator">
+      <p class="section-number">Interactive Tool</p>
+      <h2>Monthly DCA &amp; Compounding Simulator</h2>
+      <p>Explore how consistent monthly investing compounds over a long-term horizon. Adjust the sliders below to compare total contributions against potential compounding growth.</p>
+      <div class="dca-card">
+        <div class="dca-presets" role="group" aria-label="Return presets">
+          <button type="button" class="dca-preset" data-rate="6">Conservative (6%)</button>
+          <button type="button" class="dca-preset active" data-rate="10">S&amp;P 500 Historical (~10%)</button>
+          <button type="button" class="dca-preset" data-rate="12">Growth (12%)</button>
+        </div>
+        <div class="dca-controls">
+          <div class="dca-field">
+            <label for="dca-monthly">Monthly investment <strong id="dca-monthly-val">$300</strong></label>
+            <input type="range" id="dca-monthly" min="25" max="3000" step="25" value="300" />
+          </div>
+          <div class="dca-field">
+            <label for="dca-years">Time horizon <strong id="dca-years-val">15 yrs</strong></label>
+            <input type="range" id="dca-years" min="1" max="40" step="1" value="15" />
+          </div>
+          <div class="dca-field">
+            <label for="dca-rate">Annual return <strong id="dca-rate-val">10.0%</strong></label>
+            <input type="range" id="dca-rate" min="3" max="15" step="0.5" value="10" />
+          </div>
+        </div>
+        <div class="dca-results" aria-live="polite">
+          <div class="dca-stat">
+            <span>Total contributed</span>
+            <strong id="dca-principal">$54,000</strong>
+          </div>
+          <div class="dca-stat">
+            <span>Estimated growth</span>
+            <strong id="dca-gain">$70,341</strong>
+          </div>
+          <div class="dca-stat highlight">
+            <span>Projected value</span>
+            <strong id="dca-total">$124,341</strong>
+          </div>
+        </div>
+        <div class="dca-bar" aria-hidden="true">
+          <div class="dca-bar-principal" id="dca-bar-p" style="width:43%"></div>
+          <div class="dca-bar-gain" id="dca-bar-g" style="width:57%"></div>
+        </div>
+        <div class="dca-legend">
+          <span>■ Gold: Your contributions</span>
+          <span>■ Teal: Compounding growth · Educational illustration only, not financial advice.</span>
+        </div>
+      </div>
+    </article>
     <article class="section memorial" id="memory">
       <h2>In loving memory of my late and dear father</h2>
       <p class="love">Love you very much dad. Thank you for all the hard work in order for me and my brother to have a better future. I quote:</p>
@@ -2635,6 +2904,8 @@
           src="images/bitcoin-donation-qr.png"
           width="168"
           height="168"
+          loading="lazy"
+          decoding="async"
           alt="QR code for Bitcoin donation address 1AmTVdmFK4uB2zy6KfcJRRrRxeNpt2PDpA"
         />
         <div class="donations-wallet">
@@ -3498,7 +3769,7 @@
       ];
 
       const attempts = [
-        ...yahooUrls.map((u) => () => fetchYahooSpyDirect(u)),
+        // Use CORS-friendly r.jina.ai mirror directly (browser calls to query1/query2.finance.yahoo.com always fail CORS)
         ...yahooUrls.map((u) => () => fetchYahooSpyViaJina(u)),
         // Generic jina path for Yahoo as extra backup
         async () => {
@@ -4044,15 +4315,8 @@
       ];
 
       let lastErr;
-      for (const url of urls) {
-        try {
-          return parseYahooHistoryData(await fetchJsonDirect(url));
-        } catch (e) {
-          lastErr = e;
-        }
-      }
-      // jina mirror for Yahoo when browser CORS/rate-limit blocks direct chart calls
-      for (const url of urls.slice(0, 3)) {
+      // Use CORS-friendly r.jina.ai mirror directly to avoid browser CORS console errors on Yahoo Finance
+      for (const url of urls.slice(0, 4)) {
         try {
           const res = await fetchViaProxy(url);
           return parseYahooHistoryData(await res.json());
@@ -4661,6 +4925,91 @@
           status.style.color = ok ? "var(--teal)" : "var(--red)";
         }
       });
+    })();
+  </script>
+  <button type="button" id="back-to-top" aria-label="Back to top" title="Back to top">↑</button>
+  <script>
+    (function () {
+      // Reading progress bar + Back-to-top + Active nav section highlight
+      const bar = document.getElementById("reading-progress");
+      const topBtn = document.getElementById("back-to-top");
+      const navLinks = Array.from(document.querySelectorAll("header nav a[href^='#']"));
+      const sections = navLinks
+        .map((a) => ({ a, el: document.querySelector(a.getAttribute("href")) }))
+        .filter((x) => x.el);
+
+      function onScroll() {
+        const doc = document.documentElement;
+        const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
+        const pct = Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100));
+        if (bar) bar.style.width = pct.toFixed(1) + "%";
+        if (topBtn) topBtn.classList.toggle("visible", window.scrollY > 520);
+
+        if (sections.length) {
+          let active = sections[0].a;
+          const threshold = window.scrollY + 140;
+          for (const s of sections) {
+            if (s.el.offsetTop <= threshold) active = s.a;
+          }
+          for (const s of sections) {
+            s.a.classList.toggle("nav-active", s.a === active);
+          }
+        }
+      }
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+      if (topBtn) {
+        topBtn.addEventListener("click", () => {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      }
+
+      // Interactive DCA & Compounding Simulator
+      const mIn = document.getElementById("dca-monthly");
+      const yIn = document.getElementById("dca-years");
+      const rIn = document.getElementById("dca-rate");
+      if (mIn && yIn && rIn) {
+        const fmtUsd = new Intl.NumberFormat("en-US", {
+          style: "currency",
+          currency: "USD",
+          maximumFractionDigits: 0,
+        });
+        const presets = Array.from(document.querySelectorAll(".dca-preset"));
+
+        function updateDca() {
+          const monthly = Number(mIn.value) || 0;
+          const years = Number(yIn.value) || 1;
+          const annualRate = (Number(rIn.value) || 0) / 100;
+          const months = years * 12;
+          const r = annualRate / 12;
+          const principal = monthly * months;
+          const total = r > 0 ? monthly * ((Math.pow(1 + r, months) - 1) / r) : principal;
+          const gain = Math.max(0, total - principal);
+          const pPct = total > 0 ? (principal / total) * 100 : 100;
+
+          document.getElementById("dca-monthly-val").textContent = fmtUsd.format(monthly);
+          document.getElementById("dca-years-val").textContent = years + (years === 1 ? " yr" : " yrs");
+          document.getElementById("dca-rate-val").textContent = (annualRate * 100).toFixed(1) + "%";
+          document.getElementById("dca-principal").textContent = fmtUsd.format(principal);
+          document.getElementById("dca-gain").textContent = fmtUsd.format(gain);
+          document.getElementById("dca-total").textContent = fmtUsd.format(total);
+          document.getElementById("dca-bar-p").style.width = pPct.toFixed(1) + "%";
+          document.getElementById("dca-bar-g").style.width = (100 - pPct).toFixed(1) + "%";
+
+          presets.forEach((btn) => {
+            btn.classList.toggle("active", Number(btn.dataset.rate) === Number(rIn.value));
+          });
+        }
+
+        [mIn, yIn, rIn].forEach((el) => el.addEventListener("input", updateDca));
+        presets.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            rIn.value = btn.dataset.rate;
+            updateDca();
+          });
+        });
+        updateDca();
+      }
     })();
   </script>
 </body>
