@@ -9,12 +9,20 @@ on:
 permissions:
   contents: write
 
+# Never run two digest updates at the same time (avoids push races between runs).
+concurrency:
+  group: weekly-market-digests
+  cancel-in-progress: false
+
 jobs:
   update-digests:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: master
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -26,12 +34,25 @@ jobs:
 
       - name: Commit and push updated digests
         run: |
+          set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/weekly-crypto.json data/weekly-sp500.json js/weekly-crypto-data.js js/weekly-sp500-data.js data/backups sitemap.xml
+          # data/backups/ is intentionally gitignored (local backups only) and must not be staged.
+          git add data/weekly-crypto.json data/weekly-sp500.json js/weekly-crypto-data.js js/weekly-sp500-data.js sitemap.xml
           if git diff --cached --quiet; then
             echo "No digest changes to commit."
             exit 0
           fi
           git commit -m "chore: refresh weekly crypto & S&P 500 digests ($(date -u +%Y-%m-%d))"
-          git push
+          # Rebase onto the latest master and retry, so commits pushed while this job ran never break the push.
+          for attempt in 1 2 3 4 5; do
+            git pull --rebase --autostash origin master
+            if git push origin HEAD:master; then
+              echo "Pushed digest update on attempt ${attempt}."
+              exit 0
+            fi
+            echo "Push attempt ${attempt} failed; retrying in 10s..."
+            sleep 10
+          done
+          echo "Failed to push digest update after 5 attempts."
+          exit 1
