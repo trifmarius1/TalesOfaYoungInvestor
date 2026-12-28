@@ -2,57 +2,57 @@
 window.TOI_WEEKLY_CRYPTO = {
   "version": 1,
   "topic": "crypto",
-  "weekOf": "2026-12-21",
-  "updatedAt": "2026-12-25T12:35:39Z",
+  "weekOf": "2026-12-28",
+  "updatedAt": "2026-12-28T18:16:45Z",
   "title": "Weekly Bitcoin & Ethereum digest",
-  "summary": "Automated weekly digest for week of 2026-12-21. Reference prices at script run: Bitcoin $50,389 (+4.10% 24h, Binance), Ethereum $1,611 (+2.85% 24h, Binance). BTC was firmly higher; ETH was firmly higher. Headlines from: CoinDesk, CoinTelegraph, Decrypt, Bitcoin Magazine, The Block. Prefer live site price boxes for the absolute latest print.",
+  "summary": "Automated weekly digest for week of 2026-12-28. Reference prices at script run: Bitcoin $48,500 (n/a 24h, Coinbase), Ethereum $1,541 (n/a 24h, Coinbase). BTC was flat / unknown; ETH was flat / unknown. Headlines from: CoinDesk, CoinTelegraph, Decrypt, Bitcoin Magazine, The Block. Prefer live site price boxes for the absolute latest print.",
   "technical": [
-    "Bitcoin (PoW / digital settlement narrative) $50,389; 24h range $48,155–$50,705 (Binance).",
-    "Ethereum (PoS / smart contracts) $1,611; 24h range $1,526–$1,626 (Binance).",
-    "ETH/BTC ratio ≈ 0.031967 at capture — relative ETH vs BTC snapshot.",
+    "Bitcoin (PoW / digital settlement narrative) $48,500; 24h range $48,500–$48,500 (Coinbase).",
+    "Ethereum (PoS / smart contracts) $1,541; 24h range $1,541–$1,541 (Coinbase).",
+    "ETH/BTC ratio ≈ 0.031769 at capture — relative ETH vs BTC snapshot.",
     "Network fees, L2 usage, and ETF-flow stories appear when covered by the headline feeds."
   ],
   "financial": [
-    "24h turnover snapshot: BTC quote vol ≈ $1,715,822,459, ETH ≈ $707,114,829 (exchange-specific, not global).",
+    "24h turnover snapshot: BTC quote vol ≈ $0.00, ETH ≈ $0.00 (exchange-specific, not global).",
     "Crypto prices often react to macro (rates, USD, risk appetite) and large-cap ETF / flow news.",
     "Educational only — cryptocurrencies are volatile; this is not a buy/sell recommendation."
   ],
   "headlines": [
     {
-      "title": "Sanctioned Russian banking giant Sberbank rolls out bitcoin trading to all clients",
+      "title": "Defunct exchange Mt. Gox moves $1.6 billion in bitcoin, ending six-months of inactivity",
       "source": "CoinDesk",
-      "url": "https://www.coindesk.com/markets/2026/12/25/sanctioned-russian-banking-giant-sberbank-rolls-out-bitcoin-trading-to-all-clients",
-      "date": "2026-12-25"
+      "url": "https://www.coindesk.com/markets/2026/12/28/mt-gox-wallets-move-usd1-6-billion-in-btc-ending-six-months-of-inactivity",
+      "date": "2026-12-28"
     },
     {
-      "title": "China moves to ban building, selling and even storing bitcoin mining machines",
+      "title": "U.S. launches military strike on Cuba. Bitcoin and gold drop",
       "source": "CoinDesk",
-      "url": "https://www.coindesk.com/tech/2026/12/25/china-moves-to-ban-building-selling-and-even-storing-bitcoin-mining-machines",
-      "date": "2026-12-25"
+      "url": "https://www.coindesk.com/markets/2026/12/28/u-s-attacks-cuba-bitcoin-and-gold-drop",
+      "date": "2026-12-28"
     },
     {
-      "title": "Bitcoin jumps above $50,000 in Christmas trading as risk aversion eases",
+      "title": "Bitcoin mining difficulty heads for its first annual decline since its 2009 launch",
       "source": "CoinDesk",
-      "url": "https://www.coindesk.com/markets/2026/12/25/bitcoin-climbs-toward-usd50-000-as-oil-slides-and-tech-stocks-bounce",
-      "date": "2026-12-25"
+      "url": "https://www.coindesk.com/markets/2026/12/28/bitcoin-mining-difficulty-heads-for-its-first-annual-decline-since-its-2009-launch",
+      "date": "2026-12-28"
     },
     {
-      "title": "Live updates: Bitcoin fails to reach $50,000 after earlier push",
+      "title": "Bitcoin slips under $48,500 as Trump clears way for China chip curbs",
       "source": "CoinDesk",
-      "url": "https://www.coindesk.com/tech/2026/12/24/live-updates-bitcoin-makes-christmas-push-for-usd50-000",
-      "date": "2026-12-24"
+      "url": "https://www.coindesk.com/markets/2026/12/28/bitcoin-slips-under-usd48-500-as-trump-clears-way-for-china-chip-curbs",
+      "date": "2026-12-28"
     },
     {
-      "title": "Bitcoin coils in a 'tight triangle' after its plunge from $60,000. Here's what happens next",
+      "title": "How to talk to journalists: State of Crypto",
       "source": "CoinDesk",
-      "url": "https://www.coindesk.com/markets/2026/12/24/bitcoin-coils-in-a-tight-triangle-after-its-plunge-from-usd60-000-here-s-what-happens-next",
-      "date": "2026-12-24"
+      "url": "https://www.coindesk.com/policy/2026/12/27/how-to-talk-to-journalists-state-of-crypto",
+      "date": "2026-12-27"
     },
     {
-      "title": "Experimental crypto projects are ditching decimals to let miners train AI",
+      "title": "Bitcoin’s 'Santa rally' reputation is mostly a myth, an 11-year review finds",
       "source": "CoinDesk",
-      "url": "https://www.coindesk.com/markets/2026/12/24/experimental-crypto-projects-are-ditching-decimals-to-let-miners-train-ai",
-      "date": "2026-12-24"
+      "url": "https://www.coindesk.com/markets/2026/12/26/bitcoin-s-santa-rally-reputation-is-mostly-a-myth-an-11-year-review-finds",
+      "date": "2026-12-26"
     }
   ],
   "disclaimer": "Educational weekly summary generated automatically from public market APIs and RSS feeds (with backup sources). Not financial advice. Snapshot at script run time."

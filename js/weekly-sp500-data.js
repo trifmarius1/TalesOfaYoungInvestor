@@ -2,21 +2,45 @@
 window.TOI_WEEKLY_SP500 = {
   "version": 1,
   "topic": "sp500",
-  "weekOf": "2026-12-21",
-  "updatedAt": "2026-12-25T12:35:39Z",
+  "weekOf": "2026-12-28",
+  "updatedAt": "2026-12-28T18:16:45Z",
   "title": "Weekly S&P 500 digest",
-  "summary": "Automated weekly digest for week of 2026-12-21. SPY (S&P 500 ETF proxy) $740.23 (day change ≈ +2.93%, Yahoo (query1)). SPY tracks the S&P 500 large-cap U.S. equity index for many retail investors. Headlines from: CNBC Top News, CNBC Finance, MarketWatch Top, MarketWatch Markets, Investing.com Stocks. Use the live SPY quote/chart on the site for the latest level.",
+  "summary": "Automated weekly digest for week of 2026-12-28. SPY (S&P 500 ETF proxy) $737.43 (day change ≈ +1.38%, Yahoo (query1)). SPY tracks the S&P 500 large-cap U.S. equity index for many retail investors. Headlines from: CNBC Top News, CNBC Finance, MarketWatch Top, MarketWatch Markets, Investing.com Stocks. Use the live SPY quote/chart on the site for the latest level.",
   "technical": [
-    "SPY last print $740.23 via Yahoo (query1) — liquid ETF linked to the S&P 500.",
+    "SPY last print $737.43 via Yahoo (query1) — liquid ETF linked to the S&P 500.",
     "Technicals often watched: trend vs major averages, breadth, sector leadership, volatility.",
     "Cap-weighted index: mega-cap names can dominate short-term S&P 500 / SPY moves."
   ],
   "financial": [
-    "Session snapshot day move for SPY ≈ +2.93% vs prior close at capture.",
+    "Session snapshot day move for SPY ≈ +1.38% vs prior close at capture.",
     "Drivers in headlines often include earnings, rates, inflation, and geopolitical risk.",
     "Educational only — equities can fall as well as rise; not personalized advice."
   ],
   "headlines": [
+    {
+      "title": "The Federal Reserve is the 'most dangerous enemy' of the U.S., Trump says, calling for lower rates",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/28/trump-fed-rates-inflation-warsh.html",
+      "date": "2026-12-28"
+    },
+    {
+      "title": "Two travel stocks on Josh Brown's list are giving investors a new buying opportunity into 2027",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/28/josh-brown-marriott-airbnb-travel-stocks-2027.html",
+      "date": "2026-12-28"
+    },
+    {
+      "title": "Stocks making the biggest moves midday: Moderna, Dollar Tree, Coinbase, Norwegian Cruise Line & more",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/2026/12/28/stocks-moving-the-most-today-live-updates.html",
+      "date": "2026-12-28"
+    },
+    {
+      "title": "We’re starting positions in what Jim Cramer calls two generational stocks",
+      "source": "CNBC Top News",
+      "url": "https://www.cnbc.com/investingclub/2026/12/28/were-starting-positions-in-what-jim-cramer-calls-two-generational-stocks.html",
+      "date": "2026-12-28"
+    },
     {
       "title": "UAE ‘Spy Sheikh’ gives up 49% stake in Trump family’s proposed crypto bank, source says",
       "source": "CNBC Top News",
@@ -24,34 +48,10 @@ window.TOI_WEEKLY_SP500 = {
       "date": "2026-12-25"
     },
     {
-      "title": "Stocks close higher in shortened session, fueling hopes for Santa Claus rally into year-end",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/23/stock-market-today-live-updates.html",
-      "date": "2026-12-24"
-    },
-    {
-      "title": "China stocks head for worst week in two months as tighter US chip curbs hit sentiment",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/25/china-stocks-head-for-worst-week-in-two-months-as-tighter-us-chip-curbs-hit-sentiment-.html",
-      "date": "2026-12-25"
-    },
-    {
-      "title": "This unloved retail stock is one of the great capital return stories. Investors are sticking with it",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/24/williams-sonoma-stock-dividends-buybacks.html",
-      "date": "2026-12-24"
-    },
-    {
-      "title": "Stocks making the biggest moves Thursday: Generac, XPLR Infrastructure, Anthropic, SK Hynix and more: Live updates",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/2026/12/24/stocks-making-the-biggest-moves-premarket-coin-ant-skhy-and-more-live-updates.html",
-      "date": "2026-12-24"
-    },
-    {
-      "title": "Christmas Eve rally lifts our stocks — and why we’re not sweating Meta’s glasses setback",
-      "source": "CNBC Top News",
-      "url": "https://www.cnbc.com/investingclub/2026/12/24/christmas-eve-rally-lifts-our-stocks-and-why-were-not-sweating-metas-glasses-setback.html",
-      "date": "2026-12-24"
+      "title": "The Fed is rethinking how it signals interest rates. What could replace the ‘dot plot’?",
+      "source": "CNBC Finance",
+      "url": "https://www.cnbc.com/2026/12/18/fed-dot-plot-interest-rate-projections-2027.html",
+      "date": "2026-12-18"
     }
   ],
   "disclaimer": "Educational weekly summary generated automatically from public market APIs and RSS feeds (with backup sources). Not financial advice. Snapshot at script run time."
