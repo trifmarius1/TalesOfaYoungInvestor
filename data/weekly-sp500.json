@@ -2,16 +2,16 @@
   "version": 1,
   "topic": "sp500",
   "weekOf": "2026-12-28",
-  "updatedAt": "2026-12-28T18:16:45Z",
+  "updatedAt": "2026-12-28T18:18:17Z",
   "title": "Weekly S&P 500 digest",
-  "summary": "Automated weekly digest for week of 2026-12-28. SPY (S&P 500 ETF proxy) $737.43 (day change ≈ +1.38%, Yahoo (query1)). SPY tracks the S&P 500 large-cap U.S. equity index for many retail investors. Headlines from: CNBC Top News, CNBC Finance, MarketWatch Top, MarketWatch Markets, Investing.com Stocks. Use the live SPY quote/chart on the site for the latest level.",
+  "summary": "Automated weekly digest for week of 2026-12-28. SPY (S&P 500 ETF proxy) $737.36 (day change ≈ +1.37%, Yahoo (query1)). SPY tracks the S&P 500 large-cap U.S. equity index for many retail investors. Headlines from: CNBC Top News, CNBC Finance, MarketWatch Top, MarketWatch Markets, Investing.com Stocks. Use the live SPY quote/chart on the site for the latest level.",
   "technical": [
-    "SPY last print $737.43 via Yahoo (query1) — liquid ETF linked to the S&P 500.",
+    "SPY last print $737.36 via Yahoo (query1) — liquid ETF linked to the S&P 500.",
     "Technicals often watched: trend vs major averages, breadth, sector leadership, volatility.",
     "Cap-weighted index: mega-cap names can dominate short-term S&P 500 / SPY moves."
   ],
   "financial": [
-    "Session snapshot day move for SPY ≈ +1.38% vs prior close at capture.",
+    "Session snapshot day move for SPY ≈ +1.37% vs prior close at capture.",
     "Drivers in headlines often include earnings, rates, inflation, and geopolitical risk.",
     "Educational only — equities can fall as well as rise; not personalized advice."
   ],

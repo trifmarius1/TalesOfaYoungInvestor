@@ -2,13 +2,13 @@
   "version": 1,
   "topic": "crypto",
   "weekOf": "2026-12-28",
-  "updatedAt": "2026-12-28T18:16:45Z",
+  "updatedAt": "2026-12-28T18:18:17Z",
   "title": "Weekly Bitcoin & Ethereum digest",
-  "summary": "Automated weekly digest for week of 2026-12-28. Reference prices at script run: Bitcoin $48,500 (n/a 24h, Coinbase), Ethereum $1,541 (n/a 24h, Coinbase). BTC was flat / unknown; ETH was flat / unknown. Headlines from: CoinDesk, CoinTelegraph, Decrypt, Bitcoin Magazine, The Block. Prefer live site price boxes for the absolute latest print.",
+  "summary": "Automated weekly digest for week of 2026-12-28. Reference prices at script run: Bitcoin $48,553 (n/a 24h, Coinbase), Ethereum $1,543 (n/a 24h, Coinbase). BTC was flat / unknown; ETH was flat / unknown. Headlines from: CoinDesk, CoinTelegraph, Decrypt, Bitcoin Magazine, The Block. Prefer live site price boxes for the absolute latest print.",
   "technical": [
-    "Bitcoin (PoW / digital settlement narrative) $48,500; 24h range $48,500–$48,500 (Coinbase).",
-    "Ethereum (PoS / smart contracts) $1,541; 24h range $1,541–$1,541 (Coinbase).",
-    "ETH/BTC ratio ≈ 0.031769 at capture — relative ETH vs BTC snapshot.",
+    "Bitcoin (PoW / digital settlement narrative) $48,553; 24h range $48,553–$48,553 (Coinbase).",
+    "Ethereum (PoS / smart contracts) $1,543; 24h range $1,543–$1,543 (Coinbase).",
+    "ETH/BTC ratio ≈ 0.031774 at capture — relative ETH vs BTC snapshot.",
     "Network fees, L2 usage, and ETF-flow stories appear when covered by the headline feeds."
   ],
   "financial": [
