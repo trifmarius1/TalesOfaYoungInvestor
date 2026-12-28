@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: write
+  pages: write
 
 # Never run two digest updates at the same time (avoids push races between runs).
 concurrency:
@@ -55,4 +56,28 @@ jobs:
             sleep 10
           done
           echo "Failed to push digest update after 5 attempts."
+          exit 1
+
+      # Commits pushed with GITHUB_TOKEN do not trigger a GitHub Pages build,
+      # so ask Pages to rebuild from the latest master after the digest commit.
+      - name: Publish updated digests to GitHub Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for attempt in 1 2 3 4 5; do
+            code=$(curl -sS -o /tmp/pages-build.json -w "%{http_code}" -X POST \
+              -H "Accept: application/vnd.github+json" \
+              -H "Authorization: Bearer ${GH_TOKEN}" \
+              -H "X-GitHub-Api-Version: 2022-11-28" \
+              "https://api.github.com/repos/${GITHUB_REPOSITORY}/pages/builds" || echo "000")
+            echo "Pages build request attempt ${attempt}: HTTP ${code}"
+            cat /tmp/pages-build.json || true
+            echo
+            if [ "${code}" = "201" ]; then
+              exit 0
+            fi
+            sleep 15
+          done
+          echo "Could not request a GitHub Pages build."
           exit 1
